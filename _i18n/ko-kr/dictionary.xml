@@ -457,7 +457,6 @@
   <block id="6fc0cd97e3282b970c695d7dbeebf3f2" category="list-text">vSphere 7.0u3 이상, 가상 하드웨어 버전 19 이상</block>
   <block id="fea0f702d4271201382c08e403cebafd" category="admonition">콘솔 에이전트는 UID 및 GID 범위 19000~19200을 예약합니다. 이 범위는 고정되어 있으며 수정할 수 없습니다. 호스트에서 타사 소프트웨어가 이 범위 내의 UID 또는 GID를 사용하는 경우 에이전트 설치가 실패합니다. NetApp은 충돌을 방지하기 위해 타사 소프트웨어가 없는 호스트를 사용할 것을 권장합니다.</block>
   <block id="e19ab56fe7d068f23f59ec27ff41af1f" category="paragraph">NetApp Console 로컬 배포는 서비스 간 통신을 위해 고정 주소 공간을 사용합니다. 내부 네트워크에는 10.42.0.0/16 및 10.43.0.0/16 IP 범위가 사용됩니다. Console 로컬 배포를 설치하기 전에 Console 로컬 배포에 할당된 VLAN에서 이러한 IP 범위가 다른 VM, DHCP 범위, DNS 레코드 또는 로드 밸런서 VIP 풀에 할당되지 않았는지 확인하십시오.</block>
-  <block id="7f8d694395341d127a68a60f906b9eb5" category="paragraph">에이전트 인터페이스의 IP 주소를 변경하는 방법에 대한 지침은 기술 자료 문서 "Agent IP conflict with existing network"를 참조하십시오.</block>
   <block id="1b21b0d71706897b69f108572c444d40" category="list-text">하이퍼바이저</block>
   <block id="06cfdcafd69514150ade31a714fa78db" category="list-text">지원되는 운영 체제를 실행할 수 있도록 인증된 베어메탈 또는 호스팅 하이퍼바이저가 필요합니다.</block>
   <block id="96c5b00de0b07499da2e803348fefa3a" category="list-text">[[podman-versions]]운영 체제 및 컨테이너 요구 사항</block>
@@ -3420,8 +3419,6 @@
   <block id="69c0257b1ba8a3ba7687d4f7a9883d7f" category="list-text">스토리지 조건 변경 시 관련 팀에 알림이 전달되도록 이메일 및 웹훅 알림 채널을 구성합니다. 웹훅은 기존 모니터링 및 인시던트 관리 툴과 통합됩니다.</block>
   <block id="00c24ecc0e9a6f1c6a5202f40e8c96c1" category="paragraph">콘솔 로컬 배포는 온프레미스 ONTAP 클러스터 및 NetApp Backup and Recovery를 지원합니다. 또한 연합 인증을 위해 Active Directory와 통합되며 로컬 사용자를 위한 다중 요소 인증을 지원합니다.</block>
   <block id="be6ca74d1ea996c7c4fe59d3f22d39a4" category="paragraph">콘솔 로컬 배포는 정책 기반 프로비저닝, 자동화된 규정 준수 검사 및 완벽한 데이터 주권이 필요한 대규모 온프레미스 ONTAP 환경을 보유한 조직에 가장 적합합니다.</block>
-  <block id="70b86d6aa7fb00fd1d760b33b8607159" category="inline-link-macro">NetApp Console 로컬 배포에 대해 알아보십시오^.</block>
-  <block id="f64bf1d04df251b82d06554b478f9ae4" category="paragraph"><block ref="f64bf1d04df251b82d06554b478f9ae4" category="inline-link-macro-rx"></block></block>
   <block id="0161e3d40bdbea6ca6998c8c60165b33" category="section-title">기능 비교</block>
   <block id="21021ea0e52be8e9c599f4dff41e5be0" category="cell">기능</block>
   <block id="23dad8eedc041cc12dbd56726f7f5a94" category="cell">예 (콘솔 에이전트 필요)</block>
@@ -3744,4 +3741,8 @@
   <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">목록에서 모델을 선택합니다.</block>
   <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">구성을 검토한 다음 *저장*을 선택합니다.</block>
   <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">구성을 저장하기 전에 공급자 유형, 엔드포인트 URL, API 키 및 선택한 모델을 검토하십시오.</block>
+  <block id="81d1e7a3b14de10c56b06058647a18fc" category="inline-link-macro">VM 인터페이스의 IP 주소를 변경하는 방법을 알아보십시오.</block>
+  <block id="91e8c43ac47611ef9752c24803152f9b" category="paragraph"><block ref="91e8c43ac47611ef9752c24803152f9b" category="inline-link-macro-rx"></block></block>
+  <block id="52ae244e9f2a39b24f6e7062c06f1548" category="inline-link-macro">NetApp Console 로컬 배포에 대해 알아보십시오.</block>
+  <block id="a8f4a115cb2472a4344e18b6a59c28a7" category="paragraph"><block ref="a8f4a115cb2472a4344e18b6a59c28a7" category="inline-link-macro-rx"></block></block>
 </blocks>

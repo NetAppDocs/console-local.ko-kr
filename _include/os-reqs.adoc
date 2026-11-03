@@ -44,7 +44,7 @@ NOTE: 콘솔 에이전트는 UID 및 GID 범위 19000~19200을 예약합니다. 
 
 NetApp Console 로컬 배포는 서비스 간 통신을 위해 고정 주소 공간을 사용합니다. 내부 네트워크에는 10.42.0.0/16 및 10.43.0.0/16 IP 범위가 사용됩니다. Console 로컬 배포를 설치하기 전에 Console 로컬 배포에 할당된 VLAN에서 이러한 IP 범위가 다른 VM, DHCP 범위, DNS 레코드 또는 로드 밸런서 VIP 풀에 할당되지 않았는지 확인하십시오.
 
-에이전트 인터페이스의 IP 주소를 변경하는 방법에 대한 지침은 기술 자료 문서 "Agent IP conflict with existing network"를 참조하십시오.
+link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["VM 인터페이스의 IP 주소를 변경하는 방법을 알아보십시오."^]
 
 하이퍼바이저:: 지원되는 운영 체제를 실행할 수 있도록 인증된 베어메탈 또는 호스팅 하이퍼바이저가 필요합니다.
 
