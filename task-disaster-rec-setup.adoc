@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: task-disaster-rec-setup.html 
+keywords: disaster recovery, set up, get started, license, BYOL, roles, replication plans, failover, failback, data services, netapp console local 
+summary: 역할을 할당하고, 라이선스를 추가하고, 서비스를 설정 및 사용하여 NetApp Console 로컬 배포에서 NetApp Disaster Recovery를 설정합니다. 
+---
+= NetApp Console 로컬 배포에서 NetApp Disaster Recovery를 설정합니다
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Disaster Recovery를 사용하여 VMware 및 Kubernetes 애플리케이션을 보호하고 장애, 오류 또는 계획된 유지 관리 후 신속하게 복구하십시오. NetApp Console 로컬 배포에서 역할을 할당하고 라이선스를 추가한 다음 서비스에서 복제 및 복구를 설정하십시오.
+
+.필수 액세스 역할
+조직 관리자 또는 최고 관리자가 역할을 할당하고 라이선스를 추가할 수 있습니다. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+
+
+
+[[control-who-can-use-disaster-recovery-in-console-local-deployment]]
+== Console 로컬 배포에서 Disaster Recovery 사용 권한을 제어합니다.
+
+각 구성원에게 재해 복구 업무에 필요한 접근 권한을 부여하여 서비스 내에서 작업할 수 있도록 하십시오.
+
+* 각 구성원의 복구 임무에 맞는 재해 복구 역할을 선택하십시오. link:reference-iam-disaster-rec-roles.html["재해 복구 역할 검토"].
+* 조직, 폴더 또는 플릿 수준에서 역할을 할당합니다. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["멤버에게 액세스 역할을 추가하는 방법을 알아보세요"].
+
+
+
+
+[[license-disaster-recovery-in-console-local-deployment]]
+== 콘솔 로컬 배포에서의 라이선스 재해 복구
+
+Console 로컬 배포에 Disaster Recovery 라이선스를 추가하여 서비스를 사용할 수 있도록 하십시오.
+
+재해 복구는 BYOL(Bring Your Own License) 라이선스만 지원합니다.
+
+* 라이선스 파일을 Console 로컬 배포에 업로드하십시오. link:task-manage-licenses.html#add-a-license["라이선스를 추가하는 방법을 알아보세요"].
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["재해 복구 라이선스에 대해 알아보십시오"^].
+
+
+
+
+[[protect-and-recover-workloads-with-disaster-recovery]]
+== 재해 복구를 통해 워크로드를 보호하고 복구하세요
+
+애플리케이션이 계속 보호되도록 서비스에서 복제를 설정하고 워크로드를 복구하십시오.
+
+Console 로컬 배포에는 Console 에이전트를 사용하지 않습니다. 재해 복구 설명서에서 Console 에이전트 필수 조건을 건너뛰십시오.
+
+* 환경을 준비하고, 복제 계획을 생성하고, 워크로드를 복구하십시오. https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html["워크로드를 설정하고 복구하는 방법을 알아보세요"^].
+

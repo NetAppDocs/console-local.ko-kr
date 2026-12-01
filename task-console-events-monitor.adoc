@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: NetApp Console 로컬 배포에서 실시간 이벤트 피드를 확인하여 자산 전반의 개별 운영 상황을 확인하십시오. 
+---
+= NetApp Console 로컬 배포에서 이벤트 보기
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포의 이벤트 탭을 사용하면 경고 탭에 표시되는 상태 기반 경고와는 별도로 자산 전반에서 발생하는 개별 운영 이벤트에 대한 실시간 피드를 확인할 수 있습니다.
+
+.필수 액세스 역할
+모든 역할. 이벤트는 사용자가 보기 권한이 있는 리소스에 대해서만 표시됩니다. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+
+이벤트는 볼륨 크기가 자동으로 조정되거나 볼륨에 대한 Autonomous Engine 작업 등 특정 시점에 발생한 일을 기록합니다. 알림과 달리 이벤트에는 열림 또는 해결됨 상태가 없으므로 이벤트 탭에서 확인하거나 닫을 항목이 없습니다. 알림이 해결되면 이벤트로 표시되지 않고 해당 알림의 자체 기록에 저장됩니다.
+
+
+NOTE: 이벤트 탭은 최근 3일간의 기록을 보관합니다. 이 기간은 구성할 수 없습니다. 3일보다 오래된 이벤트는 자동으로 삭제됩니다.
+
+
+
+[[view-the-events-feed]]
+== 이벤트 피드 보기
+
+자동 볼륨 크기 조정 등 최근 이벤트를 확인하여 지난 3일 동안 리소스에 어떤 변경 사항이 있었는지 파악하십시오.
+
+.단계
+. *Health > Alerts > Overview*를 선택합니다.
+. *이벤트* 탭을 선택합니다.
+. 피드를 검토하십시오. 각 행에는 이벤트 이름, 서비스, 소스(영향을 받는 리소스, 해당 세부 정보로 연결됨), 범주 및 심각도(정보, 경고 또는 심각)가 표시됩니다.
+. 선택적으로 *서비스*, *범주*, *심각도* 열 필터를 사용하여 목록을 좁히거나 검색 아이콘을 사용하여 특정 이벤트를 찾을 수 있습니다.
+. 해당 행의 소스 링크를 선택하여 영향을 받는 리소스의 세부 정보를 확인하십시오.
+
+
+
+
+[[related-information]]
+== 관련 정보
+
+* link:concept-console-alerts.html["알림 및 이벤트에 대해 알아보십시오"]
+* link:concept-alert-event-rules.html["경보 및 이벤트 모니터에 대해 알아보세요"]
+* link:task-alerts-monitor.html["경고 모니터링 및 조사"]
+* link:task-alert-rules-manage.html["알림 규칙 생성 및 관리"]
+

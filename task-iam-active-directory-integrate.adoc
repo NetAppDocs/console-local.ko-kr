@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-active-directory-integrate.html 
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console 
-summary: 디렉터리 기반 로그인 및 사용자 조회를 위해 NetApp Console 로컬 배포를 Active Directory와 통합합니다. 
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console 
+summary: Active Directory를 연결하여 디렉터리 사용자가 NetApp Console 로컬 배포에 로그인할 수 있도록 하고, 백업 도메인 컨트롤러 및 검색 기반을 OU 범위로 지정합니다. 
 ---
 = NetApp Console 로컬 배포를 Active Directory와 통합
 :hardbreaks:
@@ -14,19 +14,14 @@ summary: 디렉터리 기반 로그인 및 사용자 조회를 위해 NetApp Con
 
 
 [role="lead"]
-NetApp Console 로컬 배포를 Active Directory와 통합하여 디렉터리 기반 로그인 및 사용자 조회를 구현하십시오. 디렉터리 서비스를 사용하여 사용자를 인증한 다음 NetApp Console 로컬 배포에서 해당 사용자에게 액세스 권한을 할당하십시오.
+Active Directory를 연결하여 디렉터리 사용자가 기존 자격 증명으로 NetApp Console 로컬 배포에 로그인할 수 있도록 합니다.
 
 .필수 액세스 역할
-최고 관리자 또는 조직 관리자. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
-
-Active Directory와 통합하면 콘솔 로컬 배포는 기존 디렉터리를 통해 사용자를 인증합니다. 디렉터리 사용자를 추가한 후에는 콘솔 액세스 역할을 할당하여 해당 사용자가 액세스할 수 있는 항목을 제어합니다.
-
-Active Directory 통합은 기존 제어, 감사 추적 및 정책을 Console 로컬 배포 액세스에 적용하여 규정 준수 요구 사항을 충족하는 데에도 도움이 됩니다.
+최고 관리자, 조직 관리자 또는 연합 관리자. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
 
 [NOTE]
 ====
-* Active Directory 통합은 페더레이션 그룹을 생성하지 않고, 디렉터리-그룹 할당을 동기화하지 않으며, 액세스 권한을 자동으로 부여하지 않습니다. 관리자는 Console 로컬 배포에서 디렉터리 사용자를 조직에 추가하고 역할을 할당해야 합니다.
-* Active Directory 통합은 한 번에 하나만 지원됩니다. 통합이 구성되면 *통합 추가* 버튼이 비활성화됩니다. 다른 디렉터리로 전환하려면 기존 통합을 먼저 비활성화하거나 삭제해야 합니다.
+* 콘솔 로컬 배포는 한 번에 하나의 Active Directory 통합만 지원합니다. 통합 설정이 완료되면 콘솔 로컬 배포에서 *Active Directory 연결* 버튼이 비활성화됩니다.
 * 디렉터리 사용자는 다단계 인증(MFA)을 구성하거나 사용하지 않습니다. Console 로컬 배포는 로컬 사용자에 대해서만 MFA를 지원합니다. link:task-manage-member-security.html["구성원 보안 설정을 관리하는 방법을 알아보십시오."].
 
 
@@ -36,51 +31,84 @@ Active Directory 통합은 기존 제어, 감사 추적 및 정책을 Console �
 [[before-you-begin]]
 == 시작하기 전에
 
-Active Directory와 통합하기 전에 다음 사항을 확인하십시오.
+디렉터리 세부 정보를 수집하고 네트워크 액세스를 확인하여 연결 테스트가 도메인 컨트롤러에 도달할 수 있도록 하십시오.
 
-* Active Directory 도메인과 디렉터리를 쿼리할 수 있는 자격 증명
-* LDAP 서버 주소와 디렉터리 트리의 기본 고유 이름(DN)
-* Console 로컬 배포에서 포트 389(LDAP) 또는 636(LDAPS)의 LDAP 서버로의 네트워크 액세스
-* LDAPS를 사용할 계획인 경우 SSL/TLS 인증서
+* 기본 도메인 컨트롤러 및 모든 백업 도메인 컨트롤러의 호스트 이름, 정규화된 도메인 이름(FQDN) 또는 IP 주소
+* 디렉터리를 조회할 수 있는 계정의 사용자 주체 이름(UPN) 또는 바인드 DN 및 암호
+* 특정 조직 단위(OU)로 검색을 제한하려는 경우, 사용자와 그룹이 포함된 조직 단위(OU)의 고유 이름(DN)
+* 포트 636(LDAPS) 또는 389(LDAP)를 통한 Console 로컬 배포에서 도메인 컨트롤러로의 네트워크 액세스
+* LDAP 서버가 사용하는 SSL/TLS 인증서입니다. *SSL/TLS 사용*이 기본적으로 선택되어 있기 때문입니다.
 
+
+
+
+[[connect-active-directory]]
+== Active Directory에 연결
+
+Console 로컬 배포를 도메인 컨트롤러 및 검색 기반에 연결하여 추가하려는 사용자 및 그룹을 찾을 수 있도록 하십시오.
 
 .단계
 . *관리 > ID 및 액세스*를 선택합니다.
-. 연합 페이지를 열려면 *디렉토리 서비스*를 선택합니다.
-. *통합 추가*를 선택합니다.
-. Active Directory 서버에 대한 연결 정보를 입력하십시오.
+. *디렉토리 서비스*를 선택하세요.
+. *Active Directory 연결*을 선택합니다.
+. *도메인 컨트롤러* 섹션에 연결 정보를 입력하십시오:
 +
-** 통합을 설명하는 이름입니다.
-** *LDAP 호스트*: LDAP 서버의 호스트 이름 또는 IP 주소입니다. 서버가 여러 개인 경우 기본 서버를 입력하십시오.
-** 포트 번호는 LDAP의 경우 389번, LDAPS의 경우 636번입니다.
+** 연결 이름입니다.
+** 기본 도메인 컨트롤러: 기본 도메인 컨트롤러의 호스트 이름, FQDN 또는 IP 주소
+** 선택 사항: 백업 도메인 컨트롤러. *도메인 컨트롤러 추가*를 선택하고 호스트 이름, FQDN 또는 IP 주소를 입력합니다. 콘솔 로컬 배포는 기본 도메인 컨트롤러가 응답하지 않을 경우 다음 도메인 컨트롤러를 시도합니다.
+** *SSL/TLS 사용*: 기본적으로 선택되어 있으며, 포트 636에서 LDAPS를 사용합니다. LDAP 서버가 LDAPS를 지원하고 Console 로컬 배포에서 필요한 인증서에 액세스할 수 있는지 확인하십시오. 대신 포트 389에서 LDAP를 사용하려면 확인란을 선택 해제하십시오.
 ** 연결 시간 초과(밀리초)입니다. 기본값은 1000ms입니다.
 
 
-. LDAPS를 사용하려면 *SSL/TLS 사용*을 선택하십시오. LDAP 서버가 LDAPS를 지원하고 Console에서 필요한 인증서에 액세스할 수 있는지 확인하십시오.
-. 연결을 테스트하십시오. 연결에 실패하면 LDAP 호스트, 포트, 네트워크 연결 상태 및 SSL/TLS 인증서를 확인하십시오.
-. 테스트가 성공하면 디렉터리와 사용자 정보를 입력하십시오.
+. *연결 테스트*를 선택하십시오. 테스트에 실패하면 LDAP 호스트, 포트, 네트워크 연결 상태 및 SSL/TLS 인증서를 확인하십시오.
+. *디렉터리 인증* 섹션에서 디렉터리를 조회할 수 있는 계정의 사용자 주체 이름(UPN) 또는 바인드 DN과 해당 계정의 암호를 입력합니다.
+. *Authenticate*를 선택합니다.
+. *검색 기준* 섹션에서 Console 로컬 배포가 Active Directory에서 사용자 및 그룹을 찾는 위치를 지정합니다:
 +
-** *기본 DN 바인딩*: 이 앱이 디렉터리에 연결하는 데 사용할 LDAP/AD 계정의 바인딩 DN을 입력하고 해당 계정의 바인딩 자격 증명(암호)을 입력합니다. Console은 이러한 정보를 사용하여 LDAP에 바인딩하고 연결의 유효성을 검사합니다.
-** *사용자 DN*: 디렉터리를 조회할 수 있는 권한이 있는 사용자 계정입니다. 예:  `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`.
+** *사용자 검색 기준*: 콘솔 로컬 배포 시 도메인의 루트가 채워집니다. 검색을 특정 OU로 제한하려면 사용자 계정이 있는 OU 또는 컨테이너의 DN으로 바꾸십시오. 예를 들어,  `OU=Users,DC=example,DC=com`입니다. 다른 OU를 추가하려면 *Add user search base*를 선택하십시오.
+** *그룹 검색 기준*: 선택 사항입니다. 그룹이 있는 OU 또는 컨테이너의 DN을 입력하십시오. 다른 OU를 추가하려면 *그룹 검색 기준 추가*를 선택하십시오.
 
 
-. 통합을 저장하려면 *추가*를 선택합니다.
+. 검색 기반에서 예상하는 사용자 또는 그룹을 찾을 수 있는지 확인하려면 *조회*를 선택하십시오.
+. 통합을 저장하려면 *연결*을 선택합니다.
 
 
 .완료한 후
-통합을 저장한 후 디렉터리 사용자를 조직에 추가하고 역할을 할당하십시오. 디렉터리 사용자를 추가하려면 먼저 하나 이상의 Active Directory 통합을 구성하고 활성화해야 합니다. link:task-iam-manage-members-permissions.html["디렉터리 사용자 추가 및 역할 할당 방법을 알아보십시오."].
+* 디렉터리 사용자와 페더레이션 그룹을 조직에 추가하고 역할을 할당합니다. 그룹이 구성한 검색 기준에 있는 경우 페더레이션 그룹에 역할을 할당할 수 있습니다. 디렉터리 사용자는 *멤버* 페이지에 사용자 유형이 *원격*으로 표시됩니다. link:task-iam-manage-members-permissions.html["디렉터리 사용자 및 연합 그룹을 추가하고 역할을 할당하는 방법을 알아보세요"].
+* Active Directory를 사용할 수 없게 될 경우에도 비상 액세스를 유지할 수 있도록 로컬 관리자 사용자를 활성화하십시오. link:task-iam-activate-local-admin-account.html["로컬 관리자 사용자를 활성화하는 방법을 알아보세요"].
+
+
+
+
+[[update-an-active-directory-integration]]
+== Active Directory 통합 업데이트
+
+디렉터리가 변경될 때 Active Directory 통합을 업데이트하여 디렉터리 사용자가 계속 로그인할 수 있도록 하십시오.
+
+.단계
+. *관리 > ID 및 액세스*를 선택합니다.
+. *디렉토리 서비스*를 선택하세요.
+. 통합 목록에서 해당 통합을 찾고 해당 행의 작업 메뉴 image:icon-action.png["세 개의 점이 나란히 있는 아이콘입니다."]를 선택합니다.
+. *편집*을 선택합니다.
+. 백업 도메인 컨트롤러, 자격 증명, SSL/TLS 설정, 시간 초과 또는 검색 기준 등 필요한 설정을 변경하십시오. 기본 도메인 컨트롤러는 변경할 수 없습니다.
+. *연결 테스트*를 선택한 다음 *인증*을 선택합니다. 편집할 때마다 다시 테스트하고 인증해야 합니다.
+. 변경 사항을 저장합니다.
+
+
+
+NOTE: 다른 기본 도메인 컨트롤러를 사용하려면 통합을 삭제한 다음 새 통합을 추가하십시오. link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration["Active Directory 통합을 삭제하는 방법을 알아보세요"].
 
 
 
 [[disable-or-enable-an-active-directory-integration]]
 == Active Directory 통합 비활성화 또는 활성화
 
-통합을 비활성화하면 구성을 삭제하지 않고 디렉터리 기반 인증을 일시적으로 중단할 수 있습니다. 디렉터리 서비스를 비활성화하면 디렉터리 사용자는 해당 디렉터리를 통해 로그인할 수 없습니다.
+구성을 삭제하지 않고 디렉터리 기반 로그인을 일시적으로 중지하려면 통합을 비활성화하십시오.
 
 .단계
 . *관리 > ID 및 액세스*를 선택합니다.
-. 연합 페이지를 열려면 *디렉토리 서비스*를 선택합니다.
-. 통합 목록에서 해당 통합을 찾고 해당 행의 작업 메뉴를 선택합니다.
+. *디렉토리 서비스*를 선택하세요.
+. 통합 목록에서 해당 통합을 찾고 해당 행의 작업 메뉴 image:icon-action.png["세 개의 점이 나란히 있는 아이콘입니다."]를 선택합니다.
 . 통합을 일시 중단하려면 *사용 안 함*을 선택하고, 복원하려면 *사용*을 선택합니다.
 
 
@@ -89,11 +117,14 @@ Active Directory와 통합하기 전에 다음 사항을 확인하십시오.
 [[delete-an-active-directory-integration]]
 == Active Directory 통합 삭제
 
-통합을 삭제하면 디렉터리 서비스 구성이 영구적으로 제거됩니다. 삭제하기 전에 해당 통합에 연결된 디렉터리 사용자에 대한 경고를 검토하십시오. 사용자 액세스에 영향을 미칠 수 있습니다.
+통합을 삭제하면 디렉터리 서비스 구성이 영구적으로 제거됩니다.
+
+
+NOTE: 통합을 삭제하기 전에 Console 로컬 배포에서 디렉터리 사용자를 삭제하십시오. 그렇지 않으면 해당 사용자는 고립되어 로그인할 수 없게 됩니다. link:task-iam-manage-roles.html#remove-a-member-from-your-organization["멤버를 삭제하는 방법을 알아보십시오"].
 
 .단계
 . *관리 > ID 및 액세스*를 선택합니다.
-. 연합 페이지를 열려면 *디렉토리 서비스*를 선택합니다.
-. 통합 목록에서 해당 통합을 찾고 해당 행의 작업 메뉴를 선택합니다.
+. *디렉토리 서비스*를 선택하세요.
+. 통합 목록에서 해당 통합을 찾고 해당 행의 작업 메뉴 image:icon-action.png["세 개의 점이 나란히 있는 아이콘입니다."]를 선택합니다.
 . *삭제*를 선택하고 삭제를 확인합니다.
 

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: 콘솔 로컬 배포를 완료한 후 기존 vCenter 또는 ESXi 호스트를 변경할 수 있습니다. 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: 유지 관리 암호, 경로, 검색 도메인, CIDR, 진단 툴 등을 포함하여 유지 관리 콘솔에서 NetApp Console 로컬 배포 VM을 유지 관리합니다. 
 ---
-= NetApp Console 로컬 배포를 위해 vCenter 또는 ESXi 호스트를 유지 관리하십시오
+= NetApp Console 로컬 배포 VM 유지 관리
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,27 +14,22 @@ summary: 콘솔 로컬 배포를 완료한 후 기존 vCenter 또는 ESXi 호스
 
 
 [role="lead"]
-NetApp Console 로컬 배포를 사용하면 콘솔 로컬 배포를 배포한 후 기존 vCenter 또는 ESXi 호스트를 변경할 수 있습니다.
+maint 암호를 변경하고, 네트워크 설정을 업데이트하며, 진단 툴을 열어 NetApp Console 로컬 배포를 실행하는 VM을 안전하고 접근 가능한 상태로 유지하십시오.
 
-VM 웹 콘솔을 사용하여 다음 유지 관리 작업을 수행하십시오.
-
-* 콘솔 로컬 배포를 다시 시작합니다
-* 정적 경로 업데이트
-* 검색 도메인 업데이트
-
+CPU 또는 메모리를 추가하려면 link:task-console-local-increase-vm-size.html["VM 크기를 늘리십시오"].
 
 .제한 사항
-유지 관리 콘솔을 통해서는 IP 주소, DNS 및 게이트웨이에 대한 정보를 보기만 할 수 있으며 업데이트는 불가능합니다.
+유지 관리 콘솔에는 IP 주소, DNS 및 게이트웨이가 표시됩니다. 유지 관리 콘솔에서는 이를 변경할 수 없습니다.
 
 
 
-[[access-the-vm-maintenance-console]]
-== VM 유지 관리 콘솔에 액세스합니다.
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== 콘솔 로컬 배포 VM의 유지 관리 콘솔에 액세스합니다.
 
-VSphere 클라이언트를 통해 유지 관리 콘솔에 액세스할 수 있습니다.
+콘솔 로컬 배포를 호스팅하는 VM에서 설정을 변경하고 진단을 실행할 수 있도록 유지 관리 메뉴에 액세스하십시오.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
@@ -42,29 +37,38 @@ VSphere 클라이언트를 통해 유지 관리 콘솔에 액세스할 수 있�
 
 
 
-[[change-the-maint-user-password]]
-=== maint 사용자 암호를 변경합니다
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== 콘솔 로컬 배포 VM의 maint 사용자 암호를 변경합니다.
 
- `maint` 사용자의 비밀번호를 변경할 수 있습니다.
+암호 교체가 요구될 수 있는 회사 보안 기준에 맞게 maint 암호를 변경하십시오.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
 . 를 입력하여 `1` `System Configuration` 메뉴를 봅니다.
-. Enter `1`를 입력하여 유지보수 사용자 암호를 변경하고 화면의 안내에 따라 진행하십시오.
+. Enter `1`를 눌러 *유지 관리 암호 업데이트*를 선택하고 화면의 안내에 따라 진행하십시오.
 
+
+
+
+[[restart-console-local-deployment]]
+== 콘솔 로컬 배포 재시작
+
+콘솔 로컬 배포가 응답하지 않을 경우 다시 시작하여 다시 사용할 수 있도록 하십시오.
+
+필요한 경우 VM 툴을 사용하여 콘솔 로컬 배포를 다시 시작하십시오.
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== 콘솔 로컬 배포 VM의 네트워크 설정 보기
+== 콘솔 로컬 배포 VM의 네트워크 설정 보기
 
-vSphere 클라이언트에서 콘솔 로컬 배포 VM의 네트워크 설정을 확인하여 네트워크 문제를 점검하거나 해결할 수 있습니다. 다음 네트워크 설정은 확인만 가능하며 업데이트는 불가능합니다. IP 주소 및 DNS 세부 정보.
+VM의 네트워크 문제를 해결할 수 있도록 IP 주소, DNS 및 게이트웨이를 확인하십시오.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
@@ -74,14 +78,15 @@ vSphere 클라이언트에서 콘솔 로컬 배포 VM의 네트워크 설정을 
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== 콘솔 로컬 배포 VM의 정적 경로를 업데이트합니다.
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== 콘솔 로컬 배포 VM에 대한 정적 경로를 업데이트합니다
 
-필요에 따라 콘솔 로컬 배포 VM에 대한 정적 경로를 추가, 업데이트 또는 제거합니다.
+VM이 지정한 경로를 사용하도록 정적 경로를 추가, 업데이트 또는 제거합니다.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
+. 변경 사항으로 인해 문제가 발생할 경우를 대비하여 VM의 스냅샷을 생성하여 복구 지점을 확보하십시오. VMware 툴과 사용 환경에서 지원하는 경우 게스트 파일 시스템 정지 기능을 활성화하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
 .  `2`을 입력하여  `Network Configuration` 메뉴를 봅니다.
@@ -93,17 +98,18 @@ vSphere 클라이언트에서 콘솔 로컬 배포 VM의 네트워크 설정을 
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== 콘솔 로컬 배포 VM의 도메인 검색 설정 업데이트
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== 콘솔 로컬 배포 VM의 검색 도메인 업데이트
 
-콘솔 로컬 배포 VM의 검색 도메인 설정을 업데이트할 수 있습니다.
+VM이 지정한 도메인의 이름을 확인할 수 있도록 검색 도메인을 업데이트하십시오.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
+. 변경 사항으로 인해 문제가 발생할 경우를 대비하여 VM의 스냅샷을 생성하여 복구 지점을 확보하십시오. VMware 툴과 사용 환경에서 지원하는 경우 게스트 파일 시스템 정지 기능을 활성화하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
-. 를 입력하여 `2`` `Network Configuration` 메뉴를 봅니다.
+.  `2`을 입력하여  `Network Configuration` 메뉴를 봅니다.
 .  `8`을 입력하여 도메인 검색 설정을 업데이트하고 화면의 안내에 따라 진행하십시오.
 . Enter 키를 누릅니다.
 . 필요에 따라 추가적인 변경을 할 수 있습니다.
@@ -112,14 +118,39 @@ vSphere 클라이언트에서 콘솔 로컬 배포 VM의 네트워크 설정을 
 
 
 
-[[access-the-console-local-deployment-diagnostic-tools]]
-[[connect-vcenter-host]]
-=== 콘솔 로컬 배포 진단 툴에 액세스합니다
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== 콘솔 로컬 배포를 위해 포드 및 서비스 네트워크 CIDR을 변경합니다
 
-Console 로컬 배포 관련 문제를 해결하기 위해 진단 툴에 액세스합니다. NetApp 지원팀에서 문제 해결 시 이 작업을 요청할 수 있습니다.
+네트워크의 주소와 충돌하는 경우, 포드 및 서비스 네트워크를 기본 10.42.0.0/16 및 10.43.0.0/16 범위에서 다른 범위로 이동하십시오.
+
+
+CAUTION: 범위를 변경하면 내부 플랫폼이 재설치되고 가상 머신이 다시 시작됩니다. 재시작이 완료될 때까지 콘솔 로컬 배포는 사용할 수 없습니다.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
+. 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
+. 변경 사항으로 인해 문제가 발생할 경우를 대비하여 VM의 스냅샷을 생성하여 복구 지점을 확보하십시오. VMware 툴과 사용 환경에서 지원하는 경우 게스트 파일 시스템 정지 기능을 활성화하십시오.
+. *웹 콘솔 실행*을 선택합니다.
+. 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
+. 를 입력하여 `1` `System Configuration` 메뉴를 봅니다.
+. *Pod/서비스 네트워크 CIDR 업데이트*를 선택하려면  `5`를 입력하십시오.
+. 프롬프트에서 새 포드 네트워크 CIDR과 새 서비스 네트워크 CIDR을 입력하십시오.
+. 사전 점검 보고서를 확인하십시오 `No reachability detected to configured ranges.`
+. 변경 사항을 확인하려면  `yes`을(를) 입력하십시오.
+. VM이 다시 시작될 때까지 기다리십시오.
+
+
+
+
+[[access-the-console-local-deployment-diagnostic-tools]]
+[[connect-vcenter-host]]
+== 콘솔 로컬 배포 진단 툴에 액세스합니다
+
+NetApp 지원팀에서 요청할 수 있으므로 문제 해결을 위해 진단 툴을 여십시오.
+
+.단계
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
@@ -130,18 +161,16 @@ Console 로컬 배포 관련 문제를 해결하기 위해 진단 툴에 액세�
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== 콘솔 로컬 배포 진단 툴에 원격으로 액세스합니다.
+== 콘솔 로컬 배포 진단 툴에 원격으로 액세스합니다.
 
-Putty 등의 툴을 사용하여 원격으로 진단 툴에 액세스할 수 있습니다. 일회용 암호를 할당하여 Console 로컬 배포 VM에 대한 SSH 액세스를 활성화하십시오.
-
-SSH 접속을 통해 복사 및 붙여넣기와 같은 고급 터미널 기능을 사용할 수 있습니다.
+본인 컴퓨터에서 진단 툴을 실행할 수 있도록 일회용 암호를 설정하십시오.
 
 .단계
-. VSphere 클라이언트를 열고 VCenter에 로그인합니다.
+. vSphere 클라이언트를 열고 vCenter에 로그인합니다.
 . 콘솔 로컬 배포를 호스팅하는 VM 인스턴스를 선택하십시오.
 . *웹 콘솔 실행*을 선택합니다.
 . 가상 머신 인스턴스를 생성할 때 지정한 사용자 이름과 암호를 사용하여 가상 머신 인스턴스에 로그인하십시오. 사용자 이름은  `maint`이고 암호는 가상 머신 인스턴스를 생성할 때 지정한 것입니다.
 .  `3`을 입력하여  `Support and Diagnostics` 메뉴를 봅니다.
-.  `2`을 입력하여 진단 툴에 액세스하고 화면의 안내에 따라 24시간 후에 만료되는 일회용 비밀번호를 구성하십시오.
+.  `2`을(를) 입력하여 일회용 암호를 설정하고 화면 안내에 따르십시오. 암호는 24시간 후에 만료됩니다.
 . Putty 등 SSH 툴을 사용하여 사용자 이름 `diag`과 구성한 일회용 암호를 이용해 Console 로컬 배포 VM에 연결합니다.
 

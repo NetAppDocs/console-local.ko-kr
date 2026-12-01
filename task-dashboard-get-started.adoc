@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-dashboard-get-started.html 
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local 
-summary: NetApp Console 로컬 배포 환경에서 대시보드 사용을 시작하려면 홈 페이지 및 사전 정의된 대시보드를 검토하고, 사용자 지정 대시보드를 생성하고, 최신 상태로 유지하십시오. 
+summary: NetApp Console 로컬 배포에서 홈 페이지 및 사전 정의된 대시보드를 검토하고, 사용자 지정 대시보드를 생성하며, 이를 최신 상태로 유지하십시오. 
 ---
 = NetApp Console 로컬 배포에서 대시보드 시작하기
 :hardbreaks:

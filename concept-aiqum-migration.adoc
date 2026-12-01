@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: NetApp Console 로컬 배포 환경으로 가져올 Active IQ Unified Manager 리소스를 결정하고 마이그레이션에서 가져오지 않을 항목을 계획하십시오. 
+---
+= Active IQ Unified Manager에서 NetApp Console 로컬 배포로의 마이그레이션을 계획하십시오.
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Active IQ Unified Manager(Unified Manager)에서 NetApp Console 로컬 배포 환경으로 가져올 리소스를 결정하고 마이그레이션에서 가져오지 않는 항목을 계획하십시오.
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Unified Manager 마이그레이션을 위한 요구 사항 및 제한 사항
+
+* 슈퍼 관리자 또는 콘솔 운영 관리자 역할을 가진 사용자는 마이그레이션을 실행할 수 있습니다. link:task-aiqum-migrate-console.html#before-you-begin["필요한 역할을 얻는 방법을 알아보세요"].
+* 콘솔 로컬 배포는 Unified Manager 9.13 이상 버전에서 마이그레이션하거나 ONTAP 9.12 이상 버전을 실행하는 클러스터를 마이그레이션하는 것을 지원합니다.
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== Active IQ Unified Manager에서 마이그레이션할 수 있는 리소스
+
+마이그레이션 마법사는 다음과 같은 Unified Manager 리소스를 검색하고 가져올 리소스를 선택할 수 있도록 합니다:
+
+[cols="1,3"]
+|===
+| 리소스 | 콘솔 로컬 배포에서 가져오는 방법 
+
+
+| 클러스터 | 콘솔 로컬 배포는 선택한 클러스터를 *Unified Manager Fleet*이라는 이름의 플릿에 추가합니다. 각 클러스터에 대한 ONTAP 관리자 자격 증명을 제공합니다. 
+
+
+| 로컬 사용자 | 콘솔 로컬 배포는 사용자가 선택한 사용자를 가져와 각 사용자에게 역할을 할당합니다. 
+
+
+| 원격 사용자 | 콘솔 로컬 배포는 선택한 사용자를 가져와 각 사용자에게 역할을 할당합니다. 원격 사용자는 디렉터리 서버를 통해 로그인합니다. 
+
+
+| 디렉터리 서버 | Unified Manager 디렉터리 서버를 마이그레이션할지 여부를 선택합니다. 콘솔 로컬 배포는 원격 사용자 로그인에 디렉터리 서버를 사용합니다. 콘솔 로컬 배포는 활성화된 Active Directory 서버만 마이그레이션합니다. 
+
+
+| 이메일 서버 | Console 로컬 배포에 이미 구성된 이메일 서버를 사용하거나 Unified Manager 이메일 서버를 마이그레이션하도록 선택합니다. Console 로컬 배포는 이메일 서버를 사용하여 로컬 사용자를 초대하고 알림을 보냅니다. 
+
+
+| 성능 서비스 수준 | 콘솔 로컬 배포는 사용자가 선택한 각 사용자 지정 성능 서비스 수준을 성능 정책으로 가져오고 가져온 각 정책에 대한 스토리지 클래스를 생성합니다. 
+|===
+마이그레이션이 성공적으로 완료되면 90일간의 기간별 데이터를 가져올 수도 있습니다.
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Unified Manager 마이그레이션의 리소스 종속성
+
+일부 리소스는 다른 리소스에 종속됩니다:
+
+* *로컬 사용자*: Console 로컬 배포는 Unified Manager 또는 Console 로컬 배포에 이메일 서버가 있는 경우에만 로컬 사용자를 가져옵니다.
+* *원격 사용자*: 콘솔 로컬 배포는 다음의 경우에만 원격 사용자를 가져옵니다.
++
+** Console 로컬 배포에는 디렉터리 서버가 없으며, Unified Manager 디렉터리 서버를 마이그레이션합니다.
+** 콘솔 로컬 배포에는 Unified Manager 디렉터리 서버와 동일한 설정이 적용된 Active Directory 서버가 이미 있습니다. 콘솔 로컬 배포는 기본 DN과 IP 주소를 비교하여 일치 여부를 확인합니다.
+
+
+* *디렉터리 서버*: Console 로컬 배포에 이미 디렉터리 서버가 있는 경우 마법사가 Unified Manager 디렉터리 서버 마이그레이션 옵션을 비활성화합니다.
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Console 로컬 배포에서 Unified Manager로부터 가져오지 않는 리소스
+
+Console 로컬 배포는 검색된 모든 리소스를 가져오지는 않습니다. 마법사는 각 리소스가 가져올 준비가 되었는지 여부를 보여주고, 준비가 되지 않은 이유를 설명합니다.
+
+* *시스템 정의 성능 서비스 수준*: 콘솔 로컬 배포에는 이미 시스템 정의 성능 정책이 포함되어 있습니다. 각 수준에 대해 스토리지 클래스가 없는 경우 생성하고 워크로드를 해당 클래스와 연결합니다.
+* *기존 Console 로컬 배포 성능 정책과 일치하는 사용자 지정 성능 서비스 수준*: Console 로컬 배포는 중복 항목을 가져오지 않습니다.
+* *할당된 공간에 따라 최대 IOPS를 설정하는 성능 서비스 수준*: 콘솔 로컬 배포에서는 이러한 수준을 가져오지 않습니다.
+* *Console 로컬 배포에서 가져올 수 없는 사용자*:
++
+** 데이터베이스 사용자, 잠긴 사용자, 유지 관리 사용자 및 원격 그룹.
+** 동일한 이메일 주소로 Console 로컬 배포에 이미 존재하는 사용자.
+** Unified Manager에서 디렉터리 서버를 사용할 수 없거나 마이그레이션 후의 원격 사용자.
+** 마이그레이션 후 이메일 서버를 사용할 수 없는 경우 로컬 사용자
+
+
+* *OpenLDAP 디렉터리 서버*: 콘솔 로컬 배포는 Active Directory만 마이그레이션합니다.
+* *기타 Unified Manager 설정*: 콘솔 로컬 배포는 클러스터, 사용자, 디렉터리 서버, 이메일 서버 및 성능 서비스 수준만 마이그레이션합니다. 경고 설정, 임계값, 레이블 등 기타 설정은 마이그레이션하지 않습니다.
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== 가져온 Unified Manager 사용자에 대한 콘솔 로컬 배포 역할
+
+콘솔 로컬 배포는 가져온 각 사용자에게 Unified Manager에서의 사용자 역할에 따라 역할을 할당합니다:
+
+[cols="1,1,1"]
+|===
+| Unified Manager에서의 역할 | Console 로컬 배포에서의 역할 | 범위 
+
+
+| 애플리케이션 관리자 | 최고 관리자 | 조직 
+
+
+| 스토리지 관리자 | 스토리지 관리자 | 플릿 
+
+
+| 운영자 | 스토리지 뷰어 | 플릿 
+|===
+플릿 범위가 있는 역할의 경우 Console 로컬 배포는 *Unified Manager Fleet*에 대한 역할을 할당합니다. Console 로컬 배포는 사용자 그룹을 마이그레이션하지 않습니다.
+
+콘솔 로컬 배포 시 모든 애플리케이션 관리자에게 슈퍼 관리자 역할이 할당됩니다. 조직에서 최소 권한 원칙을 따르는 경우, 가져온 할당 내용을 검토하여 전체 관리자 권한이 필요하지 않은 사용자에게는 보다 구체적인 역할을 부여하십시오. link:reference-iam-platform-roles.html#super-admin-roles["슈퍼 관리자 권한에 대해 알아보세요"].
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Unified Manager 마이그레이션의 마이그레이션 상태 및 다음 단계
+
+마이그레이션 마법사는 *검색*, *리소스 검토 및 유효성 검사*, *마이그레이션*의 세 단계로 구성됩니다. 유효성 검사 및 마이그레이션은 백그라운드에서 실행되며 몇 분 정도 소요될 수 있습니다. 마법사를 종료하고 *Active IQ Unified Manager 마이그레이션* 페이지에서 진행 상황을 확인할 수 있습니다.
+
+*마이그레이션* 테이블에는 각 실행의 상태와 취할 수 있는 다음 작업이 표시됩니다:
+
+[cols="1,3"]
+|===
+| 상태 | 다음 동작 
+
+
+| *유효성 검사 실패* | *오류 수정*을 선택하고 오류를 수정한 후 다시 유효성을 검사하십시오. 
+
+
+| *마이그레이션 중* | 마이그레이션이 완료될 때까지 기다리십시오. 별도의 조치를 취할 필요는 없습니다. 
+
+
+| *이전됨* | 선택적으로 *이력 가져오기*를 선택하여 90일간의 기간별 데이터를 가져오십시오. 
+
+
+| *부분적으로 마이그레이션됨*, 이력 상태는 *실패* | 가져오기를 다시 시도하려면 *가져오기 기록*을 선택하십시오. 
+
+
+| *실패* | 보류 중인 작업인 *마이그레이션*을 선택하여 실패한 리소스만 다시 시도하십시오. 
+|===
+검색에 실패하여 마법사를 종료하는 경우, 해당 실행에 대해 *다시 검색*을 선택하십시오.
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== Unified Manager에서 가져올 수 있는 기간별 데이터
+
+마이그레이션이 성공적으로 완료되면 마이그레이션된 클러스터의 90일간의 용량 및 성능 기록을 가져올 수 있으므로 Console 로컬 배포의 차트에서 마이그레이션 이전의 추세를 확인할 수 있습니다.
+
+이 데이터는 마법사에서 직접 가져오지 않습니다. Console 로컬 배포에서 내보내기 툴을 다운로드하여 Unified Manager 호스트에서 실행한 다음, 생성된 파일을 업로드합니다.
+
+기간별 데이터를 가져오기 전에 다음 사항을 고려하십시오:
+
+* 콘솔 로컬 배포는 지난 90일간의 데이터만 가져옵니다. 용량 이력의 경우, 최근 30일 동안은 매일 하나의 데이터 포인트를 가져오고, 나머지 60일 동안은 매주 하나의 데이터 포인트를 가져옵니다. 성능 이력의 경우, 최근 30일 동안은 5분 간격의 샘플을 가져오고, 나머지 60일 동안은 시간 단위로 집계된 데이터를 가져옵니다.
+* Unified Manager에 특정 기간 동안 기록이 없는 경우 Console 로컬 배포의 차트에 공백이 표시됩니다. Console 로컬 배포는 이러한 공백을 0으로 채우지 않습니다.
+
+
+link:reference-aiqum-metrics-mapping.html["어떤 차트에 가져온 기록이 표시되고 어떤 항목이 이월되지 않는지 알아보십시오."].
+
+link:task-aiqum-migrate-console.html["Unified Manager에서 Console 로컬 배포로 마이그레이션하는 방법을 알아보십시오"].

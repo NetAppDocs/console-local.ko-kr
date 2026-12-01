@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 콘솔 로컬 배포는 이메일 서버를 통해 초대장을 보내므로 멤버를 추가하기 전에 이메일 서버를 구성하십시오. 디렉터리 사용자 또는 그룹을 추가하려면 디렉터리 서비스도 통합해야 합니다. link:task-console-configure-notifications-delivery.html#configure-an-email-server["이메일 서버 구성 방법을 알아보십시오"]. link:task-iam-active-directory-integrate.html["디렉토리 서비스와 연동하는 방법을 알아보십시오."].

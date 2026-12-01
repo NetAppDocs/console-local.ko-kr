@@ -1,0 +1,137 @@
+---
+sidebar: sidebar 
+permalink: reference-audit-actions-services.html 
+keywords: audit, audit log, activity log, audit page, auditable actions, hidden columns, column chooser, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console, Console Assistant, AP Config Manager, Webhook, AutoSupport, AutoSupport Enabled By Default, AddWorkingEnvironment, Console assistant workflow, Create new Organization, CreateWebhook, Delete LLM configuration, DeleteWebhook, Executed storage management tool, LLM configuration, Test LLM configuration, TestWebhook, Update LLM configuration, Update user, UpdateWebhook, NetApp Console local deployment 
+summary: NetApp Console 로컬 배포에서 감사 로그를 필터링하려면 요청 ID 및 상관 관계 ID를 포함한 서비스, 작업 및 열을 조회하십시오. 
+---
+= NetApp Console 로컬 배포의 감사 페이지 작업, 서비스 및 열
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포에서 필터링하고 조사해야 할 항목을 파악하려면 감사 페이지에 표시되는 서비스, 작업 및 열을 확인하십시오.
+
+link:task-audit-console-activity.html#audit-user-activity-from-the-audit-page["감사 활동을 필터링하는 방법을 알아보세요"].
+
+
+
+[[services-in-the-audit-page]]
+[[audit-services]]
+== 감사 페이지의 서비스
+
+*서비스* 필터를 사용하여 하나의 서비스 활동을 표시합니다.
+
+[cols="2*"]
+|===
+| 서비스 | 표시되는 내용 
+
+
+| *AP 구성 관리자* | 구성 업데이트 등 LLM 구성 작업. 
+
+
+| *콘솔* | 기본적으로 AutoSupport를 활성화하는 등의 콘솔 작업. 
+
+
+| *Console Assistant* | 콘솔 어시스턴트 워크플로 및 어시스턴트가 수행한 작업. link:task-audit-console-activity.html#review-console-assistant-workflows["콘솔 어시스턴트 워크플로를 검토하는 방법을 알아보세요"]. 
+
+
+| *storage-management* | 작업 환경 추가 등 스토리지 관리 작업. 
+
+
+| *테넌시* | 신원 및 액세스 관리 조치. 
+
+
+| *웹훅* | 웹훅 생성, 업데이트, 테스트 및 삭제 등 웹훅 작업. link:task-audit-console-activity.html#export-audit-logs-to-external-applications["감사 로그를 웹훅으로 내보내는 방법을 알아보세요"]. 
+|===
+
+
+[[actions-in-the-audit-page]]
+[[audit-actions]]
+== 감사 페이지에서의 작업
+
+*액션* 필터를 사용하여 하나의 액션을 표시합니다. 액션을 기록하는 서비스를 찾아서 *서비스* 필터도 설정할 수 있습니다.
+
+[cols="2*"]
+|===
+| 작업 | 서비스 
+
+
+| *AddWorkingEnvironment* | 스토리지 관리 
+
+
+| *AutoSupport 기본적으로 활성화되어 있습니다* | 콘솔 
+
+
+| *콘솔 어시스턴트 워크플로우* | Console Assistant 
+
+
+| *새 조직 생성* | 테넌시 
+
+
+| *CreateWebhook* | 웹훅 
+
+
+| *LLM 구성 삭제* | AP Config Manager 
+
+
+| *DeleteWebhook* | 웹훅 
+
+
+| *실행된 스토리지 관리 툴* | Console Assistant 
+
+
+| *LLM 구성 테스트* | AP Config Manager 
+
+
+| *TestWebhook* | 웹훅 
+
+
+| *LLM 구성 업데이트* | AP Config Manager 
+
+
+| *사용자 정보 업데이트* | 테넌시 
+
+
+| *UpdateWebhook* | 웹훅 
+|===
+
+
+[[columns-in-the-audit-page]]
+[[audit-columns]]
+== 감사 페이지의 열
+
+테이블 헤더 끝에 있는 열 선택 도구를 사용하여 열을 표시하거나 숨길 수 있습니다. link:task-audit-console-activity.html#download-audit-logs-as-a-csv-file["감사 로그를 다운로드하는 방법을 알아보세요"].
+
+[cols="2*"]
+|===
+| 열 | 표시합니다 
+
+
+| *시간* | 작업이 발생했을 때. 
+
+
+| *작업* | 수행된 작업. 
+
+
+| *서비스* | 해당 행위를 기록한 서비스. 
+
+
+| *리소스* | 해당 작업이 영향을 미친 리소스입니다. 이 열에는 리소스 이름 또는 리소스에 이름이 없는 경우 리소스 ID가 표시됩니다. 
+
+
+| *요청 ID* | 각 감사 이벤트에 대한 고유 ID입니다. 
+
+
+| *상관관계 ID* | 이벤트를 ONTAP 감사 로그와 일치시키는 ID입니다. 기본적으로 숨겨져 있습니다. link:task-audit-console-activity.html#trace-console-action-to-ontap["ONTAP으로 작업을 추적하는 방법을 알아보십시오."]. 
+
+
+| *사용자* | 해당 작업을 수행한 사용자. 
+
+
+| *상태* | 작업의 결과. 
+|===

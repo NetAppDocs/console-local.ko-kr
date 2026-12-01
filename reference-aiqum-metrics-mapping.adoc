@@ -1,0 +1,157 @@
+---
+sidebar: sidebar 
+permalink: reference-aiqum-metrics-mapping.html 
+keywords: Active IQ Unified Manager, AIQUM, NCL, metrics, metrics mapping, historical data, import history, performance metrics, capacity metrics, labels, migration, aggregate, node, volume, LUN, LIF, QoS, NFS, CIFS 
+summary: 가져온 Active IQ Unified Manager 기록을 보여주는 차트와 NetApp Console 로컬 배포에서 이전되지 않는 기록을 검토하십시오. 
+---
+= NetApp Console 로컬 배포가 Active IQ Unified Manager에서 가져오는 기간별 데이터
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Active IQ Unified Manager(Unified Manager)에서 마이그레이션한 후에는 90일간의 성능 및 용량 기록을 NetApp Console 로컬 배포 환경으로 가져올 수 있습니다. 어떤 차트와 대시보드 카드에 해당 기록이 표시되는지, 어떤 기록이 이전되지 않는지 확인하십시오.
+
+* link:concept-aiqum-migration.html#historical-data-you-can-import["가져올 수 있는 기간별 데이터에 대해 알아보세요."]
+* link:task-aiqum-migrate-console.html#import-historical-data["Unified Manager 기록을 가져오는 방법을 알아보세요"]
+
+
+
+
+[[what-history-carries-over]]
+== 이관되는 기록
+
+콘솔 로컬 배포는 마이그레이션한 클러스터에 대해 90일간의 기록을 가져오므로 차트에서 마이그레이션 이전의 추세를 확인할 수 있습니다. 가져오기에는 볼륨, LUN, 애그리게이트, 노드, 클러스터, LIF, NIC, CIFS, NFS 및 QoS 워크로드의 성능 기록과 볼륨, 애그리게이트, LUN 및 스토리지 VM의 용량 기록이 포함됩니다. 모든 Unified Manager 메트릭을 가져오는 것은 아닙니다.
+
+다음 사항에 유의하십시오:
+
+* 차트는 Unified Manager에 데이터가 없는 기간에 공백을 표시합니다. 콘솔 로컬 배포는 공백을 0으로 채우지 않습니다.
+* Unified Manager 데이터 중 일부는 콘솔 로컬 배포에서 해당되는 데이터가 없습니다. 따라서 일부 차트는 마이그레이션 이전 기간에 대한 부분적인 기록만 표시하거나 전혀 표시하지 않을 수 있습니다.
+* 애그리게이트, 클러스터 및 LUN 성능 기록에는 ONTAP 9.15.0 이상이 필요합니다. FC, NVMe/FC 및 Flash Cache 기록은 해당 하드웨어가 있는 클러스터에만 존재합니다.
+* 용량 예측에는 기간별 용량 데이터가 필요합니다. 가져온 용량 이력은 마이그레이션 이전의 예측 데이터를 제공합니다.
+
+
+
+
+[[where-imported-history-appears-in-console-local-deployment]]
+== 콘솔 로컬 배포에서 가져온 기록이 표시되는 위치
+
+콘솔 로컬 배포의 이러한 보기에는 가져온 기록이 표시됩니다.
+
+[cols="2,2,3,3"]
+|===
+| 콘솔 로컬 배포에서 보기 | Unified Manager 차트 | 이월되는 기록 | 이전되지 않는 이력 
+
+
+| link:concept-workload-analyzer.html["Workload Analyzer"], *지연 시간 분석* | 지연 시간(총계, 세부 분석, 클러스터 구성 요소) | 볼륨별 총 지연 시간, 읽기 지연 시간 및 쓰기 지연 시간. | 지연 센터별 분류는 Unified Manager 클러스터 구성 요소 분류와 일치합니다. 
+
+
+| Workload Analyzer, *처리량 분석* | IOPS 및 MB/s | 볼륨에 대한 총, 읽기 및 쓰기 IOPS 및 처리량. | FabricPool 볼륨의 클라우드 처리량. 
+
+
+| 워크로드 분석기, *리소스 활용도* | 활용률(노드 및 애그리게이트) | 노드 CPU 및 프로세서 사용률, 노드 및 애그리게이트 여유 공간. | 확인된 사항 없음. 
+
+
+| Workload Analyzer, *용량 분석* | 볼륨 용량 | 사용량, 가용 용량 및 총 용량. 스냅샷 공간 사용량 및 예약 용량. 중복 제거 및 압축으로 인한 절감 효과. 논리 공간 사용량. | 볼륨에 대한 컴팩션 절감. 
+
+
+| link:reference-dashboard-card-templates.html#performance-templates["*성능 용량* 카드"] | 성능 용량 사용량, 사용 가능한 IOPS | 노드 및 애그리게이트 여유 공간(활용률, 지연 시간 및 작업). | 확인된 사항 없음. 
+
+
+| link:reference-dashboard-card-templates.html["볼륨, LUN 및 애그리게이트 대시보드"] | 볼륨, LUN 및 애그리게이트에 대한 성능 및 용량 차트 | 이러한 오브젝트에 대한 성능 및 용량 지표입니다. | 확인된 사항 없음. 
+
+
+| 노드 대시보드 | 노드 성능 차트 | CPU, 네트워크, 프로토콜 작업, 지연 시간 및 처리량을 포함한 노드 성능 지표. | 노드 용량. 
+
+
+| SVM 대시보드 | IOPS 등 SVM 성능 차트 - 프로토콜 | CIFS 및 NFS 성능. 스토리지 VM 사용량 및 총 용량. | 일반적인 SVM 연산, 지연 시간 및 처리량. 
+
+
+| 전체 용량 도달 시간 대시보드 | 용량 추세 | 볼륨 및 애그리게이트 용량. | 클러스터 용량. 
+
+
+| 워크로드 분석기 및 대시보드의 QoS 데이터 | IOPS/TB, 캐시 미스 비율, QoS 정책 보기 | QoS 워크로드 지연 시간, 작업 및 처리량. | QoS 정책 상한 및 하한 설정, IOPS/TB, 캐시 미스 비율. 
+|===
+
+
+[[metrics-and-data-that-console-local-deployment-does-not-import]]
+== Console 로컬 배포에서 가져오지 않는 메트릭 및 데이터
+
+콘솔 로컬 배포에는 다음 Unified Manager 메트릭 및 데이터에 해당하는 항목이 없으므로 가져오지 않습니다.
+
+[cols="1,1,3,2"]
+|===
+| 유형 | 객체 | 가져오지 않음 | 차이를 느낄 수 있는 부분 
+
+
+| 성능 | 스토리지 VM(SVM) | 일반적인 작업, 지연 시간 및 처리량 지표. | SVM 대시보드 
+
+
+| 성능 | 디스크 | 모든 디스크 메트릭. | 확인된 사항 없음 
+
+
+| 성능 | 프로세서 | 모든 프로세서 성능 지표. | 확인된 사항 없음 
+
+
+| 성능 | QoS | 서비스 센터, 워크로드 세부 정보 및 대기열 지표. | Workload Analyzer에서 지연 센터별 지연 시간 분석 
+
+
+| 성능 | QoS 워크로드 | QoS 정책 상한 및 하한 설정(최대 및 최소 IOPS), 그리고 IOPS/TB, 캐시 미스 비율, 논리적 크기, 스토리지 효율성 등의 비율. Unified Manager가 볼륨, LUN 또는 파일에 매핑하지 않는 워크로드. | Workload Analyzer의 QoS 제한선 
+
+
+| 성능 | VMware 및 데이터스토어 | 모든 VMware 및 데이터스토어 메트릭. | 확인된 사항 없음 
+
+
+| 성능 | FabricPool 볼륨 | 오브젝트 저장소 I/O 성능 지표. | Workload Analyzer의 클라우드 처리량 
+
+
+| 성능 | 애그리게이트 | HDD 및 SSD 계층 분할과 일관성 유지 지점에 대한 지표. | 확인된 사항 없음 
+
+
+| 성능 | 노드 | HA 프로젝션 헤드룸 및 로컬 사용자를 위한 메트릭. | 확인된 사항 없음 
+
+
+| 성능 | LUN | 부분 블록에 대한 측정 기준. | 확인된 사항 없음 
+
+
+| 성능 | NIC | 활용률 및 오류율 지표. | 확인된 사항 없음 
+
+
+| 성능 | CIFS | 읽기 및 쓰기 처리량 지표. 블록 수 및 기본 지연 시간 지표. | 확인된 사항 없음 
+
+
+| 성능 | NFS | 프로토콜에 독립적인 NFS 메트릭. 블록 수 및 기본 지연 시간 메트릭. | 확인된 사항 없음 
+
+
+| 성능 | 외부 캐시 | 캐시 읽기 처리량 지표. | 확인된 사항 없음 
+
+
+| 용량 | 클러스터 | 원시 물리적 디스크 용량입니다. Unified Manager는 클러스터의 원시 물리적 디스크 용량을 추적하며, 이는 Console 로컬 배포의 클러스터 용량과는 다릅니다. | 클러스터의 최대 용량까지 남은 시간 및 용량 보기 
+
+
+| 용량 | 노드 | 모든 노드 용량 지표. | 노드에 대한 용량 보기 
+
+
+| 용량 | 무한 확장 볼륨 | 모든 무한 확장 볼륨 용량 측정 항목. | 확인된 사항 없음 
+
+
+| 용량 | 외부 캐시 | 모든 외부 캐시 용량 지표. | 확인된 사항 없음 
+
+
+| 용량 | 모든 오브젝트 | 클론 공간 절약 및 총 할당 공간. 샘플 수 및 스냅샷 수 등 Unified Manager 내부 값. | 확인된 사항 없음 
+|===
+
+
+[[related-information]]
+== 관련 정보
+
+* link:concept-aiqum-migration.html["Active IQ Unified Manager에서 NetApp Console 로컬 배포로의 마이그레이션을 계획하십시오."]
+* link:task-aiqum-migrate-console.html["Active IQ Unified Manager를 NetApp Console 로컬 배포로 마이그레이션"]
+* link:task-aiqum-migrate-console.html#import-historical-data["Unified Manager의 90일간 기록 가져오기"]
+* link:concept-workload-analyzer.html["NetApp Console 로컬 배포 워크로드 분석기에 대해 알아보기"]
+* link:reference-dashboard-card-templates.html["NetApp Console 로컬 배포의 사전 정의된 대시보드 및 사용자 지정 대시보드 카드 참조"]
+

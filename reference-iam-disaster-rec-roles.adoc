@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: 재해 복구 역할은 NetApp Console 로컬 배포에서 복구 관리, 장애 조치, 복제 계획 및 보기 책임을 분리합니다. 
+---
+= NetApp Console 로컬 배포용 재해 복구 역할
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포의 재해 복구 역할은 복구 관리, 장애 조치, 복제 계획 및 보기 책임을 분리하여 각 구성원이 자신의 업무에 필요한 액세스 권한만 갖도록 합니다.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["데이터 서비스를 위한 역할을 선택하는 방법을 알아보십시오"].
+
+NetApp Disaster Recovery에는 다음과 같은 역할이 있습니다:
+
+* [[disaster-recovery-admin]]*재해 복구 관리자*: 모든 작업을 수행합니다.
+* [[disaster-recovery-failover-admin]]*재해 복구 페일오버 관리자*: 페일오버 및 마이그레이션을 수행합니다.
+* [[disaster-recovery-application-admin]]*재해 복구 애플리케이션 관리자*: 복제 계획을 생성 및 수정하고 테스트 장애 조치를 시작합니다.
+* [[disaster-recovery-viewer]]*재해 복구 뷰어*: 작업을 수행하지 않고 정보를 볼 수 있습니다.
+
+
+각 역할은 해당 역할을 할당한 조직, 폴더 또는 플릿 내의 리소스에만 적용됩니다.
+
+link:reference-iam-predefined-roles.html["문서화된 모든 액세스 역할을 비교하십시오"].
+
+
+
+[[disaster-recovery-role-permissions]]
+== 재해 복구 역할 권한
+
+재해 복구 역할 권한을 비교하여 누가 복구를 관리하고, 누가 장애 조치 및 마이그레이션을 실행하고, 누가 복제를 계획하고, 누가 보기만 할 수 있는지 결정하십시오.
+
+[cols="28,18,18,18,18"]
+|===
+| 작업 | 재해 복구 관리자 | 재해 복구 페일오버 관리자 | 재해 복구 애플리케이션 관리자 | 재해 복구 뷰어 
+
+
+5+| *활성화 및 검색* 
+
+
+| 라이선스 활성화 | 예 | 아니요 | 예 | 아니요 
+
+
+| 무료 체험 시작하기 | 예 | 아니요 | 아니요 | 아니요 
+
+
+| 워크로드 검색 시작 | 예 | 아니요 | 아니요 | 아니요 
+
+
+| 대시보드 및 모든 탭 보기 | 예 | 예 | 예 | 예 
+
+
+| 라이선스 정보 보기 | 예 | 예 | 예 | 예 
+
+
+| 자격 증명 보기 | 예 | 예 | 아니요 | 아니요 
+
+
+| 자격 증명 생성, 업데이트 또는 삭제 | 예 | 예 | 아니요 | 아니요 
+
+
+5+| *사이트* 
+
+
+| 사이트 보기 | 예 | 예 | 예 | 예 
+
+
+| 사이트 또는 클러스터 추가, 수정 또는 삭제 | 예 | 아니요 | 아니요 | 아니요 
+
+
+| 클러스터 보기 | 예 | 아니요 | 아니요 | 아니요 
+
+
+5+| *복제 계획* 
+
+
+| 복제 계획 보기 | 예 | 예 | 예 | 예 
+
+
+| 복제 계획 세부 정보 보기 | 예 | 예 | 예 | 예 
+
+
+| 복제 계획 생성 또는 수정 | 예 | 예 | 예 | 아니요 
+
+
+| 보고서 생성 | 예 | 아니요 | 아니요 | 아니요 
+
+
+| 스냅샷 보기 | 예 | 예 | 예 | 예 
+
+
+| 장애 조치 테스트 수행 | 예 | 예 | 예 | 아니요 
+
+
+| 장애 조치를 수행합니다 | 예 | 예 | 아니요 | 아니요 
+
+
+| 페일백 수행 | 예 | 예 | 아니요 | 아니요 
+
+
+| 마이그레이션 수행 | 예 | 예 | 아니요 | 아니요 
+
+
+5+| *설정* 
+
+
+| AppVaults 생성 또는 수정 | 예 | 예 | 아니요 | 아니요 
+
+
+| 리소스 변환 생성 또는 수정 | 예 | 예 | 아니요 | 아니요 
+
+
+5+| *리소스 그룹* 
+
+
+| 리소스 그룹 보기 | 예 | 예 | 예 | 예 
+
+
+| 리소스 그룹 생성, 수정 또는 삭제 | 예 | 아니요 | 예 | 아니요 
+
+
+5+| *작업 모니터링* 
+
+
+| 작업 보기 | 예 | 아니요 | 예 | 예 
+
+
+| 작업 취소 | 예 | 예 | 예 | 아니요 
+|===

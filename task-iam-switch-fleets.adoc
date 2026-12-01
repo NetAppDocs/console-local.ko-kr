@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-switch-fleets.html 
 keywords: switch fleets, fleets, navigate between fleets, fleet navigation, iam, identity and access management, netapp console local 
-summary: 조직에 여러 플리트가 포함되어 있고 해당 플리트에 대한 액세스 권한이 있는 경우 언제든지 플리트 간에 전환할 수 있습니다. 
+summary: NetApp Console 로컬 배포에서 액세스 가능한 플릿 간에 전환하여 각 플릿의 리소스를 사용하십시오. 
 ---
 = NetApp Console 로컬 배포에서 플릿 간 전환
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 조직에 여러 플리트가 포함되어 있고 해당 플리트에 �
 
 
 [role="lead"]
-NetApp Console 로컬 배포 환경에서 여러 플릿에 액세스할 수 있는 경우 언제든지 플릿 간에 전환할 수 있습니다.
+NetApp Console 로컬 배포에서 다른 플릿으로 전환하여 해당 플릿에 속한 리소스를 사용하십시오.
 
 
 NOTE: *ID 및 액세스* 페이지를 보고 있는 동안에는 다른 플릿으로 전환할 수 없습니다.

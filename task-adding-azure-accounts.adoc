@@ -1,0 +1,117 @@
+---
+sidebar: sidebar 
+permalink: task-adding-azure-accounts.html 
+keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery 
+summary: NetApp Backup and Recovery가 Azure Blob Storage 백업 대상을 사용할 수 있도록 NetApp Console 로컬 배포에서 Azure 자격 증명을 생성하고 관리합니다. 
+---
+= NetApp Console 로컬 배포에서 Backup and Recovery를 위한 Azure 자격 증명을 생성하고 관리합니다
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포에 Azure 자격 증명을 추가하고 유지 관리하여 NetApp Backup and Recovery가 승인된 Azure Blob Storage 계정에 액세스할 수 있도록 하십시오.
+
+.필수 액세스 역할
+최고 관리자, 조직 관리자, 폴더 관리자 또는 플릿 관리자. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+
+
+
+[[create-a-microsoft-entra-service-principal-and-client-secret]]
+== Microsoft Entra 서비스 주체 및 클라이언트 암호를 생성합니다
+
+Console 로컬 배포에서 Azure의 승인된 Backup and Recovery 리소스를 관리할 수 있도록 Microsoft Entra 서비스 주체를 생성하고 권한을 부여합니다.
+
+.단계
+. Microsoft Entra 애플리케이션 및 서비스 주체를 등록합니다.  https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal["Microsoft Entra 앱을 등록하고 서비스 주체를 생성합니다"^]을(를) 참조하십시오.
+. 애플리케이션(클라이언트) ID와 디렉터리(테넌트) ID를 기록해 두십시오.
+. link:reference-permissions-azure.html["NetApp Backup and Recovery에 대한 Azure 권한"]을(를) 부여하는 Azure 사용자 지정 역할을 생성합니다.
++
+ https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal["Azure 사용자 지정 역할 생성 또는 업데이트"^]을 참조하십시오.
+
+. 백업 스토리지 리소스를 포함하는 가장 좁은 범위에서 서비스 주체에 사용자 지정 역할을 할당합니다.  https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal["Azure 역할 할당"^]을(를) 참조하십시오.
+. 애플리케이션용 클라이언트 암호를 생성하고 해당 값을 안전한 위치에 저장하십시오. Microsoft는 클라이언트 암호를 생성할 때만 해당 값을 표시합니다.
++
+ https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret["Microsoft Entra 애플리케이션에 자격 증명 추가"^]을 참조하십시오.
+
+
+
+새로운 Azure 자격 증명이 사용 가능해지기까지 몇 분 정도 소요될 수 있습니다.
+
+
+
+[[add-azure-credentials-to-netapp-console-local-deployment]]
+== NetApp Console 로컬 배포에 Azure 자격 증명을 추가합니다
+
+Console 로컬 배포에 Azure 자격 증명을 저장하여 Backup and Recovery가 승인된 Azure Blob Storage 백업 대상을 탐색하고 관리할 수 있도록 합니다.
+
+.시작하기 전에
+* 콘솔 로컬 배포 VM이 HTTPS(TCP 443)를 통해  `login.microsoftonline.com` 및  `management.azure.com`에 연결할 수 있도록 허용합니다. 콘솔 로컬 배포는 이를 사용하여 서비스 주체에 로그인하고 연결할 수 있는 구독을 나열합니다. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["AWS 및 Azure 자격 증명에 필요한 아웃바운드 도메인에 대해 알아보십시오"].
+* 공용 Azure 클라우드용 자격 증명을 사용하십시오. 콘솔 로컬 배포는 Azure Government 등 정부 클라우드를 지원하지 않습니다.
+
+
+.단계
+. *관리 > 자격 증명*을 선택합니다.
+. *클라우드 자격 증명*을 선택하세요.
+. *자격 증명 추가*를 선택하세요.
+. 자격 증명 위치로 *Microsoft Azure*와 콘솔 로컬 배포를 선택하십시오.
+. 자격 증명 이름과 다음 서비스 주체 정보를 입력하십시오:
++
+** 애플리케이션(클라이언트) ID
+** 디렉터리(테넌트) ID
+** 클라이언트 시크릿
+
+
+. 정보를 검토하고 *추가*를 선택하십시오.
+
+
+.결과
+콘솔 로컬 배포는 자격 증명을 저장합니다. 자격 증명을 추가한 후에는 클라이언트 암호가 표시되지 않습니다.
+
+
+
+[[use-azure-credentials-with-an-azure-blob-storage-backup-target]]
+== Azure Blob Storage 백업 대상에 Azure 자격 증명 사용
+
+Backup and Recovery를 승인된 Azure Blob Storage 계정에 연결하여 해당 계정을 오프사이트 백업 대상으로 사용할 수 있도록 합니다.
+
+.시작하기 전에
+* NetApp Backup and Recovery에서 하나 이상의 워크로드를 탐색하십시오.
+
+
+NetApp Backup and Recovery에서 백업 대상을 탐색하고 Console 로컬 배포에 저장한 Azure 자격 증명을 선택합니다. Backup and Recovery는 해당 자격 증명으로 액세스할 수 있는 Azure Blob Storage 계정을 탐색하여 백업 대상으로 사용할 수 있도록 합니다. 자세한 단계는  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["NetApp Backup and Recovery에서 백업 대상 탐색"^]을(를) 참조하십시오.
+
+
+
+[[update-stored-azure-credentials]]
+== 저장된 Azure 자격 증명 업데이트
+
+Azure에서 클라이언트 암호를 변경한 후에는 저장된 클라이언트 암호를 교체하여 Backup and Recovery가 Azure Blob Storage 백업 대상에 계속 액세스할 수 있도록 하십시오.
+
+콘솔 로컬 배포를 위해서는 전체 자격 증명 세트를 교체해야 합니다.
+
+.단계
+. *관리 > 자격 증명 > 클라우드 자격 증명*을 선택하세요.
+. Azure 자격 증명의 경우 작업 메뉴를 선택한 다음 *자격 증명 편집*을 선택합니다.
+. 자격 증명 이름, 애플리케이션(클라이언트) ID, 디렉터리(테넌트) ID 및 클라이언트 암호를 입력하십시오.
+. *적용*을 선택합니다.
+
+
+
+
+[[delete-stored-azure-credentials]]
+== 저장된 Azure 자격 증명 삭제
+
+Backup and Recovery가 백업 대상 액세스에 해당 자격 증명을 더 이상 제공하지 않도록 더 이상 사용하지 않는 자격 증명 세트를 제거하십시오.
+
+자격 증명을 삭제하기 전에 해당 자격 증명을 사용하는 모든 백업 대상을 다른 자격 증명 세트로 변경하십시오.  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["NetApp Backup and Recovery에서 백업 대상의 자격 증명을 변경하십시오"^]를 참조하십시오.
+
+.단계
+. *관리 > 자격 증명 > 클라우드 자격 증명*을 선택하세요.
+. Azure 자격 증명의 경우 작업 메뉴를 선택한 다음 *자격 증명 삭제*를 선택합니다.
+. 삭제를 확인하세요.
+

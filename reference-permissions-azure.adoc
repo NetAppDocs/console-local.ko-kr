@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-azure.html 
+keywords: azure, permissions, service principal, blob storage, backup and recovery, search and restore 
+summary: NetApp Console 로컬 배포에서 NetApp Backup and Recovery를 위해 Microsoft Entra 서비스 주체에 필요한 Azure 권한을 검토하십시오. 
+---
+= NetApp Console 로컬 배포에서 NetApp Backup and Recovery에 대한 Azure 권한
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포에서 Blob Storage에 있는 Backup and Recovery 리소스를 관리할 수 있도록 NetApp Backup and Recovery에 필요한 Azure 권한을 부여하십시오.
+
+Console 로컬 배포에 자격 증명을 추가하는 Microsoft Entra 서비스 주체에 권한을 할당합니다. Console 로컬 배포 VM은 이러한 자격 증명을 사용하여 Azure API 요청을 수행합니다.
+
+
+
+[[required-azure-permissions-for-backup-and-recovery]]
+== 백업 및 복구에 필요한 Azure 권한
+
+표준 Backup and Recovery 작업을 위해 다음 권한을 부여하십시오:
+
+* Microsoft.Storage/storageAccounts/listkeys/action
+* Microsoft.Storage/storageAccounts/read
+* Microsoft.Storage/storageAccounts/write
+* Microsoft.Storage/storageAccounts/blobServices/containers/read
+* Microsoft.Storage/storageAccounts/listAccountSas/action
+* Microsoft.Resources/subscriptions/locations/read
+* Microsoft.Resources/subscriptions/resourceGroups/read
+* Microsoft.Resources/subscriptions/resourcegroups/resources/read
+* Microsoft.Resources/subscriptions/resourceGroups/write
+* Microsoft.Storage/storageAccounts/managementPolicies/read
+* Microsoft.Storage/storageAccounts/managementPolicies/write
+* Microsoft.Authorization/locks/write
+* Microsoft.Authorization/locks/read
+
+
+이러한 권한을 가진 사용자 지정 역할을 만들 수 있습니다. 자리 표시자를 바꾸고 백업 스토리지 리소스를 포함하는 가장 좁은 범위에 역할을 할당하십시오.
+
+[source, json]
+----
+{
+  "Name": "NetApp Backup and Recovery",
+  "Description": "Permissions required for NetApp Backup and Recovery.",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/listkeys/action",
+    "Microsoft.Storage/storageAccounts/read",
+    "Microsoft.Storage/storageAccounts/write",
+    "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+    "Microsoft.Storage/storageAccounts/listAccountSas/action",
+    "Microsoft.Resources/subscriptions/locations/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/resources/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/write",
+    "Microsoft.Storage/storageAccounts/managementPolicies/read",
+    "Microsoft.Storage/storageAccounts/managementPolicies/write",
+    "Microsoft.Authorization/locks/write",
+    "Microsoft.Authorization/locks/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/{subscriptionId}"
+  ]
+}
+----
+
+
+[[additional-azure-permissions-for-advanced-backup-and-recovery-operations]]
+== 고급 백업 및 복구 작업을 위한 추가 Azure 권한
+
+고급 Backup and Recovery 작업과 Search and Restore를 위해 다음 추가 권한을 부여하십시오:
+
+* Microsoft.KeyVault/vaults/accessPolicies/write
+* Microsoft.KeyVault/vaults/read
+* Microsoft.ManagedIdentity/userAssignedIdentities/assign/action
+* Microsoft.Network/networkInterfaces/delete
+* Microsoft.Network/networkInterfaces/read
+* Microsoft.Network/networkSecurityGroups/delete
+* Microsoft.Network/privateDnsZones/read
+* Microsoft.Network/privateDnsZones/write
+* Microsoft.Network/privateEndpoints/read
+* Microsoft.Network/privateEndpoints/write
+* Microsoft.Network/virtualNetworks/join/action
+* Microsoft.Resources/deployments/delete
+
+
+현재 목적지 요구 사항은  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html["NetApp Backup and Recovery의 백업 대상을 설정합니다"^]을(를) 참조하십시오.
+
+권한을 설정한 후 link:task-adding-azure-accounts.html["Console 로컬 배포에 Azure 자격 증명을 추가합니다"].

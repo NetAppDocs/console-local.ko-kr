@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: 콘솔 운영 역할은 NetApp Console 로컬 배포에서 이메일, 프록시, 알림 및 마이그레이션 설정에 대한 읽기 전용 액세스와 구성을 분리합니다. 
+---
+= NetApp Console 로컬 배포용 콘솔 운영 역할
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+콘솔 운영 역할은 NetApp Console 로컬 배포에서 이메일, 프록시, 알림 전달 및 마이그레이션 설정을 구성할 수 있는 사용자와 보기만 할 수 있는 사용자를 제어합니다.
+
+콘솔 로컬 배포에 처음 로그인하는 사용자는 조직 관리자 및 콘솔 운영 관리자 역할을 자동으로 부여받으므로, 해당 사용자는 Active IQ Unified Manager에서의 마이그레이션을 포함하여 콘솔 > 시스템 구성 페이지의 모든 항목을 구성할 수 있습니다. 다른 사용자에게 이러한 권한을 부여하려면 해당 사용자에게 콘솔 운영 관리자 역할을 추가하십시오. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["기존 멤버에게 액세스 역할을 추가하는 방법을 알아보세요"].
+
+link:concept-iam-choose-roles.html#platform-role-examples["Console 로컬 배포 관리를 위한 역할 선택 방법을 알아보십시오"].
+
+
+
+[[console-operations-role-permissions]]
+== 콘솔 작업 역할 권한
+
+콘솔 운영 관리자 권한과 콘솔 운영 뷰어 권한을 비교하여 누가 콘솔 > 시스템 구성 페이지를 구성할 수 있고 누가 보기만 할 수 있는지 결정하십시오.
+
+[cols="2,1,1"]
+|===
+| 권한 | [[console-operations-admin]]콘솔 운영 관리자 | [[console-operations-viewer]]콘솔 작업 뷰어 
+
+
+| 이메일 및 프록시 구성 보기 | 예 | 예 
+
+
+| 알림 전달 및 프록시 설정을 구성합니다. | 예 | 아니요 
+
+
+| 콘솔 구성 알림 보기 | 예 | 아니요 
+
+
+| Console 마이그레이션 알림 보기 | 예 | 예 
+
+
+| 마이그레이션 구성 보기 | 예 | 예 
+
+
+| 마이그레이션 설정을 구성합니다 | 예 | 아니요 
+|===

@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: task-adding-aws-accounts.html 
+keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery 
+summary: NetApp Backup and Recovery가 Amazon S3 백업 대상을 사용할 수 있도록 NetApp Console 로컬 배포에서 AWS 자격 증명을 생성하고 관리하십시오. 
+---
+= NetApp Console 로컬 배포에서 Backup and Recovery를 위한 AWS 자격 증명을 생성하고 관리합니다.
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Backup and Recovery가 승인된 Amazon S3 버킷에 액세스할 수 있도록 NetApp Console 로컬 배포에서 AWS 자격 증명을 추가하고 유지 관리하십시오.
+
+.필수 액세스 역할
+최고 관리자, 조직 관리자, 폴더 관리자 또는 플릿 관리자. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+
+
+
+[[create-an-aws-iam-user-and-access-key]]
+== AWS IAM 사용자 및 액세스 키 생성
+
+콘솔 로컬 배포에서 AWS의 승인된 Backup and Recovery 리소스를 관리할 수 있도록 필요한 권한을 가진 IAM 사용자 및 액세스 키를 생성합니다.
+
+.단계
+. IAM 사용자를 생성합니다.  https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html["AWS 계정에 IAM 사용자를 생성하십시오"^]을(를) 참조하십시오.
+. link:reference-permissions-aws.html["NetApp Backup and Recovery에 대한 AWS 권한"]을(를) 허용하는 고객 관리형 IAM 정책을 생성합니다.
++
+ https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html["IAM 정책 생성"^]을 참조하십시오.
+
+. 고객 관리 정책을 IAM 사용자에게 연결합니다.  https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html["IAM ID 권한 추가"^]을 참조하십시오.
+. IAM 사용자를 위한 액세스 키를 생성합니다.  https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html["IAM 사용자 액세스 키 관리"^]을(를) 참조하십시오.
+. 액세스 키 ID와 비밀 액세스 키를 안전한 위치에 보관하십시오. AWS는 키를 생성할 때만 비밀 액세스 키를 표시합니다.
+
+
+새로운 AWS 자격 증명이 사용 가능해지기까지 몇 분 정도 소요될 수 있습니다.
+
+
+
+[[add-aws-credentials-to-netapp-console-local-deployment]]
+== NetApp Console 로컬 배포에 AWS 자격 증명을 추가합니다.
+
+AWS 자격 증명을 Console 로컬 배포에 저장하여 Backup and Recovery가 승인된 Amazon S3 백업 대상을 탐색하고 관리할 수 있도록 합니다.
+
+.시작하기 전에
+* 콘솔 로컬 배포 VM이 HTTPS(TCP 443)를 통해  `sts.us-east-1.amazonaws.com`에 연결할 수 있도록 허용하십시오. 콘솔 로컬 배포는 이를 사용하여 액세스 키를 확인합니다. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["AWS 및 Azure 자격 증명에 필요한 아웃바운드 도메인에 대해 알아보십시오"].
+* 공용 AWS 클라우드용 자격 증명을 사용하십시오. 콘솔 로컬 배포는 AWS GovCloud (US) 등 정부 클라우드를 지원하지 않습니다.
+
+
+.단계
+. *관리 > 자격 증명*을 선택합니다.
+. *클라우드 자격 증명*을 선택하세요.
+. *자격 증명 추가*를 선택하세요.
+. 자격 증명 위치로 *Amazon Web Services*와 콘솔 로컬 배포를 선택하십시오.
+. 자격 증명 이름, 액세스 키 ID 및 비밀 액세스 키를 입력하십시오.
+. 정보를 검토하고 *추가*를 선택하십시오.
+
+
+.결과
+콘솔 로컬 배포는 자격 증명을 저장합니다. 자격 증명을 추가한 후에는 비밀 액세스 키가 표시되지 않습니다.
+
+
+
+[[use-aws-credentials-with-an-amazon-s3-backup-target]]
+== Amazon S3 백업 대상에 AWS 자격 증명 사용
+
+Backup and Recovery를 승인된 Amazon S3 버킷에 연결하여 오프사이트 백업 대상으로 사용할 수 있도록 하십시오.
+
+.시작하기 전에
+* NetApp Backup and Recovery에서 하나 이상의 워크로드를 탐색하십시오.
+* Backup and Recovery가 ONTAP 클러스터에 요구하는 S3 권한을 검토하십시오.  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["NetApp Backup and Recovery에 대한 S3 권한을 설정합니다."^]을(를) 참조하십시오.
+
+
+NetApp Backup and Recovery에서 백업 대상을 탐색하고 Console 로컬 배포에 저장한 AWS 자격 증명을 선택합니다. Backup and Recovery는 해당 자격 증명으로 액세스 권한이 있는 Amazon S3 버킷을 탐색하여 백업 대상으로 사용할 수 있도록 합니다. 단계에 대해서는 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["NetApp Backup and Recovery에서 백업 대상 탐색"^]를 참조하십시오.
+
+
+
+[[update-stored-aws-credentials]]
+== 저장된 AWS 자격 증명 업데이트
+
+AWS에서 액세스 키를 변경한 후에는 저장된 액세스 키를 교체하여 Backup and Recovery가 Amazon S3 백업 대상에 계속 접근할 수 있도록 하십시오.
+
+콘솔 로컬 배포를 위해서는 전체 자격 증명 세트를 교체해야 합니다.
+
+.단계
+. *관리 > 자격 증명 > 클라우드 자격 증명*을 선택하세요.
+. AWS 자격 증명의 경우 작업 메뉴를 선택한 다음 *자격 증명 편집*을 선택하십시오.
+. 자격 증명 이름, 액세스 키 ID 및 비밀 액세스 키를 입력하십시오.
+. *적용*을 선택합니다.
+
+
+
+
+[[delete-stored-aws-credentials]]
+== 저장된 AWS 자격 증명 삭제
+
+Backup and Recovery가 백업 대상 액세스에 해당 자격 증명을 더 이상 제공하지 않도록 더 이상 사용하지 않는 자격 증명 세트를 제거하십시오.
+
+자격 증명을 삭제하기 전에 해당 자격 증명을 사용하는 모든 백업 대상을 다른 자격 증명 세트로 변경하십시오.  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["NetApp Backup and Recovery에서 백업 대상의 자격 증명을 변경하십시오"^]를 참조하십시오.
+
+.단계
+. *관리 > 자격 증명 > 클라우드 자격 증명*을 선택하세요.
+. AWS 자격 증명의 경우 작업 메뉴를 선택한 다음 *자격 증명 삭제*를 선택하십시오.
+. 삭제를 확인하세요.
+

@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: task-backup-rec-setup.html 
+keywords: backup and recovery, set up, get started, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local 
+summary: NetApp Console 로컬 배포에서 라이선스를 추가하고, 역할을 할당하고, 클라우드 백업 대상에 대한 자격 증명을 추가하여 NetApp Backup and Recovery를 설정하십시오. 
+---
+= NetApp Console 로컬 배포에서 NetApp Backup and Recovery 설정
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Backup and Recovery로 ONTAP 워크로드를 보호하려면 NetApp Console 로컬 배포를 준비한 다음 서비스에서 보호를 설정하십시오.
+
+.필수 액세스 역할
+슈퍼 관리자, 조직 관리자, 폴더 또는 플릿 관리자. 라이선스를 추가하려면 슈퍼 관리자 또는 조직 관리자 권한이 필요합니다. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+
+
+
+[[license-advanced-backup-and-recovery-services-in-console-local-deployment]]
+== Console 로컬 배포에서 고급 Backup and Recovery 서비스 라이선스를 부여하십시오.
+
+고급 Backup and Recovery 서비스를 원하는 경우에만 라이선스가 필요합니다.
+
+* 라이선스 파일을 Console 로컬 배포에 업로드하십시오. link:task-manage-licenses.html#add-a-license["라이선스를 추가하는 방법을 알아보세요"].
+
+
+
+
+[[control-who-can-use-backup-and-recovery-in-console-local-deployment]]
+== Console 로컬 배포에서 Backup and Recovery를 사용할 수 있는 사용자를 제어합니다.
+
+* 각 구성원의 보호 임무에 맞는 백업 및 복구 역할을 선택하십시오. link:reference-iam-backup-rec-roles.html["Backup and Recovery 역할 검토"].
+* 조직, 폴더 또는 플릿 수준에서 역할을 할당합니다. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["멤버에게 액세스 역할을 추가하는 방법을 알아보세요"].
+
+
+
+
+[[connect-backup-and-recovery-to-amazon-s3-or-azure-blob-storage]]
+== Amazon S3 또는 Azure Blob Storage에 Backup and Recovery 연결
+
+Amazon S3 또는 Azure Blob Storage에 백업하는 경우 AWS 또는 Azure 자격 증명을 추가하십시오. Backup and Recovery는 이러한 자격 증명을 사용하여 백업 대상에 접근합니다. Console 로컬 배포는 Google Cloud 자격 증명 또는 클라우드 마켓플레이스 구독을 지원하지 않습니다.
+
+* IAM 사용자 액세스 키를 생성한 다음 콘솔 로컬 배포에 추가합니다. link:task-adding-aws-accounts.html["AWS 자격 증명을 추가하는 방법을 알아보세요"].
+* Microsoft Entra 서비스 주체를 생성한 다음 Console 로컬 배포에 추가합니다. link:task-adding-azure-accounts.html["Azure 자격 증명을 추가하는 방법을 알아보세요"].
+
+
+
+
+[[protect-your-ontap-workloads-with-backup-and-recovery]]
+== Backup and Recovery를 사용하여 ONTAP 워크로드를 보호하십시오
+
+* ONTAP 시스템에서 Backup and Recovery를 활성화하고 워크로드를 보호하십시오. https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment["NetApp Console 로컬 배포에서 Backup and Recovery를 사용하기 위한 준비"^].
+

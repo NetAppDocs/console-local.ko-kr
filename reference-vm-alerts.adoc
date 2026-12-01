@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: reference-vm-alerts.html 
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local 
+summary: NetApp Console 로컬 배포가 해당 VM에 대해 발생시키는 CPU, 메모리, 디스크 공간, 인증서 및 구성 경고를 심각도 및 임계값과 함께 검토하십시오. 
+---
+= NetApp Console 로컬 배포 VM 알림 참조
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포는 VM의 CPU, 메모리 또는 디스크 공간이 부족하거나, TLS 인증서 만료가 임박했거나, 구성 변경이 실패할 경우 경고 페이지에 경고를 발생시킵니다.
+
+
+
+[[resource-usage-alerts]]
+== 리소스 사용량 알림
+
+Console 로컬 배포 서비스 속도가 느려지거나, 시간 초과되거나, 실패하기 전에 VM에 더 많은 CPU, 메모리 또는 디스크 공간이 필요한 시기를 확인하십시오. 알림 텍스트에서는 배포 크기를 리소스 프로필이라고 부릅니다.
+
+link:task-console-local-increase-vm-size.html["VM 크기를 늘리는 방법을 알아보세요"].
+
+[cols="20,10,12,25,33"]
+|===
+| 알림 이름 | 심각성 | 영향권 | 발생하는 경우 | 권장 조치 
+
+
+| 콘솔 CPU 사용률이 높습니다 | 경고 | 성능 | 5분 평균 CPU 사용률이 10분 동안 80%를 초과하고 최대 90%입니다. | VM에 CPU를 추가한 다음 배포 크기를 늘릴 계획입니다. 
+
+
+| Console CPU 사용량이 위험 수준입니다 | 심각 | 성능 | 5분 평균 CPU 사용률이 10분 동안 90%를 넘습니다. | 가상 머신에 CPU를 추가한 다음 배포 크기를 늘리십시오(예: 소형에서 중형으로). 문제가 지속되면 NetApp 지원팀에 문의하십시오. 
+
+
+| 콘솔의 디스크 공간이 부족합니다 | 경고 | 용량 | 파일 시스템이 24시간 동안 80% 이상 최대 90%까지 찼습니다. | VM에 디스크 공간을 추가한 다음 배포 크기를 늘리도록 계획하십시오. 
+
+
+| 콘솔의 디스크 공간이 매우 부족합니다 | 심각 | 용량 | 파일 시스템 용량이 24시간 동안 90% 이상 차 있습니다. | VM에 디스크 공간을 추가한 다음 배포 크기를 예를 들어 소형에서 중형으로 늘려 Console 로컬 배포에서 추가된 용량을 사용하도록 하십시오. 문제가 지속되면 NetApp 지원팀에 문의하십시오. 
+
+
+| 콘솔 메모리 사용량이 높습니다 | 경고 | 가용성 | 메모리 사용률이 5분 동안 80%를 넘고 최대 90%에 달합니다. | VM에 메모리를 추가한 다음 배포 크기를 늘리도록 계획하십시오. 
+
+
+| 콘솔 메모리 사용량이 심각합니다 | 심각 | 가용성 | 메모리 사용률이 5분 동안 90%를 넘었습니다. | VM에 메모리를 추가한 다음 배포 크기를 늘리십시오(예: 소형에서 중형으로). 문제가 지속되면 NetApp 지원팀에 문의하십시오. 
+|===
+
+
+[[how-resource-usage-alerts-open-and-close]]
+== 리소스 사용량 알림이 열리고 닫히는 방법
+
+리소스 사용량 알림이 언제 닫히는지를 확인하여 수정 사항이 제대로 작동했는지 판단하세요.
+
+* 각 파일 시스템은 자체 디스크 경고를 발생시키며, 경고 세부 정보에는 마운트 지점의 이름이 표시됩니다.
+* 각 리소스에 대해 한 번에 하나의 심각도만 표시됩니다. 사용량이 90%를 초과하면 경고 대신 심각 경고가 표시됩니다.
+* 사용량이 임계값 아래로 떨어지면 알림은 자동으로 해제됩니다. 경고는 사용량이 80% 미만으로 유지되는 기간이 경고를 발생시킨 기간과 동일해지면 종료됩니다. 메모리는 5분, CPU는 10분, 디스크는 24시간입니다.
+
+
+
+
+[[configuration-and-certificate-alerts]]
+== 구성 및 인증서 알림
+
+실패한 VM 구성 변경이나 만료가 임박했거나 만료된 TLS 인증서를 찾아 수정하십시오.
+
+[cols="30,12,15,43"]
+|===
+| 알림 이름 | 심각성 | 영향권 | 설명 
+
+
+| 인증서가 만료되었습니다 | 심각 | 보안 | VM TLS 인증서가 만료되었습니다. 
+
+
+| 인증서 만료 임박 | 경고 | 보안 | VM TLS 인증서가 10일 후에 만료됩니다. 
+
+
+| NFS 영구 볼륨 구성 실패 | 심각 | 구성 | NFS 영구 볼륨 구성에 실패하여 NFS 영구 볼륨을 구성할 수 없었습니다. 
+
+
+| 프록시 구성 실패 | 심각 | 구성 | 프록시 구성이 적용되지 않았으며, 이는 프록시에 종속된 기능의 아웃바운드 통신에 영향을 미칠 수 있습니다. 
+
+
+| 리소스 프로필 구성 실패 | 심각 | 구성 | 배포 크기 변경을 적용할 수 없습니다. 
+|===
+.관련 정보
+* link:concept-console-alerts.html["NetApp Console 로컬 배포의 알림에 대해 알아보기"]
+* link:task-alerts-monitor.html["NetApp Console 로컬 배포에서 경고를 모니터링하고 조사합니다."]
+* link:task-install-ca-cert.html["NetApp Console 로컬 배포를 위해 CA에서 서명한 HTTPS 인증서를 설치합니다."]
+

@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: NetApp Console 로컬 배포 시 알려진 제한 사항에 대한 참조 자료입니다. 
 ---
 = NetApp Console 로컬 배포의 알려진 제한 사항
@@ -23,26 +23,28 @@ summary: NetApp Console 로컬 배포 시 알려진 제한 사항에 대한 참�
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== 10.42.0.0/16 및 10.43.0.0/16 범위의 IP 주소와 충돌 가능성
+[[inbound-access-is-limited-to-approved-ports]]
+=== 인바운드 액세스는 승인된 포트로 제한됩니다.
 
-NetApp Console 로컬 배포는 서비스 간 통신을 위해 고정 주소 공간을 사용합니다. 내부 네트워크에는 10.42.0.0/16 및 10.43.0.0/16 IP 범위가 사용됩니다. Console 로컬 배포를 설치하기 전에 Console 로컬 배포에 할당된 VLAN에서 이러한 IP 범위가 다른 VM, DHCP 범위, DNS 레코드 또는 로드 밸런서 VIP 풀에 할당되지 않았는지 확인하십시오.
+5.1.0 릴리스부터 Console 로컬 배포의 신규 설치 및 업그레이드 시 승인된 포트로만 인바운드 액세스가 허용되고 다른 모든 인바운드 트래픽은 차단됩니다. NetApp은 인바운드 포트 허용 목록에 대한 예외를 지원하지 않습니다. 차단된 포트에 의존하는 통합 또는 관리 프로세스는 설치 또는 업그레이드 후 작동이 중단됩니다.
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["VM 인터페이스의 IP 주소를 변경하는 방법을 알아보십시오."^]
+업그레이드하기 전에 종속성을 승인된 보안 포트로 이동하십시오. 웹 인터페이스에 액세스하려면 TCP 포트 443에서 HTTPS를 사용하십시오.
+
+콘솔 로컬 배포를 위한 link:reference-ports-on-prem.html#allowed-inbound-ports["허용된 인바운드 포트"] 및 link:reference-ports-on-prem.html#blocked-inbound-ports["차단된 인바운드 포트"]를 검토하십시오.
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === 공유 Linux 호스트는 지원되지 않습니다
 
-NetApp Console 로컬 배포는 다른 애플리케이션과 공유되는 VM에서는 지원되지 않습니다. VM은 NetApp Console 로컬 배포 전용이어야 합니다.
+Console 로컬 배포는 다른 애플리케이션과 공유하는 VM에서는 지원되지 않습니다. VM은 Console 로컬 배포 전용으로 사용해야 합니다.
 
 
 
 [[third-party-agents-and-extensions]]
 === 타사 에이전트 및 확장 기능
 
-타사 에이전트 또는 VM 확장 기능은 NetApp Console 로컬 배포 VM에서 지원되지 않습니다.
+콘솔 로컬 배포 VM에서는 타사 에이전트 또는 VM 확장 기능이 지원되지 않습니다.
 
 
 
@@ -59,3 +61,62 @@ NetApp Console 로컬 배포는 다른 애플리케이션과 공유되는 VM에�
 
 | Active Directory 통합 | 로컬 사용자와 Active Directory 사용자 간에 동일한 이메일 주소를 사용할 수 없습니다. 예를 들어, 최초 로컬 조직 관리자가 나중에 Active Directory 사용자로 자신을 추가하는 경우 다른 이메일 주소를 사용해야 합니다. 
 |===
+
+
+[[storagegrid-limitations]]
+== StorageGRID 제한 사항
+
+콘솔 로컬 배포는 StorageGRID 11.9, 12.0 및 12.1.0을 지원합니다. 특정 버전에만 적용되는 제한 사항이 있는 경우 해당 버전이 명시되어 있습니다.
+
+
+
+[[grid-manager-operations-not-available]]
+=== 그리드 관리자 작업을 사용할 수 없습니다
+
+Console 로컬 배포에서는 다음 Grid Manager 작업을 사용할 수 없습니다. 이러한 작업을 수행하려면 Grid Manager에 직접 로그인하십시오.
+
+[cols="1,3"]
+|===
+| 그리드 관리자 메뉴 | 사용할 수 없는 작업 
+
+
+| 사용자 | 로그아웃 링크, API 문서 링크, 비밀번호 변경 
+
+
+| 노드 | 노드 > SANtricity System Manager 탭에서 SANtricity System Manager에 액세스합니다. 알림을 볼 때 권장 조치에 있는 일부 링크를 선택합니다. 지원되지 않는 Grid Manager 페이지에 대한 링크는 작동하지 않습니다. 
+
+
+| 테넌트 | 테넌트 생성 마법사 또는 테넌트 페이지에서 테넌트 계정에 로그인합니다. 테넌트 관리자 사용. Console 로컬 배포에서 테넌트 계정을 생성할 수 있지만, 테넌트 사용자는 해당 위치에서 로그인할 수 없습니다. 
+
+
+| ILM | 스토리지 등급 링크 (11.9 및 12.0) 
+
+
+| 구성 | 그리드 암호, 보안 설정 > 브라우저 비활성 시간 초과, 싱글 사인온, SNMP 에이전트 > BMC 인터페이스용 MIB 파일 
+
+
+| 유지 관리 | 복구 패키지, 소프트웨어 업데이트 
+
+
+| 지원 | 그리드 토폴로지(11.9). 로그 수집(11.9). 12.0 및 12.1.0에서는 로그 수집이 지원되지만 로그 다운로드는 사용할 수 없습니다. Prometheus 메트릭 및 Grafana 대시보드에 대한 모든 링크. 레거시 알람에 대한 모든 옵션(11.9). 링크 비용(11.9 및 12.0). NMS 엔티티(11.9). 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== 업데이트된 표시 이름이 콘솔 로컬 배포에 나타나지 않습니다
+
+사이트 또는 그리드의 새 표시 이름을 정의하기 위해 이름 변경 절차를 사용하는 경우, 새 표시 이름이 Console 로컬 배포에 반영되지 않습니다. 시스템은 새 표시 이름 대신 시스템 이름을 계속 표시합니다.
+
+
+
+[[error-when-filtering-alerts]]
+=== 알림 필터링 중 오류 발생
+
+Console 로컬 배포에서 Grid Manager를 사용할 때, Alerts 페이지의 내용을 여러 필터로 필터링하면 오류가 발생합니다.
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== 그리드 페더레이션 연결 편집 중 오류 발생
+
+콘솔 로컬 배포에서 Grid Manager를 사용할 때 그리드 페더레이션 연결을 편집하면 게이트웨이 시간 초과 오류가 발생할 수 있습니다.

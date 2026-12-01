@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-identity-and-access-management.html 
 keywords: iam overview, overview, how iam works, iam example, organization, folders, fleets, resources, members, roles, permissions, resource hierarchy, identity and access management, access roles, iam, authentication, directory users, AD, Active Directory, directory services 
-summary: 'NetApp Console 로컬 배포의 ID 및 액세스 관리(IAM)를 사용하여 위치, 부서 또는 전체 시스템 등 비즈니스 계층 구조에 따라 리소스 액세스를 구성하고 제어하십시오.' 
+summary: 'NetApp Console 로컬 배포에서 ID 및 액세스 관리(IAM)를 사용하여 위치, 부서 또는 플릿별로 리소스 액세스를 제어하십시오.' 
 ---
 = NetApp Console 로컬 배포 ID 및 액세스 관리에 대해 알아보십시오
 :hardbreaks:
@@ -53,15 +53,7 @@ NetApp 콘솔 로컬 배포를 Active Directory와 통합하면 사용자가 기
 [[how-authorization-works]]
 == 권한 부여 방식
 
-사용자가 로그인하면 NetApp Console 로컬 배포는 RBAC를 사용하여 해당 사용자가 보고 수행할 수 있는 작업을 결정합니다.
-
-Active Directory 또는 LDAP 통합을 통해 인증이 처리됩니다. NetApp Console의 로컬 배포 권한 부여는 별도로 관리되며, 관리자는 조직, 폴더 또는 플릿 수준에서 미리 정의된 역할을 할당하여 각 구성원이 액세스할 수 있는 항목을 제어합니다.
-
-동일한 역할이라도 할당 범위에 따라 실질적인 액세스 권한이 달라집니다. 이 모델을 사용하면 중앙 관리자에게는 광범위한 액세스 권한을 부여하는 동시에 지역 또는 팀 수준 관리자에게는 자신이 관리하는 플릿에 대한 액세스 권한만 부여할 수 있습니다.
-
-조직 또는 폴더 수준에서 할당한 역할은 하위 범위에 상속됩니다. 이러한 상속 모델은 NetApp Console이 폴더 및 플릿 전반에 걸쳐 액세스 권한을 위임하는 방식의 핵심적인 부분입니다.
-
-NetApp은 최소 권한 원칙에 따라 NetApp Console 로컬 배포 역할을 설계하므로 각 역할에는 해당 작업에 필요한 권한만 포함됩니다.
+사용자가 로그인하면 NetApp Console 로컬 배포는 역할 기반 액세스 제어(RBAC)를 사용하여 해당 사용자가 보고 수행할 수 있는 작업을 결정합니다. Active Directory 또는 LDAP 통합은 로그인만 처리합니다. 조직, 폴더 또는 플릿 수준에서 미리 정의된 역할을 할당할 수 있으며, 이러한 역할은 하위 범위에 상속됩니다.
 
 link:concept-iam-rbac.html#role-inheritance["NetApp Console 로컬 배포의 역할 기반 액세스 제어 및 역할 상속에 대해 알아보십시오"].
 
@@ -70,15 +62,11 @@ link:concept-iam-rbac.html#role-inheritance["NetApp Console 로컬 배포의 역
 [[how-the-iam-hierarchy-works]]
 == IAM 계층 구조의 작동 방식
 
-NetApp Console 로컬 배포는 계층 구조를 사용하여 리소스를 그룹화하고 액세스 범위를 지정합니다. 최상위에는 조직이 있고, 그 아래에 폴더, 플릿, 그리고 해당 플릿과 연결된 리소스(하위 폴더 포함)가 있습니다.
+NetApp Console 로컬 배포는 리소스를 조직, 폴더, 플릿, 그리고 해당 플릿과 연결된 리소스 순의 계층 구조로 그룹화합니다. 폴더 및 플릿 설계는 각 역할 할당이 적용되는 범위를 설정하고 관리를 위임할 수 있게 합니다. 예를 들어, 폴더 또는 플릿 관리자는 자신이 소유한 계층 구조의 일부만 관리합니다.
 
-이러한 계층 구조 덕분에 위임이 가능합니다. 예를 들어, 조직 관리자는 조직 전체의 액세스를 관리할 수 있는 반면, 폴더 또는 플릿 관리자는 자신이 소유한 계층 구조 내의 리소스와 구성원만 관리할 수 있습니다.
+* link:concept-folders-fleets-overview.html["NetApp Console 로컬 배포에서 폴더 및 플릿에 대해 알아보기"].
+* link:task-iam-manage-folders-fleets.html["조직에 폴더와 플릿을 추가하는 방법을 알아보세요"].
 
-NetApp Console IAM은 세 가지 유형의 구성 요소로 구성됩니다. 계층 구조를 정의하는 조직 구성 요소, 해당 계층 구조 내에 할당된 리소스, 그리고 누가 무엇에 액세스할 수 있는지를 제어하는 멤버 및 역할입니다.
-
-역할은 이러한 계층 구조를 통해 상속되므로 폴더 및 플릿 설계는 각 액세스 할당이 적용되는 범위에 직접적인 영향을 미칩니다.
-
-link:task-iam-manage-folders-fleets.html["조직에 플릿을 추가하는 방법을 알아보십시오."^].
 
 
 
@@ -100,11 +88,13 @@ link:task-manage-member-security.html["멤버 보안 관리 방법을 알아보�
 
 NetApp Console 로컬 배포의 IAM에는 액세스 관련 활동을 검토하고 내보낼 수 있는 기능이 포함되어 있습니다.
 
-감사 페이지에서는 멤버 추가, 플릿 생성, 리소스 연결 등 조직 관리와 관련된 작업을 검토할 수 있습니다. 또한 테넌시 서비스별로 감사 기록을 필터링하여 IAM 관련 변경 사항에 집중하거나 감사 로그를 외부 시스템으로 내보낼 수 있습니다.
+감사 페이지에서는 구성원 추가, 플릿 생성, 리소스 연결 등 조직 관리와 관련된 작업을 검토할 수 있습니다. 또한 테넌시 서비스별로 감사 기록을 필터링하여 IAM 관련 변경 사항에 집중할 수 있습니다. 웹훅을 통해 감사 로그를 검토자에게 알림을 보내거나 액세스 검토 워크플로를 시작하도록 구성된 애플리케이션으로 내보냅니다.
 
 감사 가능성은 중요한 IAM 원칙입니다. 이를 통해 누가 액세스 권한을 변경했는지, 변경이 언제 발생했는지, 변경이 성공적이었는지 여부를 확인할 수 있기 때문입니다.
 
 link:task-audit-console-activity.html["NetApp Console 로컬 배포 활동을 감사하는 방법을 알아보십시오."].
+
+link:reference-audit-actions-services.html["감사 페이지의 서비스 및 조치에 대해 알아보십시오."].
 
 
 

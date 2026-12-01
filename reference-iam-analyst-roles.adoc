@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: 운영 지원 분석가 역할을 사용자에게 할당하면 해당 사용자에게 알림 및 모니터링 기능에 대한 접근 권한이 부여됩니다. 이 역할을 가진 사용자는 지원 사례도 접수할 수 있습니다. 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: 운영 지원 분석가 역할은 구성원에게 NetApp Console 로컬 배포에서 경고, 알림 및 감사 활동을 모니터링할 수 있는 액세스 권한을 제공합니다. 
 ---
-= NetApp Console 로컬 배포에서 운영 지원 분석가 액세스 역할
+= NetApp Console 로컬 배포 관련 운영 지원 분석가 역할
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: 운영 지원 분석가 역할을 사용자에게 할당하면 해당 �
 
 
 [role="lead"]
-NetApp Console 로컬 배포 환경에서는 사용자에게 운영 지원 분석가 역할을 할당하여 경고 및 모니터링에 대한 액세스 권한을 부여할 수 있습니다.
+NetApp Console 로컬 배포에서 운영 지원 분석가 역할은 구성원에게 경고, 알림 및 감사 활동을 모니터링하는 데 필요한 액세스 권한을 제공합니다.
+
+link:concept-iam-choose-roles.html#application-role-examples["스토리지 관리 및 모니터링을 위한 역할 선택 방법을 알아보세요"].
 
 
 
-[[operational-support-analyst]]
-== 운영 지원 분석가
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== 운영 지원 분석가 권한
+
+운영 지원 분석가의 권한을 검토하여 경고, 알림 및 감사 활동을 모니터링하는 구성원이 수행할 수 있는 작업을 확인하십시오.
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ NetApp Console 로컬 배포 환경에서는 사용자에게 운영 지원 분�
 | 감사 페이지 및 알림 보기 | 예 
 
 
-| 알림 보기, 다운로드 및 구성 | 예 
+| 알림을 확인 및 다운로드하고, 알림 통보 규칙을 구성합니다. | 예 
 |===

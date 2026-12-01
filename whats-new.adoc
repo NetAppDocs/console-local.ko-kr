@@ -18,9 +18,262 @@ NetApp Console 로컬 배포의 최신 릴리스에 포함된 새로운 기능 �
 
 
 
+[[01-december-2026]]
+== 2026년 12월 1일
+
+
+
+[[administration-features]]
+=== 관리 기능
+
+관리 기능을 사용하면 액세스, 네트워크 연결, 감사, 지원 데이터, 마이그레이션 및 VM을 포함하여 NetApp Console 로컬 배포를 설정, 보호 및 유지 관리할 수 있습니다. 업그레이드하기 전에 인바운드 포트 변경 사항을 검토하십시오. 차단된 포트의 연결이 작동을 멈출 수 있습니다.
+
+
+
+==== 콘솔 작업 역할을 사용하여 시스템 설정에 대한 액세스를 제어하십시오.
+
+이제 NetApp Console 로컬 배포의 콘솔 > 시스템 구성 페이지에서 누가 설정을 구성하고 누가 보기만 할 수 있는지 제어할 수 있습니다. 콘솔 운영 관리자는 설정을 구성하고, 콘솔 운영 보기 사용자는 설정을 변경하지 않고 검토합니다. https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html["콘솔 운영 역할에 대해 알아보십시오"^].
+
+
+
+==== 한 페이지에서 멤버를 추가하고 역할을 할당하십시오
+
+이제 NetApp Console 로컬 배포의 한 페이지에서 멤버를 추가하고 역할을 할당할 수 있으므로 새 사용자가 더 빠르게 액세스 권한을 얻을 수 있습니다. 역할 범주 대신 검색 가능한 하나의 역할 목록에서 선택할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["멤버 추가 및 역할 할당에 대해 알아보세요"^] 및 https://docs.netapp.com/us-en/console-local/task-iam-manage-roles.html["멤버 액세스 관리에 대해 알아보십시오"^].
+
+
+
+==== Active Directory 그룹에 역할 할당
+
+이제 NetApp 콘솔 로컬 배포에서 Active Directory 그룹을 페더레이션 그룹으로 추가하고 조직, 폴더 또는 플릿 수준에서 액세스 역할을 할당하여 디렉터리 기반 팀을 더 빠르게 온보딩할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["Active Directory 그룹 역할에 대해 알아보십시오"^] 및 https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["Active Directory 통합에 대해 알아보세요"^].
+
+
+
+==== 여러 도메인 컨트롤러에서 인증을 사용할 수 있도록 유지
+
+이제 백업 도메인 컨트롤러를 추가하여 기본 도메인 컨트롤러에 장애가 발생할 경우 NetApp 콘솔 로컬 배포에서 디렉터리 인증을 계속 사용할 수 있습니다. 또한 UPN 또는 Bind DN으로 연결하고, 디렉터리 검색을 특정 OU로 제한하고, Active Directory 통합을 삭제하지 않고 업데이트할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["Active Directory 통합에 대해 알아보세요"^].
+
+
+
+==== Active Directory 장애 발생 시에도 액세스 유지
+
+이제 Active Directory를 사용할 수 없거나 조직 관리자를 사용할 수 없는 경우 로컬 관리자 사용자가 NetApp Console 로컬 배포에 대한 비상 액세스 권한을 유지할 수 있도록 설정할 수 있습니다. 이를 통해 장애 발생 시 사용자를 관리하고 역할을 업데이트할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html["로컬 관리자 사용자에 대해 알아보세요"^].
+
+
+
+==== 프록시를 통해 아웃바운드 트래픽 라우팅
+
+이제 명시적 또는 투명 프록시 서버를 구성하여 NetApp Console 로컬 배포에서 나가는 인터넷 트래픽이 조직의 네트워크 정책을 따르도록 할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["프록시 서버 구성 알아보기"^].
+
+
+
+==== CA 서명 인증서로 연결을 보호하십시오
+
+이제 NetApp Console 로컬 배포에 CA 서명 HTTPS 인증서를 설치하여 연결이 조직의 보안 정책을 준수하도록 할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["CA 서명 HTTPS 인증서에 대해 알아보세요"^].
+
+
+
+==== 감사 페이지에서 콘솔 어시스턴트 워크플로를 검토하십시오.
+
+이제 다른 감사 대상 작업과 함께 NetApp Console 로컬 배포의 감사 페이지에서 콘솔 어시스턴트 워크플로를 찾을 수 있습니다. 워크플로를 펼쳐 시스템 권장 사항 등 세부 정보를 확인하십시오. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows["콘솔 어시스턴트 워크플로 검토에 대해 알아보십시오"^].
+
+
+
+==== 상관 관계 ID를 사용하여 ONTAP 변경 사항에 대한 작업 추적
+
+이제 NetApp Console 로컬 배포에서 수행된 작업을 해당 작업이 만든 ONTAP 변경 사항까지 추적할 수 있습니다. 콘솔 로컬 배포는 감사 이벤트, ONTAP 감사 로그 및 변경된 ONTAP 오브젝트의 주석에 하나의 상관관계 ID를 추가하므로, SIEM 툴에서 하나의 타임라인을 구축할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap["콘솔 작업을 ONTAP으로 추적하는 방법에 대해 알아보기"^].
+
+
+
+==== 감사 로그를 웹훅 대상으로 내보내기
+
+이제 NetApp 콘솔 로컬 배포에서 웹훅 대상으로 감사 로그를 내보낼 수 있으므로 외부 애플리케이션에서 기록된 작업에 주의가 필요할 때 팀에 알림을 보내거나 검토 워크플로를 시작할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#export-audit-logs-to-external-applications["감사 로그 내보내기에 대해 알아보십시오"^].
+
+
+
+==== AutoSupport가 NetApp 지원팀에 로그 및 알림을 전송하는 시점을 변경합니다.
+
+이제 AutoSupport 설정을 NetApp 콘솔 로컬 배포에서 검토하고 스토리지 시스템 로그 및 경고를 NetApp 지원팀에 전송하는 시점을 변경할 수 있습니다. AutoSupport는 기본적으로 활성화되어 있습니다. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["AutoSupport 구성에 대해 알아보기"^].
+
+
+
+==== 업그레이드하기 전에 차단된 인바운드 포트에서 연결을 이동하십시오.
+
+릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. 웹 인터페이스용 TCP 포트 9083 등 다른 포트를 사용하는 통합은 설치 또는 업그레이드 후 작동이 중지되므로, 업그레이드하기 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["NetApp Console 로컬 배포를 위한 네트워크 포트에 대해 알아보십시오."^].
+
+
+
+==== Active IQ Unified Manager에서 마이그레이션
+
+이제 안내에 따라 한 번의 마이그레이션으로 Active IQ Unified Manager 클러스터, 사용자 및 설정을 NetApp 콘솔 로컬 배포로 이동한 다음, 90일간의 기간별 데이터를 가져와 추세를 유지할 수 있습니다. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html["마이그레이션 계획에 대해 알아보십시오"^] 및 https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html["Unified Manager에서 마이그레이션하는 방법에 대해 알아보세요"^].
+
+
+
+==== 배포 크기를 선택하고 나중에 늘리십시오
+
+이제 NetApp Console 로컬 배포를 설치할 때 관리할 스토리지 시스템 수에 따라 소형, 중형 또는 대형 배포 크기를 선택할 수 있습니다. 환경이 확장됨에 따라 크기를 늘릴 수 있지만, 더 작은 크기로 되돌릴 수는 없습니다. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["OVA 파일을 이용한 설치 방법에 대해 알아보세요"^] 및 https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["VM 크기를 늘리는 방법에 대해 알아보세요"^].
+
+
+
+==== 포드 및 서비스 네트워크 CIDR 변경
+
+이제 기본 범위가 네트워크와 충돌하는 경우 유지 관리 콘솔에서 NetApp Console 로컬 배포의 내부 포드 및 서비스 네트워크 범위를 변경할 수 있습니다. 이 변경으로 인해 VM이 재시작되므로 다운타임을 계획하십시오. https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs["포드 및 서비스 네트워크 CIDR을 변경하는 방법을 알아보세요"^].
+
+
+
+==== VM 리소스, 인증서 만료 및 구성 변경 실패에 대한 알림을 받으십시오
+
+이제 서비스 속도가 느려지거나 실패하기 전에 리소스를 추가할 수 있도록 NetApp Console 로컬 배포 VM의 CPU, 메모리 또는 디스크 공간이 부족해지는 시기를 확인할 수 있습니다. 또한 알림 페이지에는 TLS 인증서 만료가 임박한 경우나 프록시 또는 배포 크기 변경 등 구성 변경이 실패한 경우도 표시됩니다. https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html["콘솔 로컬 배포 VM 알림에 대해 알아보세요"^].
+
+
+
+[[storage-management-features]]
+=== 스토리지 관리 기능
+
+스토리지 관리 기능을 사용하면 콘솔 로컬 배포에서 관리하는 스토리지 시스템을 추가, 프로비저닝, 모니터링 및 보호하고 경고 및 이벤트에 대응할 수 있습니다.
+
+
+
+==== 스토리지 역할을 사용하여 알림 관리
+
+이제 스토리지 관리자는 NetApp Console 로컬 배포에서 알림 규칙을 보고, 생성하고, 수정하고, 삭제할 수 있습니다. 스토리지 뷰어는 규칙을 변경하지 않고도 알림을 볼 수 있습니다. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html["스토리지 역할 권한에 대해 알아보세요"^] 및 https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["알림 규칙에 대해 알아보십시오"^].
+
+
+
+==== 알림과 함께 이벤트 보기
+
+이제 상태 기반 알림과 별도로 알림 개요 페이지의 이벤트 탭에서 자동 볼륨 크기 조정이나 자율 엔진 작업 등 이벤트의 실시간 피드를 볼 수 있습니다. https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html["이벤트 보기에 대해 알아보기"^] 및 https://docs.netapp.com/us-en/console-local/concept-console-alerts.html["알림 및 이벤트에 대해 알아보십시오"^].
+
+
+
+==== 경고, 이벤트 또는 둘 다에 대한 알림을 라우팅합니다.
+
+이제 플릿, 시스템 또는 스토리지 클래스별로 조건을 지정하여 경고, 이벤트 또는 둘 다에 일치하는 알림 규칙을 생성할 수 있습니다. 이를 통해 작업 완료 등 운영 이벤트를 기존에 경고에 사용하던 동일한 알림 채널을 통해 라우팅할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["알림 규칙 설정 방법에 대해 알아보세요"^]
+
+
+
+==== 알림 모니터를 검토하고 맞춤 설정하세요
+
+이제 NetApp Console 로컬 배포의 모니터 페이지에서 NetApp이 제공하는 모든 경고 모니터 및 이벤트 모니터를 검토할 수 있습니다. 경고 모니터를 활성화 또는 비활성화하고 임계값을 조정할 수 있습니다. https://docs.netapp.com/us-en/console-local/concept-alert-event-rules.html["경보 및 이벤트 모니터에 대해 알아보세요"^].
+
+
+
+==== 플릿 인벤토리 전체의 보호 및 상태를 모니터링하십시오
+
+이제 플릿 전체의 보호 범위 및 관계 상태를 검토하고 시스템, SVM, 볼륨 등에서 하드웨어 및 운영 상태를 모니터링할 수 있습니다. 새로운 보호 및 상태 보기는 NetApp Console 로컬 배포 플릿 인벤토리의 용량, 성능 및 보안 보기와 함께 제공됩니다. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html["인벤토리를 사용한 플릿 모니터링에 대해 알아보십시오."^].
+
+
+
+==== 레이블을 사용하여 스토리지에 태그를 지정하고 정리하십시오.
+
+이제 레이블 카탈로그와 조직 전체 레이블링 규칙을 생성하고, 검색 또는 프로비저닝 중에 시스템, SVM, 볼륨 및 LUN에 수동으로 레이블을 적용할 수 있습니다. 카탈로그를 관리하려면 Label admin 역할을 할당하고 레이블을 적용하려면 Label user 역할을 할당하십시오. https://docs.netapp.com/us-en/console-local/concept-labels.html["라벨에 대해 알아보세요"^].
+
+
+
+==== 스토리지를 프로비저닝할 때 시스템 권장 사항을 받아보세요
+
+스토리지 클래스를 사용하여 볼륨 또는 LUN을 프로비저닝할 때 이제 스토리지 클래스 정책과의 적합성을 기준으로 순위가 매겨진 상위 권장 시스템 중에서 선택할 수 있습니다. 볼륨 및 LUN 생성은 이제 백그라운드 작업으로 실행되며, 시작, 완료 또는 실패 시 알림을 받게 됩니다. https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html["스토리지 프로비저닝에 대해 알아보세요"^].
+
+
+
+==== 기존 볼륨에 스토리지 클래스 연결
+
+이제 NetApp Console 로컬 배포에서 기존 볼륨의 스토리지 클래스를 연결, 변경 또는 제거하여 해당 클래스에 따라 볼륨을 모니터링할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-storage-class-volume-associate.html["볼륨에 스토리지 클래스를 연결하는 방법에 대해 알아보십시오"^].
+
+
+
+==== 스토리지 클래스 드리프트에 대한 자동 수정 기능을 켜십시오.
+
+이제 시스템에서 정의한 스토리지 클래스에 대해 자동 수정 기능을 활성화할 수 있습니다. 이렇게 하면 일치하는 드리프트 경고가 발생할 때 NetApp Console 로컬 배포에서 예상되는 자동 증가 또는 스냅샷 정책 설정을 복원합니다. https://docs.netapp.com/us-en/console-local/task-storage-class-drift-remediate.html["스토리지 클래스 드리프트 해결에 대해 알아보십시오."^].
+
+
+
+==== StorageGRID 및 E-Series 시스템을 추가하십시오
+
+이제 온프레미스 ONTAP 클러스터 외에도 동일한 안내식 시스템 추가 흐름을 사용하여 StorageGRID 및 E-Series 시스템을 NetApp Console 로컬 배포에 추가할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-add-systems.html["시스템 추가에 대해 알아보세요"^].
+
+
+
+==== 그룹 및 일괄 수정 알림
+
+이제 '수정 가능한 알림' 탭에서 알림 규칙별로 그룹화된 알림을 검토하고, 각 알림을 개별적으로 처리하는 대신 전체 그룹에 대해 단일 수정 조치를 적용하거나 알림을 해제할 수 있습니다. https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html["경고 해결 조치에 대해 알아보십시오"^].
+
+
+
+==== 홈 페이지에서 수정 가능한 경고 그룹을 찾으십시오.
+
+이제 NetApp Console 로컬 배포의 홈 페이지에서 직접 해결할 수 있는 경고 그룹을 검토할 수 있습니다. 이 목록은 권장 해결 방법 카드를 대체합니다. https://docs.netapp.com/us-en/console-local/task-storage-dashboard.html["홈페이지 지표에 대해 알아보십시오"^].
+
+
+
+==== ONTAP 업그레이드를 계획하고 모니터링합니다
+
+이제 업그레이드 대시보드에서 플릿 전체의 업그레이드 준비 상태, CVE 노출 및 ONTAP 버전 분포를 확인하고, 자동화된 사전 점검 및 사후 점검을 통해 단일 시스템 업그레이드를 계획할 수 있습니다. 진행 중인 업그레이드를 추적하고 전체 플릿의 업그레이드 기록을 검토하십시오. ONTAP 업그레이드는 NetApp Console 로컬 배포에서 기술 미리 보기로 제공됩니다. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["ONTAP 업그레이드에 대해 알아보기"^] 및 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["모니터링 업그레이드에 대해 알아보세요"^].
+
+
+
+==== MetroCluster 플릿 관계를 모니터링합니다
+
+이제 다른 보호 관계와 동일한 플릿 보기에서 ONTAP MetroCluster 보호 관계 및 해당 상태를 추적할 수 있습니다. https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html["MetroCluster 플릿 지원에 대해 알아보십시오"^].
+
+
+
+==== E-Series 및 StorageGRID 알림을 모니터링하십시오
+
+이제 NetApp Console 로컬 배포에서 ONTAP 및 NetApp Backup and Recovery 경고와 동일한 경고 페이지에서 E-Series 및 StorageGRID 경고를 모니터링할 수 있습니다. 각 경고에는 심각도와 영향 영역이 포함되어 있으며, 이러한 경고를 알림 규칙에 포함할 수 있습니다. https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html["E-Series 알림에 대해 알아보십시오"^] 및 https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html["StorageGRID 알림에 대해 알아보십시오"^].
+
+
+
+==== 메트릭, 프로비저닝 및 ONTAP 관리에 콘솔 도우미를 사용하십시오.
+
+이제 NetApp Console 로컬 배포에서 콘솔 도우미를 사용하여 용량 및 성능 지표를 분석하고, 프로비저닝 권장 사항을 확인하거나 볼륨, LUN 및 CIFS/SMB 공유를 프로비저닝하고, 지원되는 ONTAP 관리 작업을 수행할 수 있습니다. 사용 가능한 작업은 사용자의 역할에 따라 다릅니다. 콘솔 도우미는 기술 미리 보기 기능입니다. https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html["지원되는 Console 어시스턴트 작업에 대해 알아보세요."^].
+
+
+
+==== 콘솔 어시스턴트가 사용자에게 묻지 않고 수행할 작업을 제어합니다
+
+이제 NetApp Console 로컬 배포에서 콘솔 어시스턴트가 사용할 기능과 각 기능에 부여할 자율성 수준을 선택할 수 있으므로 스토리지 변경 사항에 대해 팀에서 필요한 검토를 받을 수 있습니다. 스토리지 분석 및 스토리지 관리의 경우 끄기, 새 요청 시 승인 요청 또는 승인 없이 어시스턴트가 진행하도록 허용을 선택하십시오. 콘솔 어시스턴트는 기술 미리 보기 기능입니다. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities["콘솔 도우미가 작업을 수행하기 전에 언제 질문할지 선택하는 방법을 알아보십시오."^].
+
+
+
+[[data-services-features]]
+=== 데이터 서비스 기능
+
+데이터 서비스 기능은 NetApp 데이터 보호 및 복구 서비스를 콘솔 로컬 배포 환경에 통합하고, 각 서비스 사용 권한을 제어하는 역할을 제공합니다.
+
+콘솔 로컬 배포 5.1.0에는 다음 데이터 서비스 버전이 포함됩니다.
+
+[cols="2,1,3"]
+|===
+| 제품명 | 버전 | 이전 릴리스 이후 변경 사항 
+
+
+| NetApp Backup and Recovery | 5.9.0 |  https://docs.netapp.com/us-en/console-relnotes/whats-new.html#09-november-2026["NetApp Console 페이지의 새로운 기능"^]로 이동합니다. 
+
+
+| NetApp Disaster Recovery | 4.3.9 | 콘솔 로컬 배포의 첫 번째 릴리스입니다.  https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html#09-november-2026["NetApp Disaster Recovery 페이지의 새로운 기능"^](으)로 이동하십시오. 
+|===
+
+
+==== NetApp Disaster Recovery를 통해 VMware 및 Kubernetes 애플리케이션을 보호하고 복구하십시오.
+
+이제 NetApp Console 로컬 배포에서 NetApp Disaster Recovery를 사용하여 VMware 및 Kubernetes 애플리케이션을 보호하고 장애, 오류 또는 계획된 유지보수 후 복구할 수 있습니다. Disaster Recovery 역할은 서비스를 사용할 수 있는 사용자를 제어합니다. https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html["재해 복구 역할에 대해 알아보십시오."^] 및 https://docs.netapp.com/us-en/console-local/concept-data-services.html["데이터 서비스에 대해 알아보기"^].
+
+
+
+==== NetApp Backup and Recovery에 대한 AWS 및 Azure 자격 증명 관리
+
+이제 NetApp Backup and Recovery를 NetApp Console 로컬 배포에 저장된 AWS 또는 Azure 자격 증명을 사용하여 클라우드 백업 대상에 연결하고, 서로 다른 계정 또는 액세스 범위에 대해 별도의 자격 증명 세트를 관리할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html["AWS 자격 증명에 대해 알아보세요"^] 또는 https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html["Azure 자격 증명에 대해 알아보세요"^].
+
+
+
+[[10-august-2026]]
+== 2026년 8월 10일
+
+
+
 [[introducing-netapp-console-local-deployment]]
 === NetApp Console 로컬 배포 소개
 
-https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["NetApp Console 로컬 배포 알아보기"].
+https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["NetApp Console 로컬 배포 알아보기"^].
 
-https://docs.netapp.com/us-en/console-local/console-differences.html["NetApp Console 로컬 배포와 NetApp Console SaaS 및 프라이빗 모드의 차이점을 알아보십시오."].
+https://docs.netapp.com/us-en/console-local/console-differences.html["NetApp Console 로컬 배포와 NetApp Console SaaS 및 프라이빗 모드의 차이점을 알아보십시오."^].

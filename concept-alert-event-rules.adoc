@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: 수정된 기본값 및 스토리지 클래스 등 NetApp Console 로컬 배포의 경고 및 이벤트 모니터에 대해 알아보십시오. 
+---
+= NetApp Console 로컬 배포에서 경고 및 이벤트 모니터에 대해 알아보십시오.
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포의 모니터 페이지에서는 NetApp에서 제공하는 모든 경고 모니터 및 이벤트 모니터와 사용자가 직접 설정한 모든 사용자 지정 설정을 한눈에 볼 수 있습니다.
+
+.필수 액세스 역할
+최고 관리자, 조직 관리자 또는 스토리지 관리자는 모니터를 사용자 지정할 수 있습니다. 다른 모든 역할은 모니터 페이지를 볼 수 있습니다. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+
+
+
+[[why-shipped-monitors]]
+== 모니터를 배송하는 이유
+
+NetApp은(는) 모든 경고 모니터와 이벤트 모니터를 선택, 분류 및 버전 관리하고 NetApp Console 로컬 배포 릴리스와 함께 업데이트를 제공합니다. 원시 ONTAP EMS 또는 E-Series MEL 신호에서 새 경고 모니터 또는 이벤트 모니터를 생성할 수 없습니다. 대신 다음을 수행하십시오:
+
+* 기본 제공되는 모니터를 활성화 또는 비활성화합니다.
+* 출하된 모니터에 임계값이 설정되어 있는 경우, 해당 임계값을 조정하십시오. 이 임계값은 조직 전체에 적용됩니다.
+* 지원 담당자를 통해 NetApp에 모니터링 페이지에 아직 포함되지 않은 조건에 대한 보장을 추가해 달라고 요청하십시오.
+
+
+이 접근 방식을 사용하면 전체 자산에 걸쳐 심각도, 오브젝트 바인딩 및 복구 지침이 일관되게 유지되며, 업그레이드 후에도 모니터 식별자가 안정적으로 유지됩니다.
+
+
+
+[[tabs]]
+== 탭
+
+*모니터* 페이지는 선택한 서비스(*모든 서비스*, *백업 및 복구*, *콘솔*, *E-Series*, *ONTAP 관리* 또는 *StorageGRID*)에 따라 필터링되어 모니터를 탭으로 정리합니다:
+
+* *경고 모니터*: NetApp에서 제공하는 경고 모니터입니다. 각 행에는 경고 이름, 서비스, 영향 영역, 심각도, 경고 소스 및 임계값이 표시됩니다. *상태* 스위치를 사용하여 모니터를 활성화 또는 비활성화하십시오.
+* *수정된 기본값*: 설정이 NetApp 기본값과 다른 경고 모니터입니다. 각 행에는 경고 이름, 서비스, 심각도, 경고 소스, 기본값 및 임계값이 표시됩니다.
+* *스토리지 클래스*: Console 로컬 배포가 스토리지 클래스 정의에서 자동으로 파생하는 경고 모니터의 읽기 전용 보기입니다. 이러한 모니터는 스토리지 클래스를 저장할 때 자동으로 업데이트되므로 이 탭이 아닌 스토리지 클래스에서 관리합니다. link:concept-storage-classes.html["스토리지 클래스에 대해 알아보기"].
+* *이벤트 모니터*: NetApp Console 로컬 배포 및 연결된 서비스에서 발생시킬 수 있는 운영 이벤트 유형에 대한 읽기 전용 레지스트리입니다.
+
+
+
+
+[[related-information]]
+== 관련 정보
+
+* link:concept-console-alerts.html["알림 및 이벤트에 대해 알아보십시오"]
+* link:task-console-events-monitor.html["이벤트 보기"]
+* link:task-alert-rules-manage.html["알림 규칙 생성 및 관리"]
+* link:concept-storage-classes.html["스토리지 클래스에 대해 알아보기"]
+

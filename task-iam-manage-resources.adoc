@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-resources.html 
 keywords: resource, hierarchy, association, access, resource permissions, resource hierarchy, iam, identity and access management 
-summary: NetApp Console 로컬 배포 조직에서 플릿 및 폴더에 사용자를 추가하여 리소스에 대한 사용자 액세스를 제어하십시오. 플릿 수준에서 사용자에게 액세스 권한을 부여하십시오. 
+summary: NetApp Console 로컬 배포 조직의 플릿 및 폴더에 리소스를 추가하여 사용자 액세스를 제어하고 플릿 수준에서 액세스 권한을 부여하십시오. 
 ---
 = NetApp Console 로컬 배포에서 폴더 및 플릿의 리소스를 관리합니다.
 :hardbreaks:

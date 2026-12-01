@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: 각 사용자의 NetApp Console 로컬 배포 역할을 관리, 스토리지 관리 및 데이터 서비스 업무에 맞게 조정하십시오. 
+---
+= NetApp Console 로컬 배포 사용자의 액세스 역할 선택
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포에서 각 사용자의 역할을 관리, 스토리지 및 데이터 서비스 업무에 맞춰 조정하면 필요한 액세스 권한만 부여할 수 있습니다.
+
+Console 로컬 배포를 관리할 담당자, 스토리지를 다룰 담당자, 데이터를 보호하거나 조사할 담당자를 결정하십시오. 그런 다음 각 사용자에게 필요한 리소스가 있는 폴더 또는 플릿에서 해당 업무를 포괄하는 가장 제한적인 역할을 부여하십시오.
+
+* link:concept-iam-rbac.html["역할 및 범위가 액세스를 제어하는 방법을 알아보십시오"].
+* link:reference-iam-predefined-roles.html["문서화된 모든 액세스 역할을 비교하십시오"].
+* link:concept-folders-fleets-overview.html#organization-design-examples["폴더와 플릿이 작업의 범위를 설정하는 방법을 알아보세요"].
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== 역할을 할당하기 전에 준비하십시오
+
+이러한 범위에서 역할을 할당하므로 먼저 폴더와 플릿을 생성하십시오. 소규모 조직은 기본 플릿을 사용할 수 있습니다. 멤버를 추가하기 전에 이메일 서버를 설정하고, 디렉터리 사용자의 경우 디렉터리 서비스도 설정합니다. link:task-iam-fleet-mgmt-get-started.html["ID 및 액세스 설정 방법을 알아보십시오"].
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== 각 사용자가 하는 일부터 시작하세요
+
+사용자의 직무와 일치하는 설명을 찾아 그 옆에 역할을 할당하십시오. 직무가 여러 행에 걸쳐 있는 경우 각 역할을 할당하십시오. 모든 역할의 권한은 합산됩니다.
+
+[cols="3,2"]
+|===
+| 사용자 | 할당 
+
+
+2+| *콘솔 로컬 배포를 관리합니다* 
+
+
+| 리소스를 폴더와 플릿으로 구성하고 조직 전체의 액세스를 관리합니다 | link:reference-iam-platform-roles.html#organization-admin["*조직 관리자*"], 그리고 사용자가 콘솔 > 시스템 구성 페이지에서 프록시 또는 마이그레이션 설정을 구성하는 경우 link:reference-iam-console-operations-roles.html#console-operations-admin["*콘솔 운영 관리자*"] 추가 
+
+
+| 지역 또는 팀을 이끌고 플릿, 자원 및 구성원을 관리합니다 | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*폴더 또는 플릿 관리자*"] 해당 폴더 또는 플릿에서 
+
+
+| 기업 디렉토리 서비스 통합을 관리합니다 | link:reference-iam-platform-roles.html#federation-admin["*페더레이션 관리자*"] 또는 link:reference-iam-platform-roles.html#federation-viewer["*연합 뷰어*"]를 사용하여 변경 없이 검토합니다. 
+
+
+| 콘솔 > 시스템 구성 페이지에서 알림 전달, 프록시, 마이그레이션 등의 설정을 구성합니다. | link:reference-iam-console-operations-roles.html#console-operations-admin["*콘솔 운영 관리자*"] 또는 link:reference-iam-console-operations-roles.html#console-operations-viewer["*콘솔 작업 뷰어*"]로 변경 없이 확인하려면 
+
+
+| 소규모 팀을 위한 모든 관리, 스토리지 및 데이터 서비스를 처리합니다. | link:reference-iam-platform-roles.html#super-admin["*최고 관리자*"] 
+
+
+| 감사인 등 변경 없이 광범위한 가시성이 필요한 경우 | link:reference-iam-platform-roles.html#super-viewer["*슈퍼 뷰어*"] 
+
+
+2+| *스토리지를 관리하고 모니터링합니다* 
+
+
+| 스토리지 시스템을 검색하고 수정합니다 | link:reference-iam-storage-roles.html#storage-admin["*스토리지 관리자*"], 그리고 사용자가 플릿에서 시스템을 제거해야 하는 경우 추가로 link:reference-iam-platform-roles.html#organization-admin["*조직 관리자*"] 또는 link:reference-iam-platform-roles.html#super-admin["*최고 관리자*"] 
+
+
+| 시스템을 검색하고 시스템의 상태를 관리하지만, 시스템을 수정하거나 삭제해서는 안 됩니다 | link:reference-iam-storage-roles.html#system-health-specialist["*시스템 상태 전문가*"] 
+
+
+| 스토리지 시스템 및 알림을 관리하지 않고 모니터링합니다. | link:reference-iam-storage-roles.html#storage-viewer["*스토리지 뷰어*"] 
+
+
+| 경고, 알림 및 감사 활동을 모니터링합니다 | link:reference-iam-analyst-roles.html#operations-support-analyst["*운영 지원 분석가*"] 
+
+
+| 라벨 카탈로그 및 라벨링 규칙을 관리하거나 승인된 라벨만 적용합니다 | link:reference-iam-labels-roles.html#label-admin["*레이블 관리자*"] 조직 차원에서, 또는 link:reference-iam-labels-roles.html#label-user["*사용자 라벨*"] 레이블만 적용하기 위해 
+
+
+2+| *데이터 서비스와 연동* 
+
+
+| Backup and Recovery를 통해 워크로드를 보호합니다 | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*백업 및 복구 최고 관리자*"] 서비스를 설정하고 모든 작업을 수행합니다. 개별 업무의 경우, link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*백업 및 복구 백업 관리자*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*백업 및 복구 복원 관리자*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*백업 및 복구 클론 관리자*"] 또는 link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*백업 및 복구 백업 뷰어*"] 
+
+
+| Disaster Recovery를 통해 워크로드를 복제하고 복구합니다 | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*재해 복구 관리자*"] 서비스를 설정하고 모든 작업을 수행합니다. 개별 업무의 경우, link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*재해 복구 페일오버 관리자*"], link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*재해 복구 애플리케이션 관리자*"] 또는 link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*재해 복구 뷰어*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== 각 역할을 할당할 위치를 선택하세요
+
+사용자의 업무를 포괄하는 가장 좁은 범위에서 각 역할을 할당하십시오:
+
+* 모든 폴더와 플릿에 걸쳐 사용자에게 역할을 부여하려면 조직에서 할당하십시오.
+* 폴더에 할당하여 한 지역 또는 부서의 모든 플릿에 걸쳐 사용자에게 동일한 액세스 권한을 부여하십시오.
+* 사용자를 해당 플릿의 리소스로 제한하려면 플릿에 할당하십시오.
+
+
+폴더 할당은 해당 폴더 아래의 모든 플릿에 적용됩니다. 하위 범위의 할당은 권한을 추가하며, 사용자가 상위 범위에서 상속받은 액세스 권한은 제거할 수 없습니다.
+
+각 역할은 해당 업무에 필요한 리소스를 보유한 범위에 할당해야 합니다. 예를 들어, 하나의 플릿에 대해 스토리지 시스템 및 보호를 관리하는 사용자는 해당 플릿에서 *Storage admin* 및 *Backup and recovery backup admin*이 필요합니다.
+
+* link:concept-iam-rbac.html#role-inheritance["역할 상속이 어떻게 작동하는지 알아보세요"].
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== Console 로컬 배포 관리를 위한 역할을 선택하십시오
+
+중앙 책임자, 지역 책임자 및 전문가 간에 관리를 어떻게 분담할지 결정하십시오.
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== 첫 번째 사용자가 무엇을 보유할지 결정하세요
+
+최초로 로그인한 사용자는 *조직 관리자* 및 *콘솔 운영 관리자* 권한만 갖습니다:
+
+* *조직 관리자*는 해당 사용자가 액세스 및 플릿을 관리할 수 있도록 합니다.
+* *콘솔 운영 관리자*는 해당 사용자가 Active IQ Unified Manager에서의 마이그레이션을 포함하여 콘솔 > 시스템 구성 페이지의 모든 항목을 구성할 수 있도록 합니다.
+
+
+다른 관리자를 추가한 후에는 해당 사용자에게 이러한 역할을 그대로 두거나 한 명 이상의 다른 사용자에게 이동시키십시오:
+
+* *Console operations admin*을 이동하는 경우, *Organization admin*도 있는 사용자에게 할당하십시오. 그러면 해당 사용자가 설정을 구성하고, 마이그레이션을 수행하며, 다른 사용자에게 액세스 권한을 부여할 수 있습니다.
+* 콘솔 로컬 배포에는 항상 최소 한 명의 조직 관리자가 필요합니다. 첫 번째 사용자에게서 역할을 제거하기 전에 다른 사용자에게 해당 역할을 할당하십시오.
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== 지역 책임자에게 관리 위임
+
+스토리지 시스템을 지역별로 그룹화하는 조직에서는 책임에 따라 관리를 분할하십시오:
+
+* 중앙 관리 책임자는 *조직 관리자* 권한을 보유합니다. 이 역할은 또한 LLM 통합을 구성하며, 플릿에서 시스템을 제거하거나 영구적으로 삭제할 수 있습니다.
+* 지역 책임자는 해당 지역 폴더에 대한 *폴더 또는 플릿 관리자* 권한을 보유합니다. 이들은 해당 플릿, 리소스 및 구성원을 관리하고 시스템을 탐색하거나 수정할 수 있습니다. 이들은 자신이 관리하는 폴더 및 플릿에 대한 권한만 관리합니다. 이들은 플릿에서 시스템을 제거하거나, 시스템을 영구적으로 삭제하거나, LLM 통합을 구성하거나, 알림 전송을 구성할 수 없습니다.
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== 소규모 팀으로 관리를 유지하십시오
+
+*Super admin*은 신중하게 사용하십시오. 전체 관리자 권한이 필요하지 않은 사용자에게는 보다 구체적인 역할을 부여하십시오.
+
+* link:reference-iam-platform-roles.html["조직 관리자, 폴더 또는 플릿 관리자, 페더레이션 및 슈퍼 역할 권한을 검토하십시오."].
+* link:reference-iam-console-operations-roles.html["콘솔 운영 역할 권한 검토"].
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== 스토리지 관리 및 모니터링에 대한 역할을 선택하세요
+
+스토리지 시스템을 변경하는 사람, 모니터링만 하는 사람, 레이블을 관리하는 사람을 결정합니다.
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== 스토리지, 모니터링 및 라벨 작업을 분담합니다.
+
+스토리지 팀이 지원되는 스토리지 시스템을 플릿에 추가하고 상태를 모니터링할 때 이러한 제약 조건을 고려하여 계획을 세우십시오:
+
+* *스토리지 관리자*는 Console 로컬 배포에서 시스템을 탐색, 수정 및 삭제할 수 있습니다.
+* *시스템 상태 전문가*는 System Manager 자격 증명을 입력할 수 있지만 알림을 볼 수는 없습니다.
+* *스토리지 뷰어*는 지정된 범위 내의 알림을 볼 수 있지만 시스템을 탐색할 수는 없습니다.
+* *운영 지원 분석가*는 알림을 보기만 할 수 있는 것이 아니라 구성할 수도 있습니다.
+* link:reference-iam-storage-roles.html["스토리지 역할 권한 검토"].
+* link:reference-iam-analyst-roles.html["운영 지원 분석가 권한 검토"].
+* link:reference-iam-labels-roles.html["레이블 역할 권한 검토"].
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== 데이터 서비스에 사용할 역할을 선택하세요
+
+데이터를 보호, 복원 또는 복제하는 사람과 재해 복구를 계획하고 실행하는 사람을 결정하십시오.
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== 백업, 복원 및 복제 작업 분할
+
+보호팀은 보호하는 플릿에 걸쳐 백업, 복원 및 클론 작업을 각기 다른 사용자에게 할당할 수 있습니다. 백업 및 복구 역할 중 *백업 및 복구 슈퍼 관리자*만 호스트 추가, 플러그인 설치, 호스트, 인스턴스 및 vCenter 자격 증명 추가, 라이선스 활성화 작업을 수행할 수 있습니다. 다른 작업을 분리할 경우, 해당 설정을 완료할 수 있는 사용자를 계획하십시오.
+
+* link:reference-iam-backup-rec-roles.html["백업 및 복구 역할 권한 검토"].
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== 복제 계획과 장애 조치를 분리합니다
+
+복구 팀이 워크로드를 복제하고 장애 조치를 실행할 때 이러한 경계를 고려하여 계획을 세우십시오:
+
+* *재해 복구 애플리케이션 관리자*는 복제 계획을 생성 및 수정하고 테스트 장애 조치를 실행할 수 있지만, 장애 조치, 장애 복구 또는 마이그레이션을 수행할 수는 없습니다.
+* *Disaster recovery failover admin* 은(는) 페일오버, 페일백 및 마이그레이션을 수행하고 복제 계획을 생성 및 수정할 수도 있지만 사이트 또는 클러스터를 추가할 수는 없습니다.
+* *재해 복구 관리자*만 사이트 또는 클러스터를 추가하고, 워크로드를 탐색하고, 보고서를 생성합니다. 해당 설정을 완료할 수 있는 사용자를 계획하십시오.
+* link:reference-iam-disaster-rec-roles.html["재해 복구 역할 권한 검토"].
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== 서비스 계정 및 연합 그룹에 역할 할당
+
+서비스 계정, 디렉터리 사용자 및 연합 그룹을 포함한 모든 구성원은 Console 로컬 배포에 액세스하기 위해 최소 하나의 역할이 필요합니다.
+
+* 연합 그룹에 역할을 할당하여 모든 구성원에게 동일한 액세스 권한을 부여합니다.
+* 각 서비스 계정에 통합에 필요한 가장 제한적인 역할을 부여하십시오.
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== 책임 변경에 따라 콘솔 로컬 배포 액세스를 검토하십시오
+
+구성원이 직무를 변경하거나, 새 팀에 합류하거나, 퇴사할 때 액세스를 검토하십시오. 새로운 업무에 맞춰 역할을 추가하거나 변경하십시오. 구성원의 모든 액세스를 종료하려면 해당 구성원을 삭제하십시오. 구성원의 마지막 역할은 제거할 수 없기 때문입니다.
+
+* link:task-iam-manage-roles.html["조직 전체에서 구성원이 맡고 있는 역할을 검토하십시오."].
+* link:task-iam-users-fleets-assign.html["폴더 또는 플릿에 액세스할 수 있는 사용자를 검토합니다."].
+* link:task-iam-manage-members-permissions.html["멤버를 추가하고 초기 역할을 할당합니다."].
+

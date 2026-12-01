@@ -1,0 +1,104 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-aws.html 
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock 
+summary: NetApp Console 로컬 배포에서 NetApp Backup and Recovery에 대해 IAM 사용자에게 필요한 AWS 권한을 검토하십시오. 
+---
+= NetApp Console 로컬 배포에서 NetApp Backup and Recovery에 대한 AWS 권한
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 로컬 배포에서 Amazon S3에 있는 Backup and Recovery 리소스를 관리할 수 있도록 NetApp Backup and Recovery에 필요한 AWS 권한을 부여하십시오.
+
+콘솔 로컬 배포에 추가한 액세스 키 ID와 비밀 액세스 키를 가진 IAM 사용자에게 권한을 할당하십시오. 콘솔 로컬 배포 VM은 이러한 자격 증명을 사용하여 AWS API 요청을 수행합니다.
+
+Backup and Recovery에는 ONTAP 클러스터에 대한 S3 권한도 필요합니다. ONTAP 정책 및 현재 대상 요구 사항은  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["NetApp Backup and Recovery에 대한 S3 권한을 설정합니다."^]를 참조하십시오.
+
+
+
+[[required-aws-permissions-for-backup-and-recovery]]
+== 백업 및 복구에 필요한 AWS 권한
+
+표준 Backup and Recovery 작업을 위해 다음 권한을 부여하십시오:
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3:ListBucket
+* s3:CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3:PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+
+
+
+[[additional-aws-permissions-for-search-and-restore]]
+== 검색 및 복원을 위한 추가 AWS 권한
+
+검색 및 복원 기능을 사용할 때 다음 추가 권한을 부여하십시오:
+
+* s3:CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3:ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+
+
+
+[[additional-aws-permissions-for-datalock]]
+== DataLock에 대한 추가 AWS 권한
+
+DataLock을 사용할 때 이러한 추가 권한을 부여하십시오:
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3:ListBucket
+* s3:PutBucketTagging
+* s3:GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+
+권한을 설정한 후, link:task-adding-aws-accounts.html["콘솔 로컬 배포에 AWS 자격 증명을 추가합니다"].

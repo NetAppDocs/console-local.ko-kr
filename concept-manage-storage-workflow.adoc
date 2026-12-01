@@ -52,19 +52,14 @@ RBAC 액세스 권한이 필요합니다. 표준을 정의하고 스토리지를
 * 일관된 템플릿을 사용하여 워크로드가 표준에 맞게 프로비저닝되도록 하십시오.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["네"] 스토리지 클래스를 플릿과 연결합니다
-[role="quick-margin-list"]
-* 스토리지 클래스를 해당 클래스가 적용되는 플릿과 연결합니다.
-* 범위 클래스를 적절한 플릿에 할당하여 프로비저닝 중에 올바른 옵션이 표시되도록 합니다.
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["다섯"] 볼륨 또는 LUN 프로비저닝
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["네"] 볼륨 또는 LUN 프로비저닝
 [role="quick-margin-list"]
 * 운영 모델에 맞는 방법을 사용하여 볼륨 또는 LUN을 프로비저닝하십시오.
 * 팀에서 스토리지를 요청, 승인 및 제공하는 방식에 맞는 워크플로를 선택하십시오.
+* 이미 존재하는 볼륨에 스토리지 클래스를 연결할 수도 있으며, 나중에 해당 연결을 제거할 수도 있습니다.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["6"] 워크로드 모니터링 및 드리프트 수정
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["다섯"] 워크로드 모니터링 및 드리프트 수정
 [role="quick-margin-list"]
 * 정의된 정책에서 벗어나는 상황을 감지하기 위해 작업 부하를 모니터링합니다.
 * 정책 정합성을 복원하기 위해 비준수 구성을 수정하십시오.

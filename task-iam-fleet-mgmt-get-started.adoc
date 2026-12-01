@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-fleet-mgmt-get-started.html 
 keywords: iam, quick start, get started, get started with iam, identity and access management 
-summary: NetApp Console 로컬 배포에서 폴더 및 플릿 계층 구조를 생성하고, 멤버를 추가하고, 리소스를 추가하고, 해당 리소스를 올바른 플릿에 배치하여 ID 및 액세스를 설정하십시오. 
+summary: NetApp Console 로컬 배포에서 폴더와 플릿을 생성하고, 리소스를 추가하고, 필요한 역할을 가진 멤버를 추가하여 ID 및 액세스를 설정합니다. 
 ---
 = NetApp Console 로컬 배포에서 ID 및 액세스 시작하기
 :hardbreaks:
@@ -14,45 +14,58 @@ summary: NetApp Console 로컬 배포에서 폴더 및 플릿 계층 구조를 �
 
 
 [role="lead"]
-NetApp Console 로컬 배포에서 폴더 및 플릿 계층 구조를 설정하고, 멤버와 시작 권한을 추가하고, 리소스를 올바른 플릿에 추가 및 배치하여 해당 팀에서 리소스에 액세스하고 관리할 수 있도록 합니다.
+NetApp Console 로컬 배포에서 폴더와 플릿을 생성하고, 리소스를 추가하고, 구성원에게 필요한 역할을 부여하십시오.
 
 .필수 액세스 역할
-최고 관리자, 조직 관리자, 폴더 관리자 또는 플릿 관리자. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
+조직 관리자 또는 최고 관리자. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
 
-초기 설정을 완료하려면 *조직 관리자* 또는 *슈퍼 관리자* 역할이 필요합니다. 설정 후에는 조직 변경 사항에 따라 리소스, 구성원 액세스 및 플릿 액세스를 관리합니다.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["하나"] 리소스 추가 또는 검색
+
+[[sign-in-for-the-first-time]]
+== 처음 로그인
+
+NetApp Console 로컬 배포에 처음 로그인하는 사용자는 자동으로 *조직 관리자* 및 *콘솔 운영 관리자* 역할만 부여받습니다. 이러한 역할을 통해 해당 사용자는 다른 구성원을 추가하고 구성원 추가에 필요한 이메일 서버 등 콘솔 > 시스템 구성 페이지의 모든 설정을 구성합니다. 또한 해당 사용자는 역할을 추가하지 않고도 Active IQ Unified Manager에서 마이그레이션할 수 있습니다. link:task-aiqum-migrate-console.html["Active IQ Unified Manager에서 마이그레이션하는 방법을 알아보십시오."].
+
+다른 관리자를 추가한 후에는 첫 번째 사용자가 이러한 역할을 유지할지 아니면 하나 이상의 다른 사용자에게 이동할지 결정하십시오. link:concept-iam-choose-roles.html#plan-first-user-roles["액세스 역할 선택 방법을 알아보세요"].
+
+
+
+[[set-up-your-organization]]
+== 조직을 설정하십시오
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["하나"] 폴더 및 플릿 계층 구조 생성
 [role="quick-margin-para"]
-Console 로컬 배포에 시스템을 추가합니다. 초기 설정 시, 일반적으로 기본 플릿이 선택된 상태에서 시스템이 추가됩니다.
-
-[role="quick-margin-para"]
-리소스를 만들거나 찾는 방법을 알아보세요:
-
-[role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html["온프레미스 ONTAP 클러스터"^]
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["둘"] 폴더 및 플릿 계층 구조 생성
-[role="quick-margin-para"]
-비즈니스 계층 구조에 맞는 추가 플릿과 폴더를 생성합니다.
+비즈니스 구조에 맞는 폴더와 플릿을 생성하십시오. 콘솔 로컬 배포는 하나의 기본 플릿을 생성하므로, 소규모 조직은 이 단계를 건너뛸 수 있습니다.
 
 [role="quick-margin-para"]
 link:task-iam-manage-folders-fleets.html["폴더와 플릿을 활용하여 리소스를 체계적으로 관리하는 방법을 알아보십시오."].
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["3"] 올바른 플릿에 리소스를 연결합니다
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["둘"] 적절한 플릿에 리소스를 추가하십시오
 [role="quick-margin-para"]
-콘솔 로컬 배포에서 시스템을 추가하거나 검색하면 해당 리소스가 현재 선택된 플릿에 자동으로 연결됩니다. 시스템을 적절한 팀에서 사용할 수 있도록 하려면 계층 구조에서 해당 플릿에 시스템을 연결해야 합니다.
+플릿을 선택한 다음 시스템을 추가하십시오. Console 로컬 배포는 각 시스템을 선택한 플릿에 자동으로 배치합니다. 초기 설정 중에는 일반적으로 기본 플릿이 선택됩니다. 시스템을 다른 플릿에서 사용할 수 있게 하려면 해당 플릿과 연결하십시오.
 
 [role="quick-margin-list"]
-* link:task-iam-manage-resources.html["폴더와 플릿에서 리소스를 관리하는 방법을 알아보십시오."].
+* link:task-add-systems.html["NetApp Console 로컬 배포에 스토리지 시스템 추가"]
+* link:task-iam-manage-resources.html["폴더와 플릿에서 리소스를 관리하는 방법을 알아보십시오."]
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["네"] 멤버를 추가하고 초기 권한을 할당합니다
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["3"] 멤버를 추가하고 역할을 할당하십시오
 [role="quick-margin-para"]
-구성원을 추가하고 관리 범위에 따라 조직, 폴더 또는 플릿 수준에서 역할을 할당합니다.
+조직, 폴더 또는 플릿 수준에서 구성원을 추가하고 각 구성원이 관리하는 영역에 따라 역할을 할당합니다.
+
+
+NOTE: 콘솔 로컬 배포는 이메일 서버를 통해 초대장을 보내므로 멤버를 추가하기 전에 이메일 서버를 구성하십시오. 디렉터리 사용자 또는 그룹을 추가하려면 디렉터리 서비스도 통합해야 합니다. link:task-console-configure-notifications-delivery.html#configure-an-email-server["이메일 서버 구성 방법을 알아보십시오"]. link:task-iam-active-directory-integrate.html["디렉토리 서비스와 연동하는 방법을 알아보십시오."].
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html["멤버 및 해당 권한을 관리하는 방법을 알아보십시오."].
+먼저 역할을 계획한 다음 구성원을 추가하십시오:
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html["NetApp Console 로컬 배포 사용자의 액세스 역할 선택"]
+* link:task-iam-manage-members-permissions.html["멤버 및 해당 권한을 관리하는 방법을 알아보십시오."]
+
+
+[role="quick-margin-para"]
+다른 사용자가 특정 플릿 설정을 완료하게 하려면, 해당 사용자에게 *폴더 또는 플릿 관리자* 역할을 할당하십시오.
 
 
 
