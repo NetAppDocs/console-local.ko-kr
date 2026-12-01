@@ -2930,10 +2930,8 @@
   <block id="ec569107fc782efa10da677bb609e371" category="paragraph">이제 Active Directory를 사용할 수 없거나 조직 관리자를 사용할 수 없는 경우 로컬 관리자 사용자가 NetApp Console 로컬 배포에 대한 비상 액세스 권한을 유지할 수 있도록 설정할 수 있습니다. 이를 통해 장애 발생 시 사용자를 관리하고 역할을 업데이트할 수 있습니다.<block ref="7badcaad4f2844e33466dc9ae4b69f5b" category="inline-link-rx"></block>.</block>
   <block id="b4358b02a9f163c87da1a01264109625" category="section-title">프록시를 통해 아웃바운드 트래픽 라우팅</block>
   <block id="424593ff13f74e5f93039816ee96c32f" category="inline-link">프록시 서버 구성 알아보기</block>
-  <block id="dbc994f7c820563e7b6436256b4919dd" category="paragraph">이제 명시적 또는 투명 프록시 서버를 구성하여 NetApp Console 로컬 배포에서 나가는 인터넷 트래픽이 조직의 네트워크 정책을 따르도록 할 수 있습니다.<block ref="07558127404bc9ab361b6861ce1b69d4" category="inline-link-rx"></block>.</block>
   <block id="38126b0178da4e0a43f0df630528ea09" category="section-title">CA 서명 인증서로 연결을 보호하십시오</block>
   <block id="215fe504e565ace3dcd6beab6077261e" category="inline-link">CA 서명 HTTPS 인증서에 대해 알아보세요</block>
-  <block id="e82177644201091de0eb542860bf67f7" category="paragraph">이제 NetApp Console 로컬 배포에 CA 서명 HTTPS 인증서를 설치하여 연결이 조직의 보안 정책을 준수하도록 할 수 있습니다.<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>.</block>
   <block id="577450cfdbe40adb86f62e7cd1052921" category="section-title">감사 페이지에서 콘솔 어시스턴트 워크플로를 검토하십시오.</block>
   <block id="224a53836ed826f196afab0e62378030" category="inline-link">콘솔 어시스턴트 워크플로 검토에 대해 알아보십시오</block>
   <block id="ac9af2b46c2d51dc52a1a60546819847" category="paragraph">이제 다른 감사 대상 작업과 함께 NetApp Console 로컬 배포의 감사 페이지에서 콘솔 어시스턴트 워크플로를 찾을 수 있습니다. 워크플로를 펼쳐 시스템 권장 사항 등 세부 정보를 확인하십시오.<block ref="a9f162a34f10c4778a153ba661d5da44" category="inline-link-rx"></block>.</block>
@@ -2943,20 +2941,15 @@
   <block id="08b47c7d33544e42103f8b6eb8824201" category="section-title">감사 로그를 웹훅 대상으로 내보내기</block>
   <block id="010d658ce881c0f74d4b5c13304447a8" category="inline-link">감사 로그 내보내기에 대해 알아보십시오</block>
   <block id="bc12513c8cb3a7b54b69d49275bc3d81" category="paragraph">이제 NetApp 콘솔 로컬 배포에서 웹훅 대상으로 감사 로그를 내보낼 수 있으므로 외부 애플리케이션에서 기록된 작업에 주의가 필요할 때 팀에 알림을 보내거나 검토 워크플로를 시작할 수 있습니다.<block ref="8ccfaf27e86837f5d2d3f67bf88ba582" category="inline-link-rx"></block>.</block>
-  <block id="e3749f4c91ea71e072329af954b61a7a" category="section-title">AutoSupport가 NetApp 지원팀에 로그 및 알림을 전송하는 시점을 변경합니다.</block>
   <block id="64bbb89707268ca4ecbd54198eb59e38" category="inline-link">AutoSupport 구성에 대해 알아보기</block>
-  <block id="b504b6e8df0e1737dec8e4e0ec05836b" category="paragraph">이제 AutoSupport 설정을 NetApp 콘솔 로컬 배포에서 검토하고 스토리지 시스템 로그 및 경고를 NetApp 지원팀에 전송하는 시점을 변경할 수 있습니다. AutoSupport는 기본적으로 활성화되어 있습니다.<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>.</block>
   <block id="294d43e584c65d71669844628f39a0d6" category="section-title">업그레이드하기 전에 차단된 인바운드 포트에서 연결을 이동하십시오.</block>
   <block id="479f5b79ea8f835a8ca2c383098ad079" category="inline-link">NetApp Console 로컬 배포를 위한 네트워크 포트에 대해 알아보십시오.</block>
-  <block id="b87bab459653cda8b9ac9a2bf1e83cc1" category="paragraph">릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. 웹 인터페이스용 TCP 포트 9083 등 다른 포트를 사용하는 통합은 설치 또는 업그레이드 후 작동이 중지되므로, 업그레이드하기 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오.<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>.</block>
   <block id="e9cfc6fc50b59a87e2895e280a551232" category="section-title">Active IQ Unified Manager에서 마이그레이션</block>
   <block id="fdc609c4afe680826af3d7c953e302ab" category="inline-link">마이그레이션 계획에 대해 알아보십시오</block>
   <block id="f33a08416e0671f5fc1ce54207ff8527" category="inline-link">Unified Manager에서 마이그레이션하는 방법에 대해 알아보세요</block>
   <block id="e895e9c0b7655441a6b2919a780b5bae" category="paragraph">이제 안내에 따라 한 번의 마이그레이션으로 Active IQ Unified Manager 클러스터, 사용자 및 설정을 NetApp 콘솔 로컬 배포로 이동한 다음, 90일간의 기간별 데이터를 가져와 추세를 유지할 수 있습니다.<block ref="b916542514db04f93fe1c7f1e9c377d8" category="inline-link-rx"></block> 및<block ref="5ee4b8b21ccc2fef2515de6b5f076289" category="inline-link-rx"></block>.</block>
-  <block id="40133cf27ca82562c5229674846478f2" category="section-title">배포 크기를 선택하고 나중에 늘리십시오</block>
   <block id="92212e588a562273bb6807d06fea0bc8" category="inline-link">OVA 파일을 이용한 설치 방법에 대해 알아보세요</block>
   <block id="f8b60c1349857bb1ab57d59855d09fdd" category="inline-link">VM 크기를 늘리는 방법에 대해 알아보세요</block>
-  <block id="8f53a497d16b02c4353df0cab5bf72cb" category="paragraph">이제 NetApp Console 로컬 배포를 설치할 때 관리할 스토리지 시스템 수에 따라 소형, 중형 또는 대형 배포 크기를 선택할 수 있습니다. 환경이 확장됨에 따라 크기를 늘릴 수 있지만, 더 작은 크기로 되돌릴 수는 없습니다.<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 및<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>.</block>
   <block id="058a54755e3d4b02e2a62b9a7c73b53f" category="section-title">포드 및 서비스 네트워크 CIDR 변경</block>
   <block id="555c93a7198d801b1763f2a4bc6cacdb" category="paragraph">이제 기본 범위가 네트워크와 충돌하는 경우 유지 관리 콘솔에서 NetApp Console 로컬 배포의 내부 포드 및 서비스 네트워크 범위를 변경할 수 있습니다. 이 변경으로 인해 VM이 재시작되므로 다운타임을 계획하십시오.<block ref="b71c709f52c9809d294c17b2926895e7" category="inline-link-rx"></block>.</block>
   <block id="566ccd27e9d21ed0e7f05024df798f41" category="section-title">VM 리소스, 인증서 만료 및 구성 변경 실패에 대한 알림을 받으십시오</block>
@@ -5739,4 +5732,11 @@
   <block id="ba79e708b67753ab0636a6c199d2db28" category="sidebar">StorageGRID 알림 참조</block>
   <block id="0f45c597932db40049b084b7282f5def" category="sidebar">콘솔 로컬 배포 VM 알림 참조</block>
   <block id="bc518d2ffb075bbb43bf9a4ca3c101f9" category="sidebar">Active IQ Unified Manager에서 가져온 과거 데이터</block>
+  <block id="9b49fd21b0bc257941823c76dcd0f7ef" category="paragraph">이제 NetApp Console 로컬 배포에서 나가는 인터넷 트래픽에 대해 명시적 또는 투명 프록시 서버를 구성하여 트래픽이 조직의 네트워크 정책을 따르도록 할 수 있습니다.<block ref="07558127404bc9ab361b6861ce1b69d4" category="inline-link-rx"></block>.</block>
+  <block id="ef4afb9fbd9622825684307da6dfbba5" category="paragraph">이제 NetApp Console 로컬 배포에 CA 서명 인증서를 설치하고 조직의 보안 정책을 충족할 수 있습니다.<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>.</block>
+  <block id="4158afd9f5288175c767479bf9e1ebf4" category="section-title">AutoSupport를 활성화하고 NetApp 지원팀에 로그를 전송하십시오.</block>
+  <block id="5de3ad470dc41ab5e9b1710f25016cb1" category="paragraph">AutoSupport가 이제 사용 가능하며 기본적으로 활성화되어 있습니다. 이 기능을 켜거나 끌 수 있으며, NetApp 지원팀으로 로그를 전송하는 요일과 시간을 선택할 수 있습니다. 또한 필요에 따라 AutoSupport 메시지를 보낼 수도 있습니다.<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>.</block>
+  <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. 웹 인터페이스용 TCP 포트 9083 등 다른 포트를 사용하는 통합은 설치 또는 업그레이드 후 작동이 중단되므로, 업그레이드 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. 필요한 최소한의 포트만 열어두면 보안 상태가 크게 향상됩니다.<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>.</block>
+  <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">NetApp 자산의 규모에 따라 구축을 선택하십시오.</block>
+  <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">이제 관리할 스토리지 시스템 수에 따라 NetApp Console 로컬 배포를 설치할 때 소형, 중형 또는 대형(미리 보기) 배포 크기를 선택할 수 있습니다. 환경이 확장됨에 따라 크기를 늘릴 수 있지만, 더 작은 크기로 되돌릴 수는 없습니다.<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 및<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>.</block>
 </blocks>

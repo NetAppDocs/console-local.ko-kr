@@ -43,13 +43,13 @@
 
 ==== 프록시를 통해 아웃바운드 트래픽 라우팅
 
-이제 명시적 또는 투명 프록시 서버를 구성하여 NetApp Console 로컬 배포에서 나가는 인터넷 트래픽이 조직의 네트워크 정책을 따르도록 할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["프록시 서버 구성 알아보기"^].
+이제 NetApp Console 로컬 배포에서 나가는 인터넷 트래픽에 대해 명시적 또는 투명 프록시 서버를 구성하여 트래픽이 조직의 네트워크 정책을 따르도록 할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["프록시 서버 구성 알아보기"^].
 
 
 
 ==== CA 서명 인증서로 연결을 보호하십시오
 
-이제 NetApp Console 로컬 배포에 CA 서명 HTTPS 인증서를 설치하여 연결이 조직의 보안 정책을 준수하도록 할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["CA 서명 HTTPS 인증서에 대해 알아보세요"^].
+이제 NetApp Console 로컬 배포에 CA 서명 인증서를 설치하고 조직의 보안 정책을 충족할 수 있습니다. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["CA 서명 HTTPS 인증서에 대해 알아보세요"^].
 
 
 
@@ -71,15 +71,15 @@
 
 
 
-==== AutoSupport가 NetApp 지원팀에 로그 및 알림을 전송하는 시점을 변경합니다.
+==== AutoSupport를 활성화하고 NetApp 지원팀에 로그를 전송하십시오.
 
-이제 AutoSupport 설정을 NetApp 콘솔 로컬 배포에서 검토하고 스토리지 시스템 로그 및 경고를 NetApp 지원팀에 전송하는 시점을 변경할 수 있습니다. AutoSupport는 기본적으로 활성화되어 있습니다. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["AutoSupport 구성에 대해 알아보기"^].
+AutoSupport가 이제 사용 가능하며 기본적으로 활성화되어 있습니다. 이 기능을 켜거나 끌 수 있으며, NetApp 지원팀으로 로그를 전송하는 요일과 시간을 선택할 수 있습니다. 또한 필요에 따라 AutoSupport 메시지를 보낼 수도 있습니다. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["AutoSupport 구성에 대해 알아보기"^].
 
 
 
 ==== 업그레이드하기 전에 차단된 인바운드 포트에서 연결을 이동하십시오.
 
-릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. 웹 인터페이스용 TCP 포트 9083 등 다른 포트를 사용하는 통합은 설치 또는 업그레이드 후 작동이 중지되므로, 업그레이드하기 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["NetApp Console 로컬 배포를 위한 네트워크 포트에 대해 알아보십시오."^].
+릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. 웹 인터페이스용 TCP 포트 9083 등 다른 포트를 사용하는 통합은 설치 또는 업그레이드 후 작동이 중단되므로, 업그레이드 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. 필요한 최소한의 포트만 열어두면 보안 상태가 크게 향상됩니다. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["NetApp Console 로컬 배포를 위한 네트워크 포트에 대해 알아보십시오."^].
 
 
 
@@ -89,9 +89,9 @@
 
 
 
-==== 배포 크기를 선택하고 나중에 늘리십시오
+==== NetApp 자산의 규모에 따라 구축을 선택하십시오.
 
-이제 NetApp Console 로컬 배포를 설치할 때 관리할 스토리지 시스템 수에 따라 소형, 중형 또는 대형 배포 크기를 선택할 수 있습니다. 환경이 확장됨에 따라 크기를 늘릴 수 있지만, 더 작은 크기로 되돌릴 수는 없습니다. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["OVA 파일을 이용한 설치 방법에 대해 알아보세요"^] 및 https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["VM 크기를 늘리는 방법에 대해 알아보세요"^].
+이제 관리할 스토리지 시스템 수에 따라 NetApp Console 로컬 배포를 설치할 때 소형, 중형 또는 대형(미리 보기) 배포 크기를 선택할 수 있습니다. 환경이 확장됨에 따라 크기를 늘릴 수 있지만, 더 작은 크기로 되돌릴 수는 없습니다. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["OVA 파일을 이용한 설치 방법에 대해 알아보세요"^] 및 https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["VM 크기를 늘리는 방법에 대해 알아보세요"^].
 
 
 
