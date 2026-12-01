@@ -4600,8 +4600,6 @@
   <block id="7a4a5bd42be69cf736b1f75b1dd6aa9f" category="section-title">StorageGRID 시스템의 인증서를 업데이트합니다</block>
   <block id="96645ffed062e3a54c697e2cd35c556b" category="paragraph">Console 로컬 배포와 StorageGRID 간의 연결이 안전하게 보호되도록 인증서 없이 추가한 StorageGRID 시스템에 유효한 인증서를 설치하거나 이미 인증서가 있는 시스템의 인증서를 업데이트하십시오.</block>
   <block id="78fe42a06692703f1fb8826a6e78754a" category="paragraph">인증서 없이 계속 진행하면 오른쪽 패널에 경고가 표시됩니다. 시스템이 대기 중 상태일 때는 *시스템 진입* 버튼이 표시되지 않으며, 시스템이 저하됨 상태일 때는 사용할 수 없습니다.</block>
-  <block id="98bbe1b0ef56ed2baab3af52156c6360" category="paragraph">슈퍼 관리자, 조직 관리자 또는 스토리지 관리자 역할을 가진 사용자는 Console 로컬 배포에서 Grid Manager를 열 수 있습니다. .단계 . *시스템* 페이지에서 StorageGRID 시스템을 선택한 다음 오른쪽 패널에서 *시스템 입력*을 선택합니다. . Grid Manager에 유효한 인증서를 설치합니다. 자세한 내용은 <block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>을(를) 참조하십시오.</block>
-  <block id="028a0feacf80e0a017a0e9018075f06d" category="paragraph">+ *구성*을 선택한 다음 *인증서*를 선택합니다. . *뒤로 가기*를 선택하여 콘솔 로컬 배포로 돌아갑니다. . 오른쪽 패널에서 경고의 *인증서 업데이트* 링크를 선택하거나 메뉴(⋮)를 열고 *인증서 업데이트*를 선택합니다. 그런 다음 *업데이트*를 선택합니다.</block>
   <block id="2426996884a0ae9448685fa430e5fba9" category="section-title">E-Series 시스템 추가</block>
   <block id="5c198a1c6197bb853b2ffa6efee82aa9" category="paragraph">플릿에 E-Series 시스템을 추가하여 다른 스토리지 시스템과 함께 용량 및 볼륨을 모니터링할 수 있습니다.</block>
   <block id="fdeda9656c789e152fd743d0bb385177" category="list-text">*시스템 추가*를 선택한 다음 *E-Series*를 선택하십시오.</block>
@@ -5742,4 +5740,10 @@
   <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager에 있는 시스템 수는 Console 로컬 배포 크기 제한보다 적어야 합니다. <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">Unified Manager에 있는 시스템 수가 콘솔 로컬 배포 크기 제한 미만인지 확인하십시오. <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">*리소스 검토 및 유효성 검사* 페이지에서 각 섹션을 검토하고 필요에 따라 선택 항목을 업데이트하십시오. 기본적으로 콘솔 로컬 배포는 모든 적격 리소스를 선택합니다. Unified Manager의 시스템 수가 콘솔 로컬 배포 크기 제한에 도달하면 마법사에 오류가 표시됩니다.</block>
+  <block id="f65ba2aed764df6d26b463b1e1d8b237" category="paragraph">슈퍼 관리자, 조직 관리자 또는 스토리지 관리자 역할을 가진 사용자는 Console 로컬 배포에서 Grid Manager를 열 수 있습니다.</block>
+  <block id="034ab09dc618503356ca820aa7694620" category="list-text">*시스템* 페이지에서 StorageGRID 시스템을 선택한 다음 오른쪽 패널에서 *시스템 입력*을 선택합니다.</block>
+  <block id="a764860b0ff14358dc61c3e16bbf03cd" category="list-text">Grid Manager에 유효한 인증서를 설치합니다. 자세한 내용은 <block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>을(를) 참조하십시오.</block>
+  <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">*구성*을 선택한 다음 *인증서*를 선택합니다.</block>
+  <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">*뒤로 가기*를 선택하여 콘솔 로컬 배포로 돌아갑니다.</block>
+  <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">오른쪽 패널에서 경고의 *인증서 업데이트* 링크를 선택하거나 메뉴(⋮)를 열고 *인증서 업데이트*를 선택합니다. 그런 다음 *업데이트*를 선택합니다.</block>
 </blocks>
