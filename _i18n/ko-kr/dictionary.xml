@@ -2905,7 +2905,6 @@
   <block id="722ecf4117b58b2040a8b9e3c0e63b9c" category="paragraph"><block ref="126a4dc1d5db4e3011d232b08f749f70" category="inline-link-rx"></block>.</block>
   <block id="357f66d353a7db99ace2722977c10ee7" category="paragraph"><block ref="f4acde8060b36490eb55e299ec5b6e49" category="inline-link-rx"></block>.</block>
   <block id="f8a608ad9b8151d28cef8c989fc88592" category="doc">관리 기능</block>
-  <block id="1ee8f5ccba3d89ca6c07d13586f1560e" category="paragraph">관리 기능을 사용하면 액세스, 네트워크 연결, 감사, 지원 데이터, 마이그레이션 및 VM을 포함하여 NetApp Console 로컬 배포를 설정, 보호 및 유지 관리할 수 있습니다. 업그레이드하기 전에 인바운드 포트 변경 사항을 검토하십시오. 차단된 포트의 연결이 작동을 멈출 수 있습니다.</block>
   <block id="8e17c7782364f702e18ff6a32ffe8f5d" category="section-title">콘솔 작업 역할을 사용하여 시스템 설정에 대한 액세스를 제어하십시오.</block>
   <block id="08fd8f01ebc0717f1b528ccfa7f153fb" category="inline-link">콘솔 운영 역할에 대해 알아보십시오</block>
   <block id="292c4f611d82559fecafe427e3cd49c4" category="paragraph">이제 NetApp Console 로컬 배포의 콘솔 &gt; 시스템 구성 페이지에서 누가 설정을 구성하고 누가 보기만 할 수 있는지 제어할 수 있습니다. 콘솔 운영 관리자는 설정을 구성하고, 콘솔 운영 보기 사용자는 설정을 변경하지 않고 검토합니다.<block ref="e87e37afcf08a6ca3f2709b9a607dabf" category="inline-link-rx"></block>.</block>
@@ -4366,9 +4365,7 @@
   <block id="991cfb073d9ea205a1f9c94047047b1b" category="paragraph">현재 목적지 요구 사항은 <block ref="08e9f29bf9682c71ff66611b29a86eab" category="inline-link-rx"></block>을(를) 참조하십시오.</block>
   <block id="808d5ee26b9d3946ab8d7070fd6f9645" category="inline-link-macro">Console 로컬 배포에 Azure 자격 증명을 추가합니다</block>
   <block id="026ccbe184ead0f16196c0463ce39941" category="paragraph">권한을 설정한 후 <block ref="e64d8a3b8b9ee97fc003b6c67ffc7bb0" category="inline-link-macro-rx"></block>.</block>
-  <block id="eafee397d90f337a58fa73848b44c8b6" category="summary">NetApp Console 로컬 배포에서 허용하거나 차단하는 인바운드 포트와 NTP, 자격 증명 및 AutoSupport에 필요한 아웃바운드 포트, 도메인 및 URL.</block>
   <block id="b585ad9b1dacfa1e75df105fa5e980fe" category="doc">NetApp Console 로컬 배포를 위한 네트워크 요구 사항</block>
-  <block id="575d7b42bcbe14587eb889f31e509f6c" category="paragraph">설치 또는 업그레이드 전에 네트워크 액세스를 구성할 수 있도록 NetApp Console 로컬 배포에서 허용하거나 차단하는 인바운드 포트와 필요한 아웃바운드 액세스를 검토하십시오.</block>
   <block id="fcd4d0228d3e2f045677071ba872df20" category="section-title">NetApp Console 로컬 배포에 허용된 인바운드 포트</block>
   <block id="2e7e218e1b07462df0a032e796801ee0" category="paragraph">5.1.0 릴리스부터 Console 로컬 배포는 새로 설치하거나 업그레이드한 후 네트워크에서 들어오는 TCP 트래픽을 포트 22, 443 및 6443으로만 허용합니다. Console 로컬 배포 VM 방화벽은 이 정책을 적용하여 다른 모든 인바운드 트래픽을 차단합니다. NetApp은 이 허용 목록에 대한 예외를 지원하지 않습니다.</block>
   <block id="96b761b2e693df0b22bc6d7e5c164e87" category="paragraph">5.1.0 릴리스로 업그레이드하기 전에 차단된 포트를 사용하는 통합 또는 관리 프로세스를 확인하고, 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. 차단된 포트를 사용하는 통합은 업그레이드 후 작동이 중단되며, 업그레이드 시 이에 대한 경고가 표시되지 않습니다. 예를 들어 TCP 포트 9083을 통해 웹 인터페이스에 액세스하는 경우, URL을 TCP 포트 443의 HTTPS를 사용하도록 변경하십시오.</block>
@@ -4393,11 +4390,6 @@
   <block id="2f2ef870d901faf841569ba28f24dbd8" category="list-text">TCP 9083</block>
   <block id="d137173fa219d75d61a073b9a5c86326" category="inline-link-macro">Console 로컬 배포의 알려진 제한 사항</block>
   <block id="6b771a520377a5d36602ce46755c0b96" category="paragraph">설치 또는 업그레이드 전에 <block ref="0c9fc8f2522e0a57b693a8f7af543981" category="inline-link-macro-rx"></block>에서 관련 제한 사항을 검토하십시오.</block>
-  <block id="2d05e831817700e1f4867e4adc4269f9" category="section-title">NetApp Console 로컬 배포에 필요한 아웃바운드 NTP 포트</block>
-  <block id="748148aa8c1a98cd4956e8c48390ea3c" category="paragraph">Console 로컬 배포 VM이 시간 동기화를 위해 UDP 포트 123을 통해 네트워크 시간 프로토콜(NTP) 서버에 연결할 수 있도록 허용하십시오.</block>
-  <block id="bb76789981db05d43871c9c3488578a3" category="section-title">NetApp Console 로컬 배포에서 AWS 및 Azure 자격 증명에 필요한 아웃바운드 도메인</block>
-  <block id="6c3fdfc0d7147984b12d37d95afc47be" category="paragraph">Console 로컬 배포 VM에서 AWS 또는 Azure 자격 증명을 추가할 수 있도록 다음 아웃바운드 연결을 허용하십시오. Console 로컬 배포를 위해 프록시 서버를 구성하는 경우, 프록시에서도 해당 도메인을 허용하십시오. 이러한 아웃바운드 규칙은 Console 로컬 배포에서 허용하는 인바운드 포트와는 별개입니다.</block>
-  <block id="eae639a70006feff484a39363c977e24" category="cell">도메인</block>
   <block id="2fdd430d982b9371b3cfaa467f23f497" category="cell">필요함</block>
   <block id="f5791a18ace280c34a57c2ee7a726d7b" category="cell">사용 대상</block>
   <block id="8353d19175824a43cd92cc72cbc74db9" category="cell"><block ref="5ef887046be9c56adb9d5abd94ab64d2" prefix="" category="inline-code"></block></block>
@@ -4409,8 +4401,6 @@
   <block id="6af6d9c09c7c6d946cb4c6b0ec972596" category="cell">서비스 주체를 Microsoft Entra ID에 로그인</block>
   <block id="45ebeb26ff1bddb939b67d98a689d482" category="cell"><block ref="91ff4b9f667fa25204de538ead3a0b93" prefix="" category="inline-code"></block></block>
   <block id="b76c94cadf0a7c3c466ca66690c63578" category="cell">서비스 주체가 접근할 수 있는 Azure 구독 나열</block>
-  <block id="f24a614e64550933e3083dec97e601f0" category="section-title">NetApp Console 로컬 배포에서 AutoSupport에 필요한 아웃바운드 URL</block>
-  <block id="e88229583d47b86c6d1aab1e533d6db6" category="paragraph">콘솔 로컬 배포 VM이 HTTPS(TCP 443)를 통해 <block ref="12ee6802acdb4f5b1d8dfec3ab08405d" prefix=" " category="inline-code"></block>에 연결되도록 허용하여 AutoSupport 메시지가 NetApp 지원팀에 전달되도록 하십시오. 콘솔 로컬 배포를 위해 프록시 서버를 구성한 경우 프록시에서도 해당 URL을 허용하십시오.</block>
   <block id="90594aad6e916cb6bbca1e6bd76a9029" category="paragraph">NetApp Console 로컬 배포에는 네 가지 정책 유형 모두에 걸쳐 시스템 정의 정책이 포함됩니다. 스토리지 클래스를 생성하거나 사용자 지정할 때 워크로드 요구 사항에 가장 적합한 정책을 확인하십시오.</block>
   <block id="c7d29698e4449ed1df888c7e7fd134c9" category="list-text">플랫폼의 기본 용량 동작이 허용 가능한 일반 워크로드에 사용하십시오.</block>
   <block id="b32b22c0ce06bd239c0e80f65665d306" category="list-text">랜섬웨어 보호가 필요한 민감한 데이터 또는 비즈니스 크리티컬 데이터가 포함된 워크로드에 사용하십시오.</block>
@@ -4892,14 +4882,11 @@
   <block id="ce640b936d206f0b0bb877663eea9d30" category="list-text"><block ref="ce640b936d206f0b0bb877663eea9d30" category="inline-link-macro-rx"></block></block>
   <block id="685eccee97a1e19a06dd99146a3283d4" category="inline-link-macro">감사 로그 내보내기에서 웹훅 대상을 제거합니다.</block>
   <block id="27150c8be1f4c32e37feae1ff3003f54" category="list-text"><block ref="27150c8be1f4c32e37feae1ff3003f54" category="inline-link-macro-rx"></block></block>
-  <block id="c67b6d322afa3b385d52b5083fad521c" category="summary">NetApp Console 로컬 배포에서 AutoSupport를 구성하여 스토리지 시스템 로그 및 알림을 NetApp 지원팀에 전송하고 메시지 일정을 변경하십시오.</block>
   <block id="44ab8d5e0ce2a670c121bda2763e8fc5" category="doc">AutoSupport 구성</block>
   <block id="156ef2787c6b04c1926270a5cfd279ca" category="paragraph">AutoSupport를 NetApp Console 로컬 배포에서 구성하여 스토리지 시스템 로그 및 경고를 NetApp 지원팀에 자동으로 전송함으로써 사전 모니터링 및 문제 해결을 수행할 수 있도록 합니다.</block>
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">NetApp 지원팀과 공유할 로그 파일을 수동으로 전송하는 방법을 알아보십시오</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">필요에 따라 수동으로 AutoSupport 메시지를 보낼 수도 있습니다. <block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>.</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">콘솔 로컬 배포는 AutoSupport를 자동으로 활성화합니다. 이 작업을 사용하여 구성을 검토하거나 메시지 전송 시점을 변경하십시오.</block>
-  <block id="166cae04f99742834fd7515dbddb7779" category="inline-link-macro">AutoSupport에 필요한 아웃바운드 URL에 대해 알아보십시오.</block>
-  <block id="43299accc631c8cd276e109d63031771" category="list-text">Console 로컬 배포 VM이 HTTPS(TCP 443)를 통해 <block ref="12ee6802acdb4f5b1d8dfec3ab08405d" prefix=" " category="inline-code"></block>에 연결할 수 있도록 허용합니다. <block ref="bd8ef00c70c4d66d2493464d0d474bdf" category="inline-link-macro-rx"></block>.</block>
   <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">시스템 구성 페이지를 보려면 *관리 &gt; 콘솔*을 선택하십시오.</block>
   <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">*AutoSupport 메시지* 타일에서 *편집*을 선택하여 AutoSupport 구성 페이지를 엽니다.</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">AutoSupport 설정을 검토하십시오.</block>
@@ -5483,7 +5470,6 @@
   <block id="aba90f7865c37461ac8bd690f20ebfd2" category="list-text">*새 이니시에이터 그룹 생성*: 새 이니시에이터 그룹의 이름을 입력한 다음, 검색된 목록에서 이니시에이터를 선택하거나 수동으로 입력합니다.</block>
   <block id="3c9c2e4e9257c980b773ee10be238d9f" category="list-text">(선택 사항) 애플리케이션 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 LUN에 하나 이상의 레이블을 적용합니다. LUN에 적용된 레이블은 해당 LUN에만 유지됩니다. 이 워크플로에서 LUN의 상위 볼륨도 생성하는 경우, 새 볼륨에는 LUN의 레이블이 적용되지 않습니다. 해당 볼륨에 레이블을 지정하려면 *추가*를 선택한 다음 *볼륨*을 선택하거나 *인벤토리*에서 레이블을 추가하십시오. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
   <block id="9e5aec8f7ce0f6a5b5a5a5da28d51bef" category="paragraph">LUN 생성은 백그라운드 작업으로 실행됩니다. 작업이 시작되면 알림이 표시되고, LUN이 생성되면 LUN 테이블이 자동으로 새로 고쳐집니다. 생성에 실패하거나 시간 초과가 발생하면 알림이 표시됩니다.</block>
-  <block id="f93128e6738c719ab534d3e4940f7833" category="summary">프록시를 통해 아웃바운드 인터넷 트래픽을 라우팅하도록 NetApp Console 로컬 배포를 위한 명시적 또는 투명 프록시 서버를 구성하십시오.</block>
   <block id="e6b578708b3e8bc008490f1351b582f8" category="doc">프록시 서버를 사용하도록 NetApp Console 로컬 배포 구성</block>
   <block id="f357bd0af336d9b4bf2412854b66e272" category="paragraph">네트워크 정책에서 아웃바운드 인터넷 트래픽이 프록시를 통과하도록 요구하는 경우 NetApp Console 로컬 배포를 위해 명시적 또는 투명한 프록시 서버를 구성합니다.</block>
   <block id="a61760780b3fc9ea0ef68e506eef86c3" category="section-title">지원되는 프록시 구성</block>
@@ -5492,7 +5478,6 @@
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">명시적 프록시 서버</block>
   <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP와 HTTPS.</block>
   <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">프록시 서버는 클라우드 또는 사용자 네트워크에 있을 수 있습니다.</block>
-  <block id="7545918ba591a3b11f895f87087e1da2" category="section-title">NetApp Console 로컬 배포를 위해 명시적 프록시를 활성화합니다.</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">프록시 액세스가 필요한 네트워크 정책을 충족하도록 Console 로컬 배포 아웃바운드 인터넷 트래픽을 조직의 프록시를 통해 라우팅하십시오.</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">*시스템 구성* 페이지에서 *프록시* 타일의 *편집*을 선택합니다.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">프록시 유형을 선택하십시오. 명시적 또는 투명 프록시 중에서 선택할 수 있습니다. 선택한 유형에 따라 이후 구성 단계가 결정됩니다.</block>
@@ -5714,7 +5699,6 @@
   <block id="ef4afb9fbd9622825684307da6dfbba5" category="paragraph">이제 NetApp Console 로컬 배포에 CA 서명 인증서를 설치하고 조직의 보안 정책을 충족할 수 있습니다.<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>.</block>
   <block id="4158afd9f5288175c767479bf9e1ebf4" category="section-title">AutoSupport를 활성화하고 NetApp 지원팀에 로그를 전송하십시오.</block>
   <block id="5de3ad470dc41ab5e9b1710f25016cb1" category="paragraph">AutoSupport가 이제 사용 가능하며 기본적으로 활성화되어 있습니다. 이 기능을 켜거나 끌 수 있으며, NetApp 지원팀으로 로그를 전송하는 요일과 시간을 선택할 수 있습니다. 또한 필요에 따라 AutoSupport 메시지를 보낼 수도 있습니다.<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>.</block>
-  <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. 웹 인터페이스용 TCP 포트 9083 등 다른 포트를 사용하는 통합은 설치 또는 업그레이드 후 작동이 중단되므로, 업그레이드 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. 필요한 최소한의 포트만 열어두면 보안 상태가 크게 향상됩니다.<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>.</block>
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">NetApp 자산의 규모에 따라 구축을 선택하십시오.</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">이제 관리할 스토리지 시스템 수에 따라 NetApp Console 로컬 배포를 설치할 때 소형, 중형 또는 대형(미리 보기) 배포 크기를 선택할 수 있습니다. 환경이 확장됨에 따라 크기를 늘릴 수 있지만, 더 작은 크기로 되돌릴 수는 없습니다.<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 및<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>.</block>
   <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">배포 규모에 대해 알아보십시오</block>
@@ -5750,4 +5734,31 @@
   <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">업그레이드 중에 동일한 이름을 가진 기존 이미지는 덮어쓰기됩니다. 여러 시스템을 업그레이드할 때 이미지 소스에 다른 자격 증명이 필요한 경우, 해당 시스템을 별도의 업그레이드에 포함하십시오.</block>
   <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">*다음*을 선택하여 *검토* 단계로 이동하세요.</block>
   <block id="ce443b229646ee34f5684a766364c679" category="list-text"><block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>에서 콘솔 로컬 배포 ISO를 다운로드하십시오.</block>
+  <block id="59bdfdf7c5aa6dadf6be8814c525fe4d" category="paragraph">관리 기능을 사용하면 액세스, 네트워크 연결, 감사, 지원 데이터, 마이그레이션 및 VM을 포함하여 NetApp Console 로컬 배포를 설정, 보호 및 유지 관리할 수 있습니다.</block>
+  <block id="04342ad0ca00ed8ff26a725284ae9420" category="paragraph">릴리스 5.1.0은 TCP 포트 22, 443 및 6443을 제외하고 NetApp Console 로컬 배포에 대한 모든 인바운드 트래픽을 차단합니다. TCP 포트 9083의 웹 인터페이스 액세스 등 다른 포트를 사용하는 통합 및 관리 프로세스는 설치 또는 업그레이드 후 작동이 중지되며 업그레이드 시 경고가 표시되지 않습니다. 업그레이드하기 전에 포트 443의 HTTPS 등 허용된 포트로 이동하십시오. 필요한 최소한의 포트만 열어두면 보안 상태가 크게 향상됩니다.<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>.</block>
+  <block id="b4d58818d0bd764acbb12f5731831065" category="summary">NetApp Console 로컬 배포에서 허용하거나 차단하는 인바운드 포트와 NTP, 자격 증명 및 AutoSupport에 필요한 아웃바운드 포트 및 엔드포인트.</block>
+  <block id="0c37bee72afbd7ab4550e5ccfea731fa" category="paragraph">설치 또는 업그레이드 전에 네트워크 액세스를 구성할 수 있도록 NetApp Console 로컬 배포에서 허용하거나 차단하는 인바운드 포트와 필요한 아웃바운드 포트 및 엔드포인트를 검토하십시오.</block>
+  <block id="148cac92b18f5ffcc8f17ded28272007" category="section-title">NetApp Console 로컬 배포를 위한 필수 아웃바운드 액세스</block>
+  <block id="f4a3374d0f5c2b36547dd813cf283227" category="paragraph">이 표의 아웃바운드 포트를 열고 Console 로컬 배포 VM이 함께 나열된 엔드포인트에 접근할 수 있는지 확인하십시오. Console 로컬 배포를 위해 프록시 서버를 구성하는 경우 프록시에서도 엔드포인트를 허용하십시오.</block>
+  <block id="be8226fe0c6443f6cad5815ef0b97b33" category="section-title">시간 동기화</block>
+  <block id="12007e1d59f4d09c87dbe2c438256244" category="cell">목적지</block>
+  <block id="fe6ab194ac71912e1f212ded9b8d8f1b" category="cell">귀사의 NTP 서버</block>
+  <block id="202cb962ac59075b964b07152d234b70" category="cell">123</block>
+  <block id="f5ef036b4d8b630721e51fe23489fbc9" category="cell">UDP</block>
+  <block id="f1f6cc43eca5d2c9fb43d6a8920a22b5" category="cell">시간 동기화</block>
+  <block id="664aa2213aaa670e7335fa46336c19d7" category="section-title">AWS 및 Azure 자격 증명</block>
+  <block id="79a938b456863cc991f93415339a6837" category="paragraph">Console 로컬 배포 VM이 이러한 엔드포인트에 접근할 수 있도록 허용하여 AWS 또는 Azure 자격 증명을 추가할 수 있도록 하십시오.</block>
+  <block id="2a6ba72e93aa7fa676d07973ed2716bb" category="cell">엔드포인트</block>
+  <block id="3894fdb679122557ce416c0e2f6be6dc" category="section-title">AutoSupport 엔드포인트</block>
+  <block id="9f11b9480e4f6284ce68f88a5223d80c" category="paragraph">[[required-outbound-url-for-autosupport]]콘솔 로컬 배포 VM이 이러한 엔드포인트에 연결하여 AutoSupport 메시지가 NetApp 지원팀에 도달하도록 허용합니다.</block>
+  <block id="b1eaa9f9f70fc56dc3a261f68a657abd" category="cell"><block ref="77f4cfb5ba8d095881ac19e534f696db" prefix="" category="inline-code"></block></block>
+  <block id="ecf43afcb32673816173d0ddacd44357" category="cell">AutoSupport 메시지 전송</block>
+  <block id="e6e046e8a67c6e382c3d55955f986dca" category="cell"><block ref="f0102735f7980e36c06db3319701ce90" prefix="" category="inline-code"></block></block>
+  <block id="5b1d972bc07048496d51f5e5335763e8" category="summary">AutoSupport를 NetApp Console 로컬 배포에서 구성하여 스토리지 시스템 로그 및 경고를 NetApp 지원팀에 전송하고, 메시지 일정을 변경하며, 프록시 서버 등 AutoSupport에 필요한 엔드포인트를 허용합니다.</block>
+  <block id="43f335e334f4065da56d63cde4673534" category="inline-link-macro">AutoSupport에 대한 필수 아웃바운드 엔드포인트에 대해 알아보십시오.</block>
+  <block id="38627c2cd9b353324c14186136fcc4d3" category="list-text">콘솔 로컬 배포 VM이 HTTPS(TCP 443)를 통해 <block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block> 및 <block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>에 연결할 수 있도록 허용합니다. <block ref="b3251d35fe66460859db90be094f8f95" category="inline-link-macro-rx"></block>.</block>
+  <block id="3f31b121080dcc47e02b284e1fea77ab" category="summary">NetApp Console 로컬 배포를 위한 명시적 또는 투명 프록시 서버를 구성하여 AutoSupport 등 아웃바운드 인터넷 트래픽을 프록시를 통해 라우팅합니다.</block>
+  <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">필요한 아웃바운드 액세스에 대해 알아보십시오</block>
+  <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">Console 로컬 배포에서 AutoSupport를 위한 <block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block> 및 <block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block> 등 필요한 엔드포인트로 트래픽을 허용하도록 프록시를 구성합니다. <block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>.</block>
+  <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">NetApp Console 로컬 배포를 위해 명시적 또는 투명 프록시를 구성합니다</block>
 </blocks>

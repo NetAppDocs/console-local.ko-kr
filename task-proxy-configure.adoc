@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: 프록시를 통해 아웃바운드 인터넷 트래픽을 라우팅하도록 NetApp Console 로컬 배포를 위한 명시적 또는 투명 프록시 서버를 구성하십시오. 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: NetApp Console 로컬 배포를 위한 명시적 또는 투명 프록시 서버를 구성하여 AutoSupport 등 아웃바운드 인터넷 트래픽을 프록시를 통해 라우팅합니다. 
 ---
 = 프록시 서버를 사용하도록 NetApp Console 로컬 배포 구성
 :hardbreaks:
@@ -19,6 +19,10 @@ summary: 프록시를 통해 아웃바운드 인터넷 트래픽을 라우팅하
 .필수 액세스 역할
 최고 관리자, 조직 관리자 또는 콘솔 운영 관리자. link:reference-iam-console-operations-roles.html["콘솔 운영 역할에 대해 알아보십시오"].
 
+.시작하기 전에
+* Console 로컬 배포에서 AutoSupport를 위한  `https://support.netapp.com` 및  `https://mysupport.netapp.com` 등 필요한 엔드포인트로 트래픽을 허용하도록 프록시를 구성합니다. link:reference-ports-on-prem.html#required-outbound-access["필요한 아웃바운드 액세스에 대해 알아보십시오"].
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Console 로컬 배포를 위한 아웃바운드 연결을 계획하려면 프록
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== NetApp Console 로컬 배포를 위해 명시적 프록시를 활성화합니다.
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== NetApp Console 로컬 배포를 위해 명시적 또는 투명 프록시를 구성합니다
 
 프록시 액세스가 필요한 네트워크 정책을 충족하도록 Console 로컬 배포 아웃바운드 인터넷 트래픽을 조직의 프록시를 통해 라우팅하십시오.
 
