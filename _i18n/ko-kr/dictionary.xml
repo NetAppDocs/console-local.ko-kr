@@ -718,7 +718,6 @@
   <block id="4f9d5100edf765a8f2ae1c53a1a257cc" category="paragraph">AI 기반 관리 기능을 통해 사용자는 요청 사항을 일반적인 언어로 설명할 수 있으며, Console 로컬 배포를 통해 스토리지 정책을 적용할 수 있습니다.</block>
   <block id="60fbe3f23efb906d26a4c4bbd9ca4833" category="paragraph">콘솔 로컬 배포는 사용자가 구성한 엔드포인트로만 LLM 요청을 보냅니다.</block>
   <block id="cab4ccf93d529848163ed08f0ada7f06" category="section-title">AI 기반 스토리지 관리로 할 수 있는 일</block>
-  <block id="39602a23041c5f7b663f3da5d0e00558" category="list-text">*검색 및 안내* 스토리지 환경 또는 ONTAP 관리에 대해 질문하십시오. Console 로컬 배포는 문서 및 현재 플릿 상태에서 상황에 맞는 답변을 반환합니다.</block>
   <block id="5f7253fc639860a02e10fa7f2828ed5c" category="section-title">콘솔 도우미에 대해 읽기 전용 또는 읽기/쓰기 액세스 권한을 선택하십시오.</block>
   <block id="bbe76109c7fbe5aecb4f4a81f82d5417" category="paragraph">사용자는 원하는 결과에 따라 어시스턴트 액세스 모드를 선택합니다.</block>
   <block id="16b0540580ea8308b554fe60b549af3f" category="section-title">콘솔 어시스턴트 동작을 제어하는 요소를 파악합니다.</block>
@@ -2018,14 +2017,12 @@
   <block id="a3013708d2cf8c341a84dca962344504" category="list-text">이메일 서버에 대한 새 연결 정보를 입력하십시오.</block>
   <block id="21023e438743ec26a85fc29888772fe0" category="list-text">테스트가 성공하면 *저장*을 선택하여 새 구성을 저장합니다.</block>
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">웹훅 구성</block>
-  <block id="f19efafccb40e70e49d027a90324485e" category="paragraph">콘솔 로컬 배포에서 다른 툴 또는 서비스로 알림을 보내도록 웹훅을 설정합니다. 여러 개의 웹훅을 구성하여 각각 다른 엔드포인트를 가리키도록 할 수 있습니다. 예를 들어 하나는 SIEM용이고 다른 하나는 온콜 호출 서비스용입니다.</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">웹훅을 생성한 후에는 스토리지 관리자 역할을 가진 사용자가 특정 알림 규칙에 웹훅을 할당할 수 있습니다. 예를 들어, 중요 알림은 이메일로 전송하고 모든 알림은 웹훅을 통해 타사 모니터링 툴로 전송할 수 있습니다.</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">콘솔 로컬 배포가 네트워크를 통해 수신 애플리케이션에 도달할 수 있는지 확인하고, 해당 애플리케이션에 필요한 엔드포인트 URL, HTTP 메서드, 인증 또는 인증서 정보를 수집합니다.</block>
   <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">*웹훅 통합* 섹션에서 *구성*을 선택합니다.</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">웹훅에 필요한 세부 정보를 입력합니다.</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">웹훅에 대한 설명적인 이름입니다.</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">수신 애플리케이션에서 제공하는 엔드포인트 URL입니다.</block>
-  <block id="3ded167f4ad4afb85c6ace5862e27ba0" category="list-text">HTTP 메서드</block>
   <block id="7334ecec9262f1c23cd2e7579113f118" category="list-text">선택 사항: PEM 형식의 자체 서명 인증서.</block>
   <block id="a01e9c972911d8de846a4bd2d462a4cd" category="list-text">필수 헤더 또는 비밀 정보(인증 자격 증명).</block>
   <block id="5897fc546789fbb4cfe11b945ac46027" category="list-text">웹훅을 전송할 때 사용할 형식입니다. JSON 및 OTEL(OpenTelemetry) 형식이 지원됩니다.</block>
@@ -2160,9 +2157,7 @@
   <block id="f2b5e92952531dba522ce88cb4c16dae" category="inline-link-macro">NetApp Console의 리소스 계층 구조에 대해 알아보십시오.</block>
   <block id="72551437f64d2aa4e99e202dbc428cc4" category="paragraph">NetApp Console 로컬 배포는 조직을 생성할 때 기본 플릿 하나를 생성합니다. 필요에 따라 플릿을 추가하고 폴더로 그룹화할 수 있습니다. <block ref="3ff8a71797cdccee53e5a806a28529f8" category="inline-link-macro-rx"></block>.</block>
   <block id="5a439f074f070478120794cc08a51e55" category="section-title">폴더와 플릿을 사용하여 리소스 구성</block>
-  <block id="a3f16600f154c19d4296cbdd7587b7c9" category="paragraph">폴더와 플릿은 팀의 실제 업무 방식에 맞춰 조직을 구성하는 데 사용하는 두 가지 핵심 요소입니다. 예를 들어, 지역별로 폴더를 만들고 각 폴더 안에 프로덕션 플릿과 개발 플릿을 각각 구성할 수 있습니다.</block>
   <block id="efad463356d7f14d553d60fd708a8349" category="list-text">폴더는 관련 플릿을 그룹화하고 위임된 관리 및 역할 상속을 지원합니다.</block>
-  <block id="6eb888aa40831b7f3eba2e94053e986b" category="list-text">플릿은 관리를 위해 리소스를 연결하고 사용자에게 운영 액세스 권한을 부여하는 곳입니다.</block>
   <block id="04a7fb9ca5964ac56041f7a8bd9dca8a" category="paragraph">먼저 폴더와 플릿을 생성한 다음 나중에 리소스와 멤버 액세스 권한을 추가할 수 있습니다. 이렇게 하면 Console 로컬 배포에서 사용자와 리소스를 추가하기 전에 리소스 계층 구조를 계획할 수 있습니다. 구조가 이미 정의된 경우 플릿을 생성할 때 리소스를 추가하고 액세스 권한을 할당할 수 있습니다. 플릿은 언제든지 업데이트할 수 있습니다.</block>
   <block id="4764a4374085287149fa09996d3405ef" category="paragraph">예를 들어, 프로덕션 클러스터는 프로덕션 플릿에, 테스트 클러스터는 테스트 플릿에 배치하고 각 팀에게 자신이 소유한 플릿에만 액세스 권한을 부여합니다.</block>
   <block id="0967fd6f556c050ca5171b737952fec6" category="paragraph">폴더는 사업부, 지역 또는 팀 등 비즈니스 구조별로 플릿을 정리합니다. 폴더를 중첩하여 조직 구조를 그대로 반영할 수 있습니다.</block>
@@ -2741,7 +2736,6 @@
   <block id="a0f815fa331e417e035c94057c02da63" category="paragraph"><block ref="9cb01a50e3be9e51b4836d3b61b3a330" category="inline-link-macro-rx"></block>.</block>
   <block id="12818197bdccc6b71577f79083f87ab9" category="summary">NetApp Console 로컬 배포가 LLM 공급자와 통합되어 AI 기반 스토리지 관리, 분석 및 운영을 지원하는 방법을 알아보십시오.</block>
   <block id="86bd9186f70e386755999e81499ded00" category="paragraph">LLM 통합을 활성화하면 Console 로컬 배포를 통해 Console 어시스턴트에서 다음과 같은 기능을 사용할 수 있습니다.</block>
-  <block id="3bbe97361de9c8c53c88bf2d9e8c64a0" category="list-text">*지표 및 분석* 현재 시스템 상태의 스토리지 용량, 성능 및 기타 지원되는 지표에 대한 질문을 할 수 있습니다. 이 기능은 읽기 전용입니다.</block>
   <block id="59772d058082216c0ad36e64556c225e" category="list-text">어시스턴트는 플릿, 시스템 및 스토리지 리소스에 액세스할 때 로그인한 사용자의 범위를 사용합니다.</block>
   <block id="70215a79da775b85263f210fed046e9d" category="paragraph"><block ref="1a3a7e8df14b08dab1953f3a058a454f" category="inline-link-macro-rx"></block>.</block>
   <block id="d49c8ce9358d0437778308c33e11e8d7" category="inline-link-macro">LLM을 연결하여 NetApp Console 어시스턴트를 활성화하세요</block>
@@ -3406,8 +3400,6 @@
   <block id="909d356557908e2c8f708bb76de96e41" category="list-text">*시스템 탐색 및 프로비저닝*: 선택적으로 새로 탐색된 시스템이나 새로 생성된 볼륨 또는 LUN에 레이블을 적용할 수 있습니다.</block>
   <block id="e38454bfda63b6f7b05e53bcce665f36" category="paragraph">UI 또는 Labels API를 통해 Console 로컬 배포에 레이블을 적용합니다. Console 로컬 배포는 ONTAP, Unified Manager 또는 기타 소스 시스템에 레이블을 다시 기록하지 않습니다.</block>
   <block id="81120de5e40ba65f49e35331b6d424f4" category="paragraph">사용자가 일반 언어로 스토리지 안내, 분석, 프로비저닝 및 지원되는 작업에 대해 문의할 수 있도록 대규모 언어 모델(LLM)을 NetApp Console 로컬 배포에 연결할지 여부를 결정합니다.</block>
-  <block id="9372627ad8fe06b1916eed4ddbafae8d" category="list-text">*스토리지 프로비저닝* 워크로드 요구 사항을 명확한 언어로 설명하세요. 콘솔 로컬 배포는 사용자의 스토리지 클래스에서 적합한 플랜을 권장합니다. 볼륨 생성 전에 검토할지, 아니면 변경 사항을 그대로 실행할지 선택할 수 있습니다.</block>
-  <block id="f1410d5be155487928ee6c53e16ac962" category="list-text">*ONTAP management* 등록된 ONTAP 시스템에서 지원되는 관리 작업을 조회하거나 수행하도록 어시스턴트에게 요청하십시오.</block>
   <block id="5c2e7ec1ecbc4f206cf0336a4e130d84" category="list-text">인프라 변경 없이 지침 및 조사를 위한 *읽기 전용* 모드입니다.</block>
   <block id="454a8a92e450222f2f3364a26713ea31" category="list-text">어시스턴트가 스토리지를 변경할 수 있어야 하는 경우 *읽기-쓰기* 모드가 필요합니다. 승인 여부는 각 기능에 대한 자율성 수준에 따라 결정됩니다.</block>
   <block id="a72896bdfe6f7f96d7f9e592e7bf3711" category="list-text">각 기능에 대한 자율성 수준은 스토리지 변경 전에 어시스턴트가 승인을 요청할지 여부를 제어합니다. *스토리지 관리*가 *허용*으로 설정된 경우 쓰기 작업은 승인 없이 진행됩니다. <block ref="d321112095cc37984a9997960fd99653" category="inline-link-macro-rx"></block>.</block>
@@ -3949,7 +3941,6 @@
   <block id="f35421bce8bee080cb9c57ed22aee736" category="cell">드라이브 펌웨어 미확인</block>
   <block id="0a84ce5d9606239c1aacc9202a48afa2" category="cell">다운 리비전 드라이브 펌웨어가 감지되었습니다</block>
   <block id="893ed59e5d8956c3ec0459685bd6cacc" category="cell">드라이브 플래시 기술 미지원</block>
-  <block id="35a0674b82c72d6756fb4d2b1a588012" category="cell">해당 드라이브의 플래시 기술은 이 시스템에서 지원되지 않습니다. 예를 들어, QLC 드라이브를 지원하지 않는 시스템에 NVMe QLC 드라이브를 사용하거나, QLC 드라이브가 필요한 시스템에 QLC가 아닌 드라이브를 사용하는 경우입니다.</block>
   <block id="cbebf3c6a2766c5866dc94a35be0215f" category="cell">에뮬레이션 드라이브에 대한 호환되지 않는 정렬</block>
   <block id="b6dacb46c025b4bbeb800c434af4eb32" category="cell">에뮬레이션 드라이브의 정렬이 호환되지 않습니다</block>
   <block id="b0b4eb82c15deb0f80dc334ed20e5e01" category="cell">잘못된 구성으로 인해 호환되지 않는 드라이브</block>
@@ -5525,7 +5516,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">투명 프록시 서버를 위한 PEM 형식의 인증서 파일을 업로드하십시오.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">콘솔 로컬 배포에 사용되는 프록시 서버를 업데이트하십시오.</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">프록시 설정이 변경될 때 네트워크에 맞게 구성을 업데이트하여 콘솔 로컬 배포 인터넷 액세스 및 AutoSupport 제공을 유지하십시오.</block>
-  <block id="39600ee3e8771cf6e9261a687fc21875" category="paragraph">네트워크의 프록시 구성이 변경되면 콘솔 로컬 배포 환경이 인터넷에 접속할 수 없게 되어 AutoSupport 메시지를 전송하지 못할 수 있습니다. 예를 들어, 누군가 프록시 서버의 암호를 변경하거나 인증서를 업데이트하는 경우입니다.</block>
   <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">필요에 따라 프록시 유형, 서버 주소, 포트 또는 인증 정보를 업데이트하십시오.</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">변경 사항을 적용하려면 *저장*을 선택합니다.</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">소프트웨어를 설치하고, 조직을 생성하고, 통합을 구성하고, 데이터 서비스를 설정하여 NetApp Console 로컬 배포를 설정하십시오.</block>
@@ -5746,4 +5736,14 @@
   <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">*구성*을 선택한 다음 *인증서*를 선택합니다.</block>
   <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">*뒤로 가기*를 선택하여 콘솔 로컬 배포로 돌아갑니다.</block>
   <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">오른쪽 패널에서 경고의 *인증서 업데이트* 링크를 선택하거나 메뉴(⋮)를 열고 *인증서 업데이트*를 선택합니다. 그런 다음 *업데이트*를 선택합니다.</block>
+  <block id="ac70a9f59d1a8b838806087d4e8d6482" category="list-text">*스토리지 프로비저닝*: 워크로드 요구 사항을 명확한 언어로 설명하세요. 콘솔 로컬 배포는 스토리지 클래스에서 적합한 플랜을 권장합니다. 볼륨 생성 전에 검토할지, 아니면 변경 사항을 그대로 실행할지 선택할 수 있습니다.</block>
+  <block id="4430d4354233b6a0034044169614a703" category="list-text">*지표 및 분석*: 현재 플릿 상태의 스토리지 용량, 성능 및 기타 지원되는 지표에 대해 질문하십시오. 이 기능은 읽기 전용입니다.</block>
+  <block id="80906c93581d0363088c3b042a12752c" category="list-text">*ONTAP 관리*: 등록된 ONTAP 시스템에서 지원되는 관리 작업을 조회하거나 수행하도록 어시스턴트에게 요청하십시오.</block>
+  <block id="c718aaf4c1f079efa16b2fbfc7777649" category="list-text">*검색 및 안내*: 스토리지 환경 또는 ONTAP 관리에 대해 질문하십시오. 콘솔 로컬 배포는 문서 및 현재 플릿 상태를 기반으로 상황에 맞는 답변을 제공합니다.</block>
+  <block id="056612d0b462e450540d0123497fc361" category="cell">이 시스템에서는 드라이브의 플래시 기술이 지원되지 않습니다. 예를 들어, QLC 드라이브를 지원하지 않는 시스템에 NVMe QLC 드라이브를 사용하거나, QLC 드라이브가 필요한 시스템에 QLC가 아닌 드라이브를 사용하는 경우 이 경고가 표시됩니다.</block>
+  <block id="7d2048ffdcc084cead185a017c7179cb" category="paragraph">Console 로컬 배포에서 다른 툴이나 서비스로 알림을 전송하도록 웹훅을 설정합니다. 각각 다른 엔드포인트를 가리키는 여러 웹훅을 구성할 수 있습니다. 예를 들어, SIEM용 웹훅과 온콜 페이징 서비스용 웹훅을 각각 구성할 수 있습니다.</block>
+  <block id="3433dba6c9bf90e2dbe99f5e93b297ca" category="list-text">사용할 HTTP 메서드입니다.</block>
+  <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">폴더와 플릿은 팀의 실제 업무 방식에 맞춰 조직을 구성하는 데 사용하는 두 가지 핵심 요소입니다. 예를 들어, 지역별로 폴더를 만들고 각 폴더 안에 프로덕션 플릿과 개발 플릿을 생성할 수 있습니다.</block>
+  <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">플릿은 관리를 위해 리소스를 연결하고 사용자에게 운영 액세스 권한을 부여하는 곳입니다.</block>
+  <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">네트워크의 프록시 구성이 변경되면 콘솔 로컬 배포 환경이 인터넷에 액세스할 수 없게 되어 AutoSupport 메시지를 전송하지 못할 수 있습니다. 예를 들어, 누군가 프록시 서버의 암호를 변경하거나 인증서를 업데이트할 수 있습니다.</block>
 </blocks>
