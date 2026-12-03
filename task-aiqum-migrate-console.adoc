@@ -16,7 +16,7 @@ summary: Active IQ Unified Manager에서 NetApp Console 로컬 배포로 클러�
 [role="lead"]
 Active IQ Unified Manager(Unified Manager)에서 NetApp Console 로컬 배포로 클러스터, 사용자, 디렉터리 서버 및 이메일 서버 설정, 성능 서비스 수준을 이동하여 한 곳에서 관리할 수 있도록 하십시오. 마이그레이션이 성공한 후, 90일간의 용량 및 성능 기록을 가져와 추세 데이터를 보존하십시오.
 
-.필수 역할
+.필수 액세스 역할
 최고 관리자 또는 콘솔 운영 관리자. link:reference-iam-console-operations-roles.html["콘솔 운영 역할에 대해 알아보십시오"].
 
 

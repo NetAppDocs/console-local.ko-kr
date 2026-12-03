@@ -5476,8 +5476,6 @@
   <block id="73dfafee0feefafba4f69d4583b67a5e" category="paragraph">Console 로컬 배포를 위한 아웃바운드 연결을 계획하려면 프록시 유형, 프로토콜 및 호스팅 위치가 지원되는지 확인하십시오.</block>
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">투명 프록시 서버</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">명시적 프록시 서버</block>
-  <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP와 HTTPS.</block>
-  <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">프록시 서버는 클라우드 또는 사용자 네트워크에 있을 수 있습니다.</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">프록시 액세스가 필요한 네트워크 정책을 충족하도록 Console 로컬 배포 아웃바운드 인터넷 트래픽을 조직의 프록시를 통해 라우팅하십시오.</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">*시스템 구성* 페이지에서 *프록시* 타일의 *편집*을 선택합니다.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">프록시 유형을 선택하십시오. 명시적 또는 투명 프록시 중에서 선택할 수 있습니다. 선택한 유형에 따라 이후 구성 단계가 결정됩니다.</block>
@@ -5488,7 +5486,6 @@
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">서버에 기본 인증이 필요한 경우 사용자 이름과 암호를 지정하십시오.</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">도메인 사용자의 경우, 다음과 같이 \ 문자에 대한 ASCII 코드를 입력해야 합니다: domain-name%92user-name</block>
   <block id="5596775e1e7017bff2ae389af56efd57" category="paragraph">예: netapp%92proxy</block>
-  <block id="d501be4ceca84059df2debf5daf16e11" category="list-text">콘솔은 @ 문자가 포함된 암호를 지원하지 않습니다.</block>
   <block id="d1b5f137ff63b60243155548810ffc07" category="list-text">프록시 유형으로 투명 프록시를 선택한 경우:</block>
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">투명 프록시 서버를 위한 PEM 형식의 인증서 파일을 업로드하십시오.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">콘솔 로컬 배포에 사용되는 프록시 서버를 업데이트하십시오.</block>
@@ -5761,4 +5758,7 @@
   <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">필요한 아웃바운드 액세스에 대해 알아보십시오</block>
   <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">Console 로컬 배포에서 AutoSupport를 위한 <block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block> 및 <block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block> 등 필요한 엔드포인트로 트래픽을 허용하도록 프록시를 구성합니다. <block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>.</block>
   <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">NetApp Console 로컬 배포를 위해 명시적 또는 투명 프록시를 구성합니다</block>
+  <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP 및 HTTPS</block>
+  <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">클라우드 또는 네트워크에 있는 프록시 서버</block>
+  <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">콘솔 로컬 배포에서는 @ 문자가 포함된 암호를 지원하지 않습니다.</block>
 </blocks>

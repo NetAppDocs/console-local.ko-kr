@@ -16,7 +16,7 @@ summary: NetApp Console 로컬 배포에서 감사 로그를 검색하고, API �
 [role="lead"]
 감사 로그를 검색, 추적, 다운로드 및 내보내어 인시던트 조사 및 규정 준수 검토를 지원함으로써 NetApp Console 로컬 배포에서 리소스를 변경한 사용자를 찾으십시오.
 
-.필수 역할
+.필수 액세스 역할
 슈퍼 관리자, 조직 관리자, 폴더 또는 플릿 관리자, 운영 지원 분석가, 슈퍼 뷰어 또는 조직 뷰어. link:reference-iam-predefined-roles.html["액세스 역할에 대해 알아보기"].
 
 

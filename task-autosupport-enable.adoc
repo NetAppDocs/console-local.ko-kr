@@ -21,7 +21,7 @@ AutoSupport를 NetApp Console 로컬 배포에서 구성하여 스토리지 시�
 
 NOTE: 콘솔 로컬 배포는 AutoSupport를 자동으로 활성화합니다. 이 작업을 사용하여 구성을 검토하거나 메시지 전송 시점을 변경하십시오.
 
-.필수 역할
+.필수 액세스 역할
 최고 관리자 또는 콘솔 운영 관리자. link:reference-iam-console-operations-roles.html["콘솔 운영 역할에 대해 알아보십시오"].
 
 .시작하기 전에
