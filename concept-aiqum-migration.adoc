@@ -23,7 +23,7 @@ Active IQ Unified Manager(Unified Manager)에서 NetApp Console 로컬 배포 �
 
 * 슈퍼 관리자 또는 콘솔 운영 관리자 역할을 가진 사용자는 마이그레이션을 실행할 수 있습니다. link:task-aiqum-migrate-console.html#before-you-begin["필요한 역할을 얻는 방법을 알아보세요"].
 * 콘솔 로컬 배포는 Unified Manager 9.13 이상 버전에서 마이그레이션하거나 ONTAP 9.12 이상 버전을 실행하는 클러스터를 마이그레이션하는 것을 지원합니다.
-* Unified Manager에 있는 시스템 수는 Console 로컬 배포 크기 제한보다 적어야 합니다. link:task-console-local-increase-vm-size.html["배포 규모에 대해 알아보십시오"].
+* Console 로컬 배포에 이미 있는 시스템과 마이그레이션할 시스템의 총합이 배포 규모 제한 미만이어야 합니다. Small의 경우 10개 미만, Medium의 경우 40개 미만, Large(미리 보기)의 경우 80개 미만이어야 합니다. link:task-console-local-increase-vm-size.html["배포 규모에 대해 알아보십시오"].
 
 
 
