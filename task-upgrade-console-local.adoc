@@ -54,7 +54,7 @@ NOTE: OVA를 배포할 때 유지 관리 암호를 설정했습니다. link:task
 업그레이드 ISO를 다운로드하여 유지 관리 콘솔이 새 릴리스를 확인하고 적용할 수 있도록 하십시오.
 
 .단계
-.  https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetApp 지원 사이트"^]에서 콘솔 로컬 배포 ISO를 다운로드하십시오.
+.  https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetApp 지원 사이트"^]에서 콘솔 로컬 배포 ISO를 다운로드하십시오.
 
 
 

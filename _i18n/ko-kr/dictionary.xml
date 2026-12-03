@@ -2992,7 +2992,6 @@
   <block id="d0fdead67c69c49018071a1c7b045824" category="section-title">ONTAP 업그레이드를 계획하고 모니터링합니다</block>
   <block id="d5e67ad9e9a84a282caee216233369b4" category="inline-link">ONTAP 업그레이드에 대해 알아보기</block>
   <block id="d80a9faa1edf559bb1b35fe4ab380f45" category="inline-link">모니터링 업그레이드에 대해 알아보세요</block>
-  <block id="8cf17fdbe26306c194bceceec3b4c792" category="paragraph">이제 업그레이드 대시보드에서 플릿 전체의 업그레이드 준비 상태, CVE 노출 및 ONTAP 버전 분포를 확인하고, 자동화된 사전 점검 및 사후 점검을 통해 단일 시스템 업그레이드를 계획할 수 있습니다. 진행 중인 업그레이드를 추적하고 전체 플릿의 업그레이드 기록을 검토하십시오. ONTAP 업그레이드는 NetApp Console 로컬 배포에서 기술 미리 보기로 제공됩니다.<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block> 및<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>.</block>
   <block id="9fe37e8d0c7d3658ae6e1361a91ef2a3" category="section-title">MetroCluster 플릿 관계를 모니터링합니다</block>
   <block id="df30499d29b03188ec06821a828b9a00" category="inline-link">MetroCluster 플릿 지원에 대해 알아보십시오</block>
   <block id="5463caf252f8a1e28e267008e8ec5f2f" category="paragraph">이제 다른 보호 관계와 동일한 플릿 보기에서 ONTAP MetroCluster 보호 관계 및 해당 상태를 추적할 수 있습니다.<block ref="91525d35bf40f2c8b01170b1f3a3c0e5" category="inline-link-rx"></block>.</block>
@@ -5434,19 +5433,12 @@
   <block id="858ae5240721936b274b59d3ce9daf6c" category="list-text">시스템의 *현재 버전*, *업그레이드 준비 상태*, *취약점* 및 *마지막 업그레이드* 요약 정보를 검토하십시오.</block>
   <block id="4b2d6ed2ac399b87a4b45d3889b9deb6" category="list-text">자세한 내용을 보려면 *업그레이드 준비 상태*, *취약점* 또는 *업그레이드 기록* 탭을 선택하십시오.</block>
   <block id="884ce3a72bff1b2622b2066945e25dd4" category="list-text">선택적으로, 업그레이드를 계획하지 않고 시스템의 업그레이드 준비 상태를 확인하려면 *사전 검사 실행*을 선택하십시오.</block>
-  <block id="a221de3db30b254d9b9334654f0ea672" category="section-title">단일 시스템 업그레이드</block>
-  <block id="1c80a731e814f341914c3bd673db0a16" category="paragraph">준비 상태 탭에서 단일 시스템을 직접 업그레이드할 수 있습니다.</block>
-  <block id="31e2d0ac4fe1406bfad2aa2174bd786b" category="list-text">업그레이드할 시스템에 대해 사용할 *대상 버전*을 선택하십시오. 권장 버전이 기본적으로 선택되어 있습니다.</block>
   <block id="9f1553ee32bbe70c36791eb5095bac5e" category="admonition">대상 버전 옵션을 자세히 비교하려면 *혜택 보기*를 선택하십시오. 이 패널에는 각 버전의 주요 기능 요약과 각 버전이 해결하는 위험을 보여주는 *취약점 영향* 탭, 그리고 버전을 선택하고 동일한 패널에서 계획을 시작할 수 있는 *업그레이드 계획* 버튼이 표시됩니다.</block>
-  <block id="98fc89803a341c5d372a67f2869ea1ae" category="list-text">해당 시스템의 확인란을 선택하십시오.</block>
   <block id="07c9c2a5ebf3d699e8ca2c2c10e71d6c" category="list-text">*업그레이드 계획*을 선택합니다.</block>
-  <block id="145c18ba9dffe6e40eca565347b1ef00" category="list-text">콘솔 로컬 배포는 선택한 대상 버전에 대해 사전 검사 유효성 검사를 실행하고 결과를 표시하는 패널을 엽니다.</block>
   <block id="3642a43bb9f1618d526f988a04d02451" category="list-text">문제가 발견되지 않으면 *업그레이드*를 선택하십시오.</block>
-  <block id="c7ba4028e2c62dc9f46f9dddf369e383" category="list-text">경고가 발견되면 각 경고와 영향을 받는 노드 및 영향 영역을 검토한 다음, *경고와 함께 업그레이드*를 선택하여 진행하거나 *닫기*를 선택하여 취소하고 경고를 먼저 해결하십시오.</block>
   <block id="d59048f21fd887ad520398ce677be586" category="inline-xref">더 알아보기</block>
   <block id="a29827eeb85782ed6eb44b5ff8ee3317" category="admonition">차단된 시스템은 업그레이드 대상으로 선택할 수 없으므로, 사전 검사 유효성 검사에서는 이 단계에서 차단 요인이 아닌 경고만 표시됩니다. 시스템을 선택 가능하게 하려면 차단 요인을 해결해야 합니다. <block ref="08e00ed36a9b40d33b597000a3b742f2" category="inline-xref-macro-rx"></block>.</block>
   <block id="9a0b0a7088664162477827971fd5808b" category="list-text">*이미지 업로드* 페이지에서 기본 *업그레이드 이름*을 선택적으로 편집할 수 있습니다.</block>
-  <block id="d4cbde80f4fc072a9a10925a9299c2e5" category="list-text">*ONTAP 이미지*에서 시스템의 대상 버전에 대한 자체 호스팅 이미지 URL을 제공하십시오. 이미지 소스에 인증이 필요한 경우 *이미지 소스 인증*을 활성화하고 자격 증명을 제공하십시오.</block>
   <block id="675d1b48f60f024789fcc2219368dd0b" category="inline-xref">진행 중인 업그레이드를 모니터링하는 방법을 알아보세요</block>
   <block id="67900f05db45842b135c68bfb327e461" category="paragraph">업그레이드 진행 상황을 확인하려면 *업그레이드 진행 중* 탭으로 이동하십시오. <block ref="f7d39419fb1a1d3c780c62bb0abcc851" category="inline-xref-macro-rx"></block>.</block>
   <block id="f952107794aa99ec5c3e3b65a59ba713" category="section-title">진행 중인 업그레이드 모니터링</block>
@@ -5617,7 +5609,6 @@
   <block id="2335d92c3d588941dab48885ebdbfb73" category="list-text">5.1.0 릴리스로 업그레이드한 후 Active IQ Unified Manager(Unified Manager)에서 마이그레이션할 계획이라면, 이미 조직 관리자 역할을 가진 사용자에게 콘솔 운영 관리자 역할을 추가해야 합니다. <block ref="20804f5b214ac369d61cb792a50cf77c" category="inline-link-macro-rx"></block>.</block>
   <block id="905fd507583638d318a9b9993c6af714" category="section-title">NetApp Console 로컬 배포 업그레이드 ISO를 다운로드하십시오.</block>
   <block id="43dc64ee99b5aeeb4f9367daa3d15081" category="paragraph">업그레이드 ISO를 다운로드하여 유지 관리 콘솔이 새 릴리스를 확인하고 적용할 수 있도록 하십시오.</block>
-  <block id="c34d391a30c8ab75d741d448d18b5ac9" category="list-text"><block ref="99637e01fa8caa34a544049093cac68c" category="inline-link-rx"></block>에서 콘솔 로컬 배포 ISO를 다운로드하십시오.</block>
   <block id="f7d5150066f0d06d7aed85882ec45b2e" category="section-title">업그레이드하기 전에 VM 크기를 확인하고 디스크를 추가하세요</block>
   <block id="538788666158d0839dc05b1edc3159c7" category="paragraph">VM 크기를 확인하고, 프로비저너 디스크를 늘린 다음, 새 디스크를 추가하여 업그레이드가 중단되지 않도록 하십시오.</block>
   <block id="ccf7632f2cbb6e659b4593260da693d3" category="list-text">VM에 최소 16개의 vCPU와 64GB의 메모리가 예약되어 있는지 확인하십시오. 이는 중간 배포 크기입니다. 그렇지 않은 경우 <block ref="f40cc4d6cd582a950fa37ad69ed04b42" category="inline-link-macro-rx"></block>.</block>
@@ -5746,4 +5737,17 @@
   <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">폴더와 플릿은 팀의 실제 업무 방식에 맞춰 조직을 구성하는 데 사용하는 두 가지 핵심 요소입니다. 예를 들어, 지역별로 폴더를 만들고 각 폴더 안에 프로덕션 플릿과 개발 플릿을 생성할 수 있습니다.</block>
   <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">플릿은 관리를 위해 리소스를 연결하고 사용자에게 운영 액세스 권한을 부여하는 곳입니다.</block>
   <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">네트워크의 프록시 구성이 변경되면 콘솔 로컬 배포 환경이 인터넷에 액세스할 수 없게 되어 AutoSupport 메시지를 전송하지 못할 수 있습니다. 예를 들어, 누군가 프록시 서버의 암호를 변경하거나 인증서를 업데이트할 수 있습니다.</block>
+  <block id="641a4ed716b904adb95f69a9d9ad07b7" category="paragraph">이제 업그레이드 대시보드에서 플릿 전체의 업그레이드 준비 상태, CVE 노출 및 ONTAP 버전 분포를 확인하고, 자동화된 사전 점검 및 사후 점검을 통해 최대 10개의 시스템에 대한 업그레이드를 병렬로 계획할 수 있습니다. 진행 중인 업그레이드를 추적하고 플릿 전체의 업그레이드 기록을 검토하십시오. ONTAP 업그레이드는 NetApp Console 로컬 배포에서 기술 미리 보기로 제공됩니다.<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block> 및<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>.</block>
+  <block id="a747bb25ec4a759752606c1ca64a6be5" category="list-text">한 번에 하나 이상의 시스템을 업그레이드할 수 있으며, 최대 10개의 시스템을 동시에 업그레이드할 수 있습니다.</block>
+  <block id="6488e0b923f1aa2dc602c9f764036386" category="section-title">하나 이상의 시스템을 업그레이드하십시오</block>
+  <block id="8d6b5ef07f8e5c01d72aa86f73e28845" category="paragraph">준비 상태 탭에서 하나 이상의 시스템을 직접 업그레이드하십시오. 최대 10개의 시스템 업그레이드를 동시에 실행할 수 있습니다.</block>
+  <block id="8131af8a0dccb5e7839b5c7aeb8e4031" category="list-text">업그레이드할 각 시스템에 대해 사용할 *대상 버전*을 선택하십시오. 권장 버전이 기본적으로 선택되어 있습니다.</block>
+  <block id="da38d0646d94534c47cd9edf3a585494" category="list-text">업그레이드하려는 각 시스템의 확인란을 선택하십시오.</block>
+  <block id="d8f2e319e1d052251fda57ee7e81aaf4" category="list-text">콘솔 로컬 배포는 선택한 시스템에 대한 사전 검사 유효성 검사를 실행하고 결과를 표시하는 패널을 엽니다.</block>
+  <block id="5b432bea406e40881962694a592ec435" category="list-text">경고가 발견되면 각 경고, 해당 시스템, 영향을 받는 노드 및 영향 영역을 검토한 다음 *경고와 함께 업그레이드*를 선택하여 진행하거나 *닫기*를 선택하여 취소하고 경고를 먼저 해결하십시오.</block>
+  <block id="8781aa72a567041e911314fea85fd9a3" category="admonition">업그레이드하기 전에 복제, SnapMirror 및 애플리케이션 종속성을 확인해야 합니다.</block>
+  <block id="11a3ba8154115d89da9c5bd01b23a2ea" category="list-text">*ONTAP 이미지*에서 각 시스템에 대한 자체 호스팅 ONTAP 이미지 URL을 제공하십시오. URL은 .tgz 파일이어야 합니다. 이미지 소스에 인증이 필요한 경우 *이미지 소스 인증*을 활성화하고 자격 증명을 제공하십시오.</block>
+  <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">업그레이드 중에 동일한 이름을 가진 기존 이미지는 덮어쓰기됩니다. 여러 시스템을 업그레이드할 때 이미지 소스에 다른 자격 증명이 필요한 경우, 해당 시스템을 별도의 업그레이드에 포함하십시오.</block>
+  <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">*다음*을 선택하여 *검토* 단계로 이동하세요.</block>
+  <block id="ce443b229646ee34f5684a766364c679" category="list-text"><block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>에서 콘솔 로컬 배포 ISO를 다운로드하십시오.</block>
 </blocks>
