@@ -42,6 +42,13 @@ link:concept-iam-choose-roles.html#application-role-examples["스토리지 관�
 3+| *라벨 카탈로그* 
 
 
+| 라벨 카탈로그 보기  a| 
+예
+ a| 
+예
+
+
+
 | 레이블 생성, 편집 또는 삭제  a| 
 예
  a| 
@@ -50,6 +57,13 @@ link:concept-iam-choose-roles.html#application-role-examples["스토리지 관�
 
 
 3+| *라벨링 규칙* 
+
+
+| 라벨링 규칙 보기  a| 
+예
+ a| 
+예
+
 
 
 | 레이블링 규칙을 생성, 편집, 삭제, 활성화 또는 비활성화합니다  a| 

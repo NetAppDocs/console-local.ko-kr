@@ -2859,20 +2859,13 @@
   <block id="b68beb3969f376ec583e7dce97f7f526" category="cell">배포 규모</block>
   <block id="8e29875e9a9558d5fd24061c4b7dd748" category="cell">예약된 vCPU</block>
   <block id="df0d895a99890ee52b227a0fd7a8cc63" category="cell">예약된 메모리</block>
-  <block id="e429e3457ba169329a573500165071cf" category="cell">관리할 수 있는 시스템</block>
   <block id="2660064e68655415da2628c2ae2f7592" category="cell">소형</block>
   <block id="c20ad4d76fe97759aa27a0c99bff6710" category="cell">12</block>
   <block id="f8c9994944088e0d7e9d26f026a44aa0" category="cell">48 GB</block>
-  <block id="ef4a6f8980ac26761c25a2b0d2a5e226" category="cell">최대 약 10개 시스템</block>
   <block id="87f8a6ab85c9ced3702b4ea641ad4bb5" category="cell">중간</block>
   <block id="c74d97b01eae257e44aa9d5bade97baf" category="cell">16</block>
   <block id="7fffe4f81cc10365684f8c3ef5dfc752" category="cell">64 GB</block>
-  <block id="eef02cd00438bc2cdbc6b98ab2965bfe" category="cell">약 10~40개 시스템</block>
   <block id="42860b91fc9c2252564f2808c7ca0358" category="cell">대형 (미리보기)</block>
-  <block id="1ff1de774005f8da13f42943881c655f" category="cell">24</block>
-  <block id="22ce2c61029428fac76aaf8db45c31fc" category="cell">80 GB</block>
-  <block id="ab05a078e3275d611726421960df3456" category="cell">약 40~80개 시스템</block>
-  <block id="77ed54d789fea78dd39b6485f8f57bbc" category="paragraph">실제 용량은 시스템 규모와 워크로드에 따라 달라집니다. 용량 산정 지침에 대해서는 NetApp 담당자에게 문의하십시오.</block>
   <block id="b79ccf5e94c6ed10eb504a0c35bf2520" category="admonition">Large는 기술 미리보기 형태로 제공됩니다. 이 미리보기 오퍼링과 관련하여 NetApp은 정식 출시 전에 제공 세부 정보, 콘텐츠 및 일정을 수정할 권리를 보유합니다.</block>
   <block id="6f43f4a86d7eb3838c5dc49f5f502257" category="admonition">NetApp 콘솔 로컬 배포 환경에서의 ONTAP 업그레이드 관련 문서는 기술 미리 보기로 제공됩니다. 이 미리 보기 제공을 통해 NetApp은 정식 출시 전에 제공 세부 정보, 내용 및 일정을 수정할 권리를 보유합니다.</block>
   <block id="4ee82628f9f56c9e0bd12ba88ca123fc" category="list-text">CPU: 배포 규모에 필요한 vCPU(예약됨)</block>
@@ -3378,7 +3371,6 @@
   <block id="c89ffe5ce6746110209865b22a8e5a06" category="list-text">*레이블링 규칙은 해당 컨텍스트를 대규모로 적용합니다.* 리소스에 하나씩 레이블을 지정하는 대신 시스템의 IP 범위 또는 SVM에서 허용하는 프로토콜 등 조건을 정의하여 일치하는 리소스에 자동으로 레이블을 지정할 수 있으며, 필요한 경우 예외를 적용할 수 있습니다.</block>
   <block id="b01ed7590217ff92ebd22cd4806255e7" category="section-title">라벨이 작동하는 방식</block>
   <block id="8525446b9b79ef3c601ef19d18db439a" category="paragraph">Console 로컬 배포의 레이블은 몇 가지 관련 개념을 기반으로 구성됩니다.</block>
-  <block id="f1a9d965b51a75ba2ffb94b50ff6c20c" category="list-text">*레이블 카탈로그*: 배포 환경에서 사용 가능한 레이블 키의 어휘 목록입니다. 각 키에는 정의된 값 집합이 있습니다. 레이블링 규칙, 오브젝트 할당 또는 필터에서 사용 중인 키나 값은 편집하거나 삭제할 수 없습니다. 먼저 이러한 종속성을 제거해야 합니다.</block>
   <block id="e3353c341855bffdbc18c5852a951281" category="list-text">*레이블 지정 규칙*: 시스템의 경우 시스템 이름 또는 IP 주소, SVM의 경우 허용된 프로토콜 및 상위 시스템 등 해당 리소스 유형에 특정한 조건에 따라 특정 유형의 리소스(시스템, SVM, 볼륨 또는 LUN)에 레이블을 적용하는 자동화된 규칙입니다. 규칙은 한 번만 실행하거나 지속적으로 실행할 수 있으며, 저장하기 전에 규칙이 적용될 리소스를 미리 볼 수 있습니다.</block>
   <block id="8f62245fbe1bab0a8810edb8b447dcad" category="inline-link-macro">라벨링 규칙을 만드는 방법을 알아보세요</block>
   <block id="6699e277e8666e82a185bace674fe45c" category="list-text">*상속*: *하위 오브젝트에 적용*이라고 하는 레이블링 규칙의 선택적 설정으로, 일치하는 오브젝트에서 그 하위 오브젝트(예: 시스템에서 그 아래의 SVM, 볼륨, LUN 등)로 규칙의 레이블을 복사합니다. 상속은 규칙을 통해서만 발생합니다. 수동으로 적용하거나 탐색 또는 프로비저닝 중에 적용한 레이블은 해당 단일 오브젝트에 유지됩니다. 하위 오브젝트는 상속된 값을 자체 값으로 재정의할 수 있으며, 하위 오브젝트의 값이 우선합니다. <block ref="15a3523ecb34edca9f4a9ff0d6c8b86b" category="inline-link-macro-rx"></block>.</block>
@@ -3389,7 +3381,6 @@
   <block id="d05009622cb906467f08b1dd3309d9a4" category="paragraph">레이블이 정의되고 적용되면 Console 로컬 배포의 여러 영역에서 해당 레이블을 사용합니다:</block>
   <block id="76195c9fab3c215114905b1a669c73e8" category="list-text">*인벤토리*: 탐색 또는 프로비저닝 중에 적용된 레이블 등 리소스의 레이블을 확인하고, 범위 내 리소스에 수동 레이블을 추가하거나 제거할 수 있습니다.</block>
   <block id="909d356557908e2c8f708bb76de96e41" category="list-text">*시스템 탐색 및 프로비저닝*: 선택적으로 새로 탐색된 시스템이나 새로 생성된 볼륨 또는 LUN에 레이블을 적용할 수 있습니다.</block>
-  <block id="e38454bfda63b6f7b05e53bcce665f36" category="paragraph">UI 또는 Labels API를 통해 Console 로컬 배포에 레이블을 적용합니다. Console 로컬 배포는 ONTAP, Unified Manager 또는 기타 소스 시스템에 레이블을 다시 기록하지 않습니다.</block>
   <block id="81120de5e40ba65f49e35331b6d424f4" category="paragraph">사용자가 일반 언어로 스토리지 안내, 분석, 프로비저닝 및 지원되는 작업에 대해 문의할 수 있도록 대규모 언어 모델(LLM)을 NetApp Console 로컬 배포에 연결할지 여부를 결정합니다.</block>
   <block id="5c2e7ec1ecbc4f206cf0336a4e130d84" category="list-text">인프라 변경 없이 지침 및 조사를 위한 *읽기 전용* 모드입니다.</block>
   <block id="454a8a92e450222f2f3364a26713ea31" category="list-text">어시스턴트가 스토리지를 변경할 수 있어야 하는 경우 *읽기-쓰기* 모드가 필요합니다. 승인 여부는 각 기능에 대한 자율성 수준에 따라 결정됩니다.</block>
@@ -4560,7 +4551,6 @@
   <block id="a46f5334214dd0384ef860d72ebbecfb" category="list-text">인증서가 유효하지 않거나 만료된 경우 *취소*를 선택하고 System Manager에 유효한 인증서를 설치한 다음 시스템을 다시 추가하십시오. 또는 위험을 감수하려면 *인증서 없이 계속*을 선택하십시오.</block>
   <block id="aea71663d1ae6f1891e18c084be0a7f4" category="inline-link-macro">레이블 관리</block>
   <block id="3f1feec54136423d061e74bc608d3e59" category="inline-link-macro">레이블 역할에 대해 알아보십시오</block>
-  <block id="806761aa2038a389d5a6ec02d25fe6c2" category="list-text">(선택 사항) 사이트 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 시스템에 하나 이상의 레이블을 적용합니다. 레이블은 시스템에 유지됩니다. 해당 시스템과 함께 탐색된 SVM, 볼륨 및 LUN에는 레이블 지정 규칙에서 *하위 개체에 적용*을 사용하는 경우에만 레이블이 지정됩니다. *레이블* 섹션은 레이블 사용자 또는 레이블 관리자 역할이 있는 경우에만 표시됩니다. 이미 존재하는 레이블만 할당할 수 있습니다. 레이블이 없는 경우 레이블 관리자가 먼저 생성해야 합니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block> 및 <block ref="29c1457910980f47606e0ce2ed786cab" category="inline-link-macro-rx"></block>를 참조하십시오.</block>
   <block id="484e854ab0f05aeb98566915198f3af0" category="paragraph">인증서 없이 계속 진행하면 오른쪽 패널에 경고가 표시됩니다. 나중에 유효한 인증서를 추가하려면 System Manager에 설치하십시오. 오른쪽 패널의 경고에서 *인증서 업데이트* 링크를 선택하십시오. 그런 다음 *업데이트*를 선택하십시오.</block>
   <block id="7e3d0a0b355dfab92ae72b4423c3e9f5" category="section-title">StorageGRID 시스템 추가</block>
   <block id="cf89526229ff30d406fe712eb94e89a9" category="paragraph">StorageGRID 시스템을 플릿에 추가합니다. 추가한 후에는 용량, 성능, 보안 및 상태 전반에 걸쳐 그리드, 노드 및 테넌트 정보를 모니터링할 수 있습니다. 또한 Console 로컬 배포에서 StorageGRID 알림을 모니터링할 수 있습니다.</block>
@@ -4569,7 +4559,6 @@
   <block id="f8a7e1d18486981e20ba7b18428a877f" category="list-text">관리자 노드의 FQDN 또는 IP 주소, 사용자 이름 및 비밀번호를 입력하십시오.</block>
   <block id="5c76906525092756e259fa3346a326e2" category="inline-link">사용자 지정 관리 인터페이스 인증서 추가</block>
   <block id="8a769fd0c4eb3681b2fd0e3e7b2dac96" category="list-text">인증서가 유효하지 않거나 만료된 경우 *취소*를 선택하고 Grid Manager에 유효한 인증서를 설치한 다음 시스템을 다시 추가할 수 있습니다. 자세한 내용은 <block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>을(를) 참조하십시오. 또는 위험을 감수하는 경우 *인증서 없이 계속*을 선택하십시오.</block>
-  <block id="720674a1a43f1eb97f32df6bd57488db" category="list-text">(선택 사항) 사이트 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 시스템에 하나 이상의 레이블을 적용합니다. 레이블은 시스템에 유지됩니다. *레이블* 섹션은 레이블 사용자 또는 레이블 관리자 역할이 있는 경우에만 표시됩니다. 이미 존재하는 레이블만 할당할 수 있습니다. 레이블이 없는 경우 레이블 관리자가 먼저 생성해야 합니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block> 및 <block ref="29c1457910980f47606e0ce2ed786cab" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
   <block id="7a4a5bd42be69cf736b1f75b1dd6aa9f" category="section-title">StorageGRID 시스템의 인증서를 업데이트합니다</block>
   <block id="96645ffed062e3a54c697e2cd35c556b" category="paragraph">Console 로컬 배포와 StorageGRID 간의 연결이 안전하게 보호되도록 인증서 없이 추가한 StorageGRID 시스템에 유효한 인증서를 설치하거나 이미 인증서가 있는 시스템의 인증서를 업데이트하십시오.</block>
   <block id="78fe42a06692703f1fb8826a6e78754a" category="paragraph">인증서 없이 계속 진행하면 오른쪽 패널에 경고가 표시됩니다. 시스템이 대기 중 상태일 때는 *시스템 진입* 버튼이 표시되지 않으며, 시스템이 저하됨 상태일 때는 사용할 수 없습니다.</block>
@@ -4584,7 +4573,6 @@
   <block id="b93e84b0ed2ba9c341572f0d2b710ac5" category="paragraph">콘솔 로컬 배포는 시스템을 추가하고 이를 MetroCluster 시스템으로 식별합니다. 파트너 클러스터가 아직 추가되지 않은 경우 *연결* 섹션에 다음과 같이 표시됩니다. "입력한 IP 주소는 MetroCluster 시스템에 속합니다. 2차 시스템을 지정하십시오."</block>
   <block id="703ac66cfe0a00be1043d26bfac67f59" category="list-text">파트너 클러스터를 추가할 플릿을 선택하십시오.</block>
   <block id="9a4c649a168c462ec79f97ef5e4dc988" category="list-text">파트너 클러스터의 클러스터 관리 IP 주소, 사용자 이름 및 암호를 입력하십시오.</block>
-  <block id="199844652a99a22c61f10035c87f2b8a" category="list-text">(선택 사항) 파트너 클러스터에 하나 이상의 레이블을 적용합니다. 레이블은 해당 클러스터에 유지됩니다. 해당 레이블을 사용하여 탐색된 SVM, 볼륨 및 LUN에는 레이블 지정 규칙에서 *하위 개체에 적용*을 사용하는 경우에만 레이블이 지정됩니다. *레이블* 섹션은 레이블 사용자 또는 레이블 관리자 역할이 있는 경우에만 표시됩니다. 이미 존재하는 레이블만 할당할 수 있습니다. 레이블이 없는 경우 레이블 관리자가 먼저 생성해야 합니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block> 및 <block ref="29c1457910980f47606e0ce2ed786cab" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
   <block id="889e670cf370ecd041ae4642854dea67" category="paragraph">해당 시스템이 다른 플릿에 있는 경우, *연결* 섹션에는 "입력한 IP 주소는 MetroCluster 시스템에 속하지만, 현재 플릿에서 해당 피어 사이트를 사용할 수 없습니다."라고 표시됩니다.</block>
   <block id="ce0325759eab4c59482063be093ea116" category="list-text">관계를 확인하려는 플릿에서 *시스템 추가*를 선택하고, 2차 시스템을 선택한 다음 *추가*를 선택합니다.</block>
   <block id="74c1862480db036f83f112063727e8ed" category="paragraph">두 파트너 클러스터가 동일한 플릿에 있을 때 Canvas는 두 클러스터 사이에 선을 표시합니다. 이 선을 선택하면 *MetroCluster* 관계를 확인할 수 있습니다. 오른쪽 패널에는 연결 상태가 표시됩니다.</block>
@@ -4993,10 +4981,7 @@
   <block id="c4456b40b447035b1803f2507e163f72" category="list-text">선택적으로 *서비스*, *범주*, *심각도* 열 필터를 사용하여 목록을 좁히거나 검색 아이콘을 사용하여 특정 이벤트를 찾을 수 있습니다.</block>
   <block id="1264bb6a9ef42504f0d3a4f648d17730" category="list-text">해당 행의 소스 링크를 선택하여 영향을 받는 리소스의 세부 정보를 확인하십시오.</block>
   <block id="d6e55fa120c0ee01400af6c1698af1c1" category="summary">유지 관리 콘솔에서 더 큰 배포 크기로 이동하여 NetApp Console 로컬 배포 VM의 CPU 및 메모리를 늘리십시오.</block>
-  <block id="282f38e4262218cd0ad8b9b43d7b56a8" category="paragraph">환경이 확장됨에 따라 NetApp Console 로컬 배포에서 더 많은 스토리지 시스템을 관리할 수 있도록 VM 크기를 늘리십시오.</block>
-  <block id="e52391de88afcabf0bc9f87d6db3ff3e" category="paragraph">배포 크기(일부 알림에서는 리소스 프로필이라고 함)는 콘솔 로컬 배포에서 사용하는 CPU 및 메모리와 관리하는 스토리지 시스템의 대략적인 수를 설정합니다.</block>
   <block id="37684d82b84a974ffea9d0f1e67d018d" category="section-title">배포 크기를 선택하십시오</block>
-  <block id="0f541fa8cb508ba8cda2245b589409b4" category="paragraph">관리할 ONTAP, StorageGRID 및 E-Series 시스템 수에 따라 크기를 선택하십시오. VM은 선택한 크기에 해당하는 최소 vCPU 및 메모리를 갖추어야 합니다.</block>
   <block id="030bf2224cc258f2c61e48c249e2475c" category="paragraph">크기 변경은 한 번 시작되면 되돌릴 수 없으므로, 시작된 후 완료될 수 있도록 환경이 준비되었는지 확인하십시오.</block>
   <block id="c93d058d23b8e7cd36d2385c0d2b5765" category="list-text">더 큰 크기로만 이동할 수 있습니다. 변경 사항을 적용한 후에는 더 작은 크기로 되돌릴 수 없습니다.</block>
   <block id="f58f51b3de6ccda0caef23e879e1187b" category="list-text">소형은 중형 또는 대형으로 이동할 수 있습니다. 중형은 대형으로 이동할 수 있습니다.</block>
@@ -5254,7 +5239,6 @@
   <block id="7c030c23e58bda510b458428a313b571" category="section-title">NetApp Console 로컬 배포 설치 준비</block>
   <block id="3d77384cfa142a703bee78b036038686" category="paragraph">설치하기 전에 VM 호스트가 요구 사항을 충족하는지, 그리고 NetApp Console 로컬 배포가 필요한 네트워크에 액세스할 수 있는지 확인하십시오. NetApp Backup and Recovery 등 NetApp 데이터 서비스를 사용하려면 NetApp Console 로컬 배포용 클라우드 공급자 자격 증명을 생성하십시오.</block>
   <block id="df3eae8d1753d61a20dbd249456ca704" category="section-title">NetApp Console 로컬 배포를 위한 배포 크기를 선택하십시오.</block>
-  <block id="0bc4186d1a05b2c9aff21e93824a2625" category="paragraph">관리할 ONTAP, StorageGRID 및 E-Series 시스템의 수에 따라 배포 크기를 선택하십시오.</block>
   <block id="c34e699965f5ddc595e9d1df064a20c0" category="paragraph">호스트에는 사용자가 선택한 크기의 예약된 vCPU와 메모리가 있어야 합니다. 나중에 더 큰 크기로 변경할 수는 있지만, 더 작은 크기로는 변경할 수 없습니다. <block ref="c621683d185862b119f370bb7a4b939d" category="inline-link-macro-rx"></block>.</block>
   <block id="9508d1d06d27e1965213750ff3e5e58c" category="section-title">NetApp Console 로컬 배포를 위한 VMware 호스트 요구 사항을 검토하십시오.</block>
   <block id="5f346e0c6331bf31666e695c8f7c7d0e" category="paragraph">NetApp Console 로컬 배포를 수행하기 전에 호스트가 요구 사항을 충족하는지 확인하십시오.</block>
@@ -5319,12 +5303,10 @@
   <block id="126047b079b80d42424cef60e172a3dd" category="list-text">*값*: 이 키에 대해 하나 이상의 값을 선택하거나 입력하십시오. 예를 들어 <block ref="55f37d1fd483f6a85379640fe51aafa8" prefix=" " category="inline-code"></block>, <block ref="0cbc6611f5540bd0809a388dc95a615b" prefix=" " category="inline-code"></block> 및 <block ref="756d97bb256b8580d4d71ee0c547804e" prefix=" " category="inline-code"></block> 등입니다.</block>
   <block id="15bbd7e76b668d6f8669bc79d84a9993" category="section-title">레이블 수정 또는 삭제</block>
   <block id="eb3a1a0ebaf4c0e6a29f4e4a3eb54916" category="paragraph">조직에서 더 이상 사용하지 않는 라벨을 폐기하거나 값을 변경하여 라벨 카탈로그를 최신 상태로 유지하십시오.</block>
-  <block id="4816265524e780ecd21fdb0295ed1f60" category="paragraph">레이블링 규칙에서 사용 중이거나 스토리지 리소스에 연결되어 있지 않은 레이블은 편집하거나 삭제할 수 있습니다. 레이블을 편집하면 해당 레이블에 대한 개별 값을 추가하거나 제거할 수도 있습니다.</block>
   <block id="69fb0db98fe271bd38faf04747271bfb" category="list-text">업데이트하려는 레이블에 대해 작업 메뉴 <block ref="c9c50c6d591d91ccce1ee232fa490fb4" category="inline-image-macro-rx" type="image"></block>를 선택한 다음 *편집* 또는 *삭제*를 선택합니다.</block>
   <block id="ece05c1591820f1bdb65b63a61350af6" category="list-text">*편집*을 선택하면 *레이블 편집* 대화 상자가 열립니다. 여기에서 설명이나 값 목록을 업데이트할 수 있습니다(새 값을 추가하거나 더 이상 필요하지 않은 값을 제거). 레이블이 생성된 후에는 키 이름을 변경할 수 없습니다.</block>
   <block id="f14f70fa5521c9bb9fb36c2fef076c89" category="list-text">*삭제*를 선택하면 레이블 전체와 그 안에 포함된 모든 값이 삭제됩니다.</block>
   <block id="efe20d1a1091f931b09e7b021fb2a6b0" category="list-text">변경 사항을 확인하세요.</block>
-  <block id="ec0636363c3236ff5ae96c938cd24bda" category="admonition">레이블링 규칙에서 참조되거나 현재 스토리지 리소스에 연결된 레이블은 삭제할 수 없습니다. 먼저 규칙 또는 리소스에서 참조를 제거한 다음 레이블을 삭제하십시오. 또한 레이블링 규칙에서 사용 중인 개별 값은 제거할 수 없으며, 레이블에 남아 있는 마지막 값도 제거할 수 없습니다. 대신 레이블을 삭제하십시오. 키 이름은 대소문자를 구분하지 않으므로 기존 레이블과 대소문자만 다른 새 레이블을 만들 수 없습니다.</block>
   <block id="49f09098a21ad3d85955ba12ec4cea38" category="section-title">라벨 카탈로그 다운로드</block>
   <block id="50b6f1c695a40eff27c777171166b7a8" category="paragraph">콘솔 로컬 배포 환경 외부에서 레이블 키와 값을 검토할 수 있도록 레이블 키와 값의 사본을 저장해 두십시오.</block>
   <block id="27d997a16cb629dec2fc5a4d0b3ed818" category="list-text">(선택 사항) 포함할 행을 검색합니다.</block>
@@ -5343,30 +5325,16 @@
   <block id="6da35e6e5fdf5204a68f75a272441653" category="list-text">*규칙*을 선택하세요.</block>
   <block id="8e9bea5ce355dfc6a2ec871a3cff72d5" category="list-text">*규칙 만들기*를 선택합니다.</block>
   <block id="1210f05707407e01efc0910291a2bbda" category="list-text">다음을 입력하십시오:</block>
-  <block id="6a8ba2ebd71e08c8f3146c88105db43f" category="list-text">*규칙 이름*: 규칙의 고유한 이름을 입력하십시오.</block>
-  <block id="3164ba78e0d431e80f0447285b983756" category="list-text">*스토리지 리소스*: 이 규칙이 대상으로 하는 리소스 유형(시스템, SVM, 볼륨 또는 LUN)을 선택합니다.</block>
-  <block id="8fc2a60f87aafaec48b4b9aa5b045199" category="list-text">*하위 객체에 적용*: (선택 사항) 일치하는 리소스 아래의 리소스에도 이 규칙의 레이블을 적용합니다. 시스템의 경우, 이는 SVM, 해당 볼륨 및 해당 볼륨의 LUN(ONTAP의 경우)에 순차적으로 적용되거나 LUN(E-Series의 경우)에 직접 적용됩니다. StorageGRID 시스템에는 레이블을 지정할 수 있는 하위 항목이 없으므로 이 설정은 StorageGRID에 아무런 영향을 미치지 않습니다. LUN은 항상 계층 구조의 끝이므로 LUN에 대한 규칙에는 이 설정을 사용할 수 없습니다.</block>
-  <block id="d49b643ed6a3078fd93c6aa1a81179f8" category="list-text">*규칙 실행 빈도*: *자동으로 실행*을 선택하면 현재 일치하는 모든 리소스와 향후 일치하는 모든 리소스에 레이블이 적용됩니다. *한 번 실행*을 선택하면 현재 일치하는 리소스에만 레이블이 적용됩니다. *한 번 실행*으로 설정된 규칙은 실행 후 다시 실행할 때까지 레이블 적용이 중단됩니다.</block>
-  <block id="146938e1ecc1ad53c3520be5acfd2d71" category="list-text">*조건*: 규칙이 적용되려면 리소스가 충족해야 하는 리소스 유형에 특정한 조건을 하나 이상 추가합니다.</block>
-  <block id="dc657e2ddac69c4d208ec7c01e1cfb7d" category="list-text">*적용할 레이블*: 이 규칙이 일치하는 리소스에 적용할 레이블 키와 값을 선택합니다(예: <block ref="5b64825d9eb8b72322b83d03669a05b4" prefix=" " category="inline-code"></block>).</block>
   <block id="25b0fb828da389ac2dc66d756afcf96d" category="list-text">*예외*: (선택 사항) 동일한 유형의 조건을 사용하여 조건을 충족하더라도 특정 리소스를 규칙에서 제외할 수 있습니다.</block>
   <block id="3af6dcff1f28cfc1fbdc7dfab1a6957a" category="list-text">규칙이 적용될 리소스와 새 레이블, 그리고 해당 리소스에 이미 부착된 레이블을 미리 보려면 *테스트 규칙*을 선택하세요.</block>
   <block id="9c060eff5ac9a63cf4a73a953da538e0" category="section-title">기존 라벨링 규칙 관리</block>
   <block id="b18415021153cfbaebc398660e61bcc5" category="paragraph">환경이 변경될 때 규칙이 적용되는 레이블을 정확하게 유지하려면 규칙을 조정, 일시 중지 또는 제거하세요.</block>
-  <block id="d2efd1586d95423d662e789f362812a7" category="list-text">업데이트하려는 규칙에 대해 작업 메뉴 <block ref="c9c50c6d591d91ccce1ee232fa490fb4" category="inline-image-macro-rx" type="image"></block>를 선택한 다음, 다음 중 하나를 선택하십시오.</block>
-  <block id="bb15da907ae0215e6b51b81060f52699" category="list-text">*수정* 또는 *삭제*.</block>
-  <block id="feb2111d9990732ee829c4c94ed7b30a" category="list-text">*활성화* 또는 *비활성화*: *자동 실행* 규칙을 비활성화하면 새 레이블이 적용되지 않지만 이미 할당된 레이블은 변경되지 않습니다.</block>
-  <block id="e7ea3878069e09dc3decad93d22b7a9b" category="list-text">*다시 실행*: *한 번만 실행* 규칙에 사용할 수 있습니다. 현재 규칙의 조건을 만족하는 리소스에 규칙을 다시 적용합니다.</block>
-  <block id="8172831d83bd219dadd283ae637c1aa8" category="admonition">규칙을 생성한 후에는 해당 규칙의 리소스 유형이나 *하위 개체에 적용* 설정을 변경할 수 없습니다. 둘 중 하나를 변경하려면 규칙을 삭제하고 원하는 설정으로 새 규칙을 생성하십시오. 규칙을 삭제하면 하위 개체에 적용된 레이블을 포함하여 해당 규칙이 적용한 레이블이 제거됩니다. 규칙의 이름, 조건, 예외 또는 레이블을 편집하면 규칙이 다시 실행되어, 더 이상 일치하지 않는 리소스는 해당 규칙의 레이블을 잃고 새로 일치하는 리소스는 해당 레이블을 얻게 됩니다. 다른 규칙이나 수동으로 적용한 레이블은 영향을 받지 않습니다.</block>
   <block id="1353d1c6cc37e8c4b21cf65980935fde" category="section-title">라벨링 규칙 다운로드</block>
   <block id="c4566a6880ac41fc512fceab671d378a" category="paragraph">라벨링 규칙 사본을 저장해 두면 어떤 라벨이 자동으로 적용되는지 확인할 수 있습니다.</block>
   <block id="ab74f631626b5274413d30511fec4dfe" category="section-title">인벤토리에서 라벨 관리</block>
   <block id="02dc4182fabb3d0ece6d84b8a057f43d" category="paragraph">리소스의 레이블을 정확하게 유지하려면 인벤토리 보기에서 직접 레이블을 추가, 업데이트 또는 삭제하세요.</block>
-  <block id="594e010a9a2f775f282e9327fb65b6b6" category="paragraph">페이지를 벗어나지 않고 *인벤토리*에서 직접 레이블을 추가, 업데이트 또는 제거할 수 있습니다. 이 기능은 리소스에 이미 레이블이 있거나, 레이블이 존재하기 전에 온보딩되었거나, 아직 레이블이 없는 경우에도 작동합니다. 수동으로 적용된 레이블만 추가, 업데이트 또는 제거할 수 있습니다. 레이블링 규칙으로 적용된 레이블은 표시되지만 잠겨 있으며, 해당 규칙을 편집하거나 삭제해야만 제거할 수 있습니다. 레이블 관리자 또는 레이블 사용자 역할이 없더라도 리소스를 열 수 있는 경우, 레이블 열을 보고, 레이블 필터를 사용하고, 레이블 칩을 읽을 수는 있지만 레이블을 추가, 업데이트 또는 제거할 수는 없습니다.</block>
   <block id="00add112b16a8cdef7c4eb8fe9151b08" category="list-text">*스토리지 &gt; 플릿*을 선택합니다.</block>
   <block id="0f0628b17b1abc6fff6d6c7c28350b92" category="list-text">*인벤토리*를 선택합니다.</block>
-  <block id="6ea213b67cf5c9e5f542ca5ccb520b60" category="list-text">레이블을 지정할 시스템, SVM, 볼륨 또는 LUN을 찾으십시오.</block>
-  <block id="5ce4108814556a402d9c4809dde81cc4" category="list-text">해당 리소스에 대한 레이블을 선택한 다음 필요에 따라 레이블 키와 값을 추가, 업데이트 또는 제거합니다.</block>
   <block id="0f3f3ee4116425f394014eb95295a2da" category="doc">LLM을 연결하고 NetApp Console 로컬 배포에서 콘솔 도우미를 활성화하십시오.</block>
   <block id="4517bd82b3807e9f2043acec49a55cb5" category="paragraph">설정이 완료되면 사용자는 대시보드에서 콘솔 어시스턴트를 열고 모드를 선택합니다:</block>
   <block id="b590cd849ec2e3c4d8a1d53aedc87f6f" category="list-text">*읽기 전용* 모드에서는 어시스턴트가 변경 작업을 수행하지 않고 질문에 답변하고 안내를 제공합니다.</block>
@@ -5446,7 +5414,6 @@
   <block id="a709ac4c3f5792915378e4bdc2c38b1b" category="admonition">선택한 스토리지 VM에 따라 *호스트(NAS) 세부 정보*에서 사용 가능한 프로토콜이 결정됩니다. 스토리지 VM이 NFS 또는 SMB/CIFS를 지원하지 않는 경우 해당 확인란을 사용할 수 없습니다.</block>
   <block id="2c8a4b0ad818afceaa3237fbb4756694" category="list-text">NFS 액세스의 경우 *NFS로 내보내기* 확인란을 선택한 다음 *새 정책 만들기*를 선택하고 클라이언트 IP 또는 호스트 이름 목록을 입력하거나 *기존 정책 선택*을 선택하고 드롭다운 메뉴에서 내보내기 정책을 선택하십시오.</block>
   <block id="90a5b8a0e5e5b4d247e48796f04bfcd7" category="list-text">SMB/CIFS 액세스의 경우, *SMB/CIFS로 공유* 확인란을 선택한 다음 공유 이름을 입력하고, 액세스 권한을 부여할 사용자 또는 그룹을 지정하고, 권한 수준(모든 권한, 읽기+쓰기, 읽기 전용 또는 액세스 없음)을 선택합니다.</block>
-  <block id="828f096f57399627139a11c656bb86a3" category="list-text">(선택 사항) 애플리케이션 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 볼륨에 하나 이상의 레이블을 적용합니다. 시스템 세부 정보에는 상위 시스템에 이미 있는 레이블이 표시됩니다. 이 단계에서 적용하는 레이블은 볼륨에 추가됩니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
   <block id="ef40448a6c9fe1b144bb863942735fbe" category="paragraph">볼륨 생성은 백그라운드 작업으로 실행됩니다. 작업이 시작되면 알림이 표시되고, 볼륨이 생성되면 볼륨 테이블이 자동으로 새로 고쳐집니다. 생성에 실패하거나 시간 초과가 발생하면 알림이 표시됩니다.</block>
   <block id="5601c21f2442b3092fabcf3cb9d13070" category="paragraph">LUN은 볼륨에 전용 블록 스토리지를 제공하여 호스트에 데이터베이스 및 가상 머신을 위한 빠르고 안정적인 공간을 제공합니다. LUN을 스토리지 클래스와 연결하여 성능, 보호 및 용량 정책을 적용할 수 있습니다.</block>
   <block id="48779692916149e51cac59bcd1de73a1" category="list-text">*호스트(SAN) 세부 정보*에서 호스트가 LUN에 액세스하는 방법을 선택하십시오:</block>
@@ -5741,9 +5708,6 @@
   <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP 및 HTTPS</block>
   <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">클라우드 또는 네트워크에 있는 프록시 서버</block>
   <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">콘솔 로컬 배포에서는 @ 문자가 포함된 암호를 지원하지 않습니다.</block>
-  <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">Console 로컬 배포에 이미 있는 시스템과 마이그레이션할 시스템의 총합이 배포 규모 제한 미만이어야 합니다. Small의 경우 10개 미만, Medium의 경우 40개 미만, Large(미리 보기)의 경우 80개 미만이어야 합니다. <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
-  <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">콘솔 로컬 배포에 이미 있는 시스템과 마이그레이션할 시스템을 합쳐서 배포 크기 제한(소형의 경우 10개 미만, 중형의 경우 40개 미만, 대형(미리 보기)의 경우 80개 미만)을 초과하지 않는지 확인하십시오. <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
-  <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">*리소스 검토 및 유효성 검사* 페이지에서 각 섹션을 검토하고 필요에 따라 선택 항목을 업데이트하십시오. 기본적으로 콘솔 로컬 배포는 모든 적격 리소스를 선택합니다. 콘솔 로컬 배포에 이미 포함된 시스템과 사용자가 선택한 시스템의 총합이 배포 크기 제한에 도달하면 *클러스터* 섹션에 오류가 표시되고 *유효성 검사* 및 *다음*을 차단합니다. 총합이 제한 미만이 될 때까지 클러스터 확인란을 선택 해제한 다음 *유효성 검사*를 선택하십시오.</block>
   <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">*인벤토리*를 열려면 *스토리지 &gt; 플릿 &gt; 인벤토리*를 선택합니다. *플릿* 필터를 사용하여 하나의 플릿 또는 모든 플릿을 표시합니다.</block>
   <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">또한 다음과 같은 Console 로컬 배포의 다른 여러 영역에서도 *인벤토리*를 열 수 있습니다:</block>
   <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">*상태 &gt; 알림 &gt; 개요*를 선택한 다음 *알림* 탭을 선택합니다.</block>
@@ -5760,4 +5724,47 @@
   <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">*구성*을 선택합니다.</block>
   <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">*시스템 구성* 페이지에서 *프록시* 타일의 *편집*을 선택합니다.</block>
   <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">필요에 따라 프록시 유형, 네트워크 프록시, 포트 또는 인증 정보를 업데이트하십시오.</block>
+  <block id="99e5a060c7544b4bc4a4904b128cd07b" category="paragraph">각 배포 규모는 노드가 두 개인 ONTAP 클러스터와 컨트롤러가 두 개인 E-Series 어레이를 사용하여 검증되었습니다. StorageGRID 그리드는 소규모의 경우 그리드당 5개 노드, 중규모의 경우 그리드당 18개 노드로 검증되었습니다. 가이드로 시스템 수의 약 두 배에 해당하는 노드를 계획하십시오.</block>
+  <block id="1a293e95d688041d801d7d1b909552e0" category="cell">디스크 공간</block>
+  <block id="8939bb0a2da70a97462665579926fe97" category="cell">ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이 결합</block>
+  <block id="99a5a1fed4a7f6cb31446e7079771b9c" category="cell">900 GB</block>
+  <block id="e3ea1d7bb810ed7e1106539700f3e50f" category="cell">최대 약 10개</block>
+  <block id="4ace7b4fd6ba256cf72cd1a0e8bb68be" category="cell">약 10~40</block>
+  <block id="6364d3f0f495b6ab9dcf8d3b5c6e0b01" category="cell">32</block>
+  <block id="b88b933f87fa0e3f31e7505c67158667" category="cell">96 GB</block>
+  <block id="87e32b2479c678c24b36380ac5282aec" category="cell">약 40~80</block>
+  <block id="eb1c3c42f903bdc9d21171626e628ca8" category="paragraph">배포 크기를 변경해도 디스크 크기는 변경되지 않습니다.</block>
+  <block id="98ab3606d25f0ab2e0b6188b8c8b4f97" category="paragraph">실제 용량은 클러스터 크기와 워크로드에 따라 달라집니다. 용량 산정 지침에 대해서는 NetApp 계정 담당자에게 문의하십시오.</block>
+  <block id="f7fa6cbdc500f897e8e41f682a9aa5a1" category="list-text">Console 로컬 배포에 이미 있는 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이와 마이그레이션할 클러스터는 배포 규모에 따른 제한(소형의 경우 10개 미만, 중형의 경우 40개 미만, 대형(미리 보기)의 경우 80개 미만) 미만이어야 합니다. <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
+  <block id="ac7d59de25a1c147b4c855695b37fa33" category="list-text">*레이블 카탈로그*: 배포 환경에서 사용 가능한 레이블 키의 어휘집입니다. 각 키에는 정의된 값 집합이 있습니다. 레이블 규칙이나 스토리지 오브젝트에서 사용 중인 레이블은 삭제하거나 값을 제거할 수 없습니다. 먼저 해당 참조를 제거하십시오.</block>
+  <block id="f4da1547f8634769a43981790efc7531" category="paragraph">UI 또는 Labels API를 통해 Console 로컬 배포에 레이블을 적용합니다. 레이블은 메타데이터용으로만 사용되며 액세스를 부여하거나 거부하지 않습니다. Console 로컬 배포는 ONTAP, Unified Manager 또는 기타 소스 시스템에 레이블을 다시 기록하지 않습니다.</block>
+  <block id="6bc3d1d6834a06185101a507843b0e0f" category="cell">라벨 카탈로그 보기</block>
+  <block id="ac00808f2cbf5ccbe2a8017555fef2ce" category="cell">라벨링 규칙 보기</block>
+  <block id="6f817fc289e50e07bce64958adb6ea45" category="list-text">(선택 사항) 사이트 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 시스템에 하나 이상의 레이블을 적용합니다. 레이블은 시스템에 유지됩니다. 해당 레이블로 검색된 SVM, 볼륨 및 LUN에는 레이블 지정 규칙에서 *하위 오브젝트에 적용*을 사용하는 경우에만 레이블이 지정됩니다. *레이블* 섹션은 레이블 사용자 또는 레이블 관리자 역할이 있는 경우에만 표시됩니다. 이미 존재하는 레이블만 할당할 수 있습니다. 레이블이 없는 경우 레이블 관리자가 먼저 생성해야 합니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block> 및 <block ref="29c1457910980f47606e0ce2ed786cab" category="inline-link-macro-rx"></block>을(를) 참조하십시오. 시스템을 제거한 후 다시 추가하면 수동으로 적용한 레이블이 손실됩니다. 이 단계에서 다시 입력하거나 시스템을 추가한 후 *인벤토리*에서 추가하십시오.</block>
+  <block id="9df96739bd1d589eed2a42e3778f2df6" category="list-text">(선택 사항) 사이트 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 시스템에 하나 이상의 레이블을 적용하십시오. 레이블은 시스템에 유지됩니다. *레이블* 섹션은 레이블 사용자 또는 레이블 관리자 역할이 있는 경우에만 표시됩니다. 이미 존재하는 레이블만 할당할 수 있습니다. 레이블이 없는 경우 레이블 관리자가 먼저 생성해야 합니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block> 및 <block ref="29c1457910980f47606e0ce2ed786cab" category="inline-link-macro-rx"></block>을(를) 참조하십시오. 시스템을 제거한 후 다시 추가하면 수동으로 적용한 레이블이 손실됩니다. 이 단계에서 다시 입력하거나 시스템을 추가한 후 *인벤토리*에서 추가하십시오.</block>
+  <block id="c54b0fe5df5c227fce79cc68361362d3" category="list-text">(선택 사항) 파트너 클러스터에 하나 이상의 레이블을 적용합니다. 레이블은 해당 클러스터에 유지됩니다. 이를 통해 검색된 SVM, 볼륨 및 LUN에는 레이블 지정 규칙에서 *하위 오브젝트에 적용*을 사용하는 경우에만 레이블이 지정됩니다. *레이블* 섹션은 레이블 사용자 또는 레이블 관리자 역할이 있는 경우에만 표시됩니다. 이미 존재하는 레이블만 할당할 수 있습니다. 레이블이 없는 경우 레이블 관리자가 먼저 생성해야 합니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block> 및 <block ref="29c1457910980f47606e0ce2ed786cab" category="inline-link-macro-rx"></block>을(를) 참조하십시오. 시스템을 제거한 후 다시 추가하면 수동으로 적용한 레이블이 손실됩니다. 이 단계에서 다시 입력하거나 시스템을 추가한 후 *인벤토리*에서 추가하십시오.</block>
+  <block id="ac1e1025974a0db765157129a91ae556" category="paragraph">Console 로컬 배포에 이미 있는 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이와 마이그레이션하도록 선택한 클러스터가 배포 규모 제한(소형의 경우 10개 미만, 중형의 경우 40개 미만, 대형(미리 보기)의 경우 80개 미만) 미만인지 확인하십시오. <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
+  <block id="10e241abaa8d694db4e89a9a928aa2da" category="list-text">*리소스 검토 및 유효성 검사* 페이지에서 각 섹션을 검토하고 필요에 따라 선택 항목을 업데이트하십시오. 기본적으로 Console 로컬 배포는 모든 적격 리소스를 선택합니다. Console 로컬 배포에 이미 있는 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이와 사용자가 선택한 클러스터가 배포 크기 제한에 도달하면 *클러스터* 섹션에 오류가 표시되고 *유효성 검사* 및 *다음*이 차단됩니다. 총계가 제한 미만이 될 때까지 클러스터의 확인란을 선택 해제한 다음 *유효성 검사*를 선택하십시오.</block>
+  <block id="c9e42634983790d53ce85a710bce65a8" category="paragraph">환경이 확장됨에 따라 NetApp 콘솔 로컬 배포에서 더 많은 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이를 관리할 수 있도록 VM 크기를 늘리십시오.</block>
+  <block id="6a70f41534e2818205622d93aa9b6e85" category="paragraph">배포 크기(일부 알림에서는 리소스 프로필이라고 함)는 Console 로컬 배포에서 사용하는 CPU 및 메모리와 관리하는 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이의 대략적인 수를 설정합니다.</block>
+  <block id="29688c1d79ad220981710467a9a12992" category="paragraph">관리할 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이의 수에 따라 크기를 선택하십시오.</block>
+  <block id="cf3f72f48134e799b3eef9f6c5234b31" category="paragraph">관리할 ONTAP 클러스터, StorageGRID 그리드 및 E-Series 어레이의 수에 따라 배포 크기를 선택하십시오.</block>
+  <block id="bbdecc868ad18ea0e977c7297f503c3a" category="paragraph">언제든지 레이블의 설명을 편집하거나 새 값을 추가할 수 있습니다. 레이블링 규칙에서 사용 중이거나 스토리지 오브젝트에 연결되어 있는 동안에는 레이블을 삭제하거나 개별 값을 제거할 수 없습니다.</block>
+  <block id="378fbf2537a996ba6f0557d441257f6c" category="admonition">레이블링 규칙에서 참조하거나 스토리지 오브젝트에 연결된 레이블은 삭제할 수 없습니다. *레이블 삭제* 대화 상자에는 해당 레이블을 사용하는 규칙 목록이 표시됩니다. 먼저 *규칙* 및 *인벤토리* 페이지에서 참조를 제거한 다음 레이블을 삭제하십시오. 또한 레이블링 규칙이나 스토리지 오브젝트가 사용 중인 개별 값은 삭제할 수 없으며, 레이블에 남아 있는 마지막 값도 삭제할 수 없습니다. 대신 레이블을 삭제하십시오. 키 이름과 값은 대소문자를 구분하지 않으므로 기존 레이블 키 또는 값과 대소문자만 다른 새 레이블 키 또는 값을 만들 수 없습니다.</block>
+  <block id="45ef212d7f09d114c63631eb5e9eb7f1" category="paragraph">레이블 카탈로그에 레이블을 하나 이상 생성하십시오. 콘솔 로컬 배포에는 미리 정의된 레이블이 포함되지 않으며, 레이블이 하나 이상 존재할 때까지 *규칙 생성*을 사용할 수 없습니다.</block>
+  <block id="ff5c078ac2e2cabba28196db58e99957" category="list-text">*규칙 이름*: 규칙의 이름을 입력하세요.</block>
+  <block id="19b3e0a7a33e17d2e3a53436a2fabe0d" category="list-text">*스토리지 리소스*: 이 규칙의 대상이 되는 리소스 유형(시스템, SVM, 볼륨 또는 LUN/E-Series 볼륨)을 선택하십시오.</block>
+  <block id="4d0951340b7e555bfe75c1969a4b8717" category="list-text">*하위 오브젝트에 적용*: (선택 사항, 기본적으로 선택됨) 일치하는 리소스 아래의 리소스에도 이 규칙의 레이블을 적용합니다. 시스템의 경우, 이는 SVM, 해당 볼륨 및 해당 볼륨의 LUN(ONTAP의 경우) 또는 해당 LUN(E-Series의 경우)에 직접 적용됩니다. StorageGRID 시스템에는 레이블을 지정할 수 있는 하위 오브젝트가 없으므로 이 설정은 StorageGRID에 영향을 미치지 않습니다. LUN은 항상 계층 구조의 끝이므로 LUN에 대한 규칙에는 이 설정을 사용할 수 없습니다.</block>
+  <block id="0e7eb7eac166c7f63c4e877449c63c65" category="list-text">*규칙 실행 빈도*: 15분 간격으로 기존 및 향후 일치하는 리소스에 레이블을 적용하려면 *자동 실행*을 선택하고, 해당 시점에 일치하는 리소스에 레이블을 즉시 적용하려면 *일회성 실행*을 선택하세요. *일회성 실행* 규칙은 실행 후 다시 실행할 때까지 해제된 상태로 유지됩니다.</block>
+  <block id="4d26ed68dbefc5ad51402b5f3b73df9e" category="list-text">*조건*: 규칙이 적용되려면 리소스 유형별로 충족해야 하는 하나 이상의 조건을 추가합니다. 텍스트 일치는 대소문자를 구분합니다.</block>
+  <block id="5f442d2bf99e46564f5bbfa151e82a28" category="list-text">*레이블 설정*: 이 규칙이 일치하는 리소스에 적용할 레이블 키와 값을 선택합니다(예: <block ref="5b64825d9eb8b72322b83d03669a05b4" prefix=" " category="inline-code"></block>). 여러 레이블을 적용하려면 *레이블 추가*를 선택합니다.</block>
+  <block id="0becdb59352b8951d7e4d7fc213b85c4" category="list-text">업데이트하려는 규칙에 대해 다음 중 하나를 수행하십시오:</block>
+  <block id="0b4a1b735f3efe80d0485033f681afe4" category="list-text">*자동 실행* 규칙을 활성화 또는 비활성화하려면 해당 규칙 행에서 *활성* 토글을 선택한 다음 확인 대화 상자에서 *활성화* 또는 *비활성화*를 선택합니다. 규칙을 비활성화하면 새 레이블이 적용되지 않지만 이미 할당된 레이블은 변경되지 않습니다.</block>
+  <block id="57660c79176737c0144a637c390cdbcb" category="list-text">규칙을 편집, 삭제 또는 다시 실행하려면 작업 메뉴 <block ref="c9c50c6d591d91ccce1ee232fa490fb4" category="inline-image-macro-rx" type="image"></block>를 선택한 다음 *편집*, *삭제* 또는 *다시 실행*을 선택합니다(현재 조건과 일치하는 리소스에 규칙을 다시 적용하기 위해 *한 번 실행* 규칙에서 사용할 수 있습니다).</block>
+  <block id="03f9902317dd009d5817b7b290665047" category="admonition">규칙을 생성한 후에는 리소스 유형이나 *하위 오브젝트에 적용* 설정을 변경할 수 없습니다. 둘 중 하나를 변경하려면 규칙을 삭제하고 원하는 설정으로 새 규칙을 생성하십시오. 규칙을 삭제하면 하위 항목에 적용한 레이블을 포함하여 해당 규칙이 적용한 레이블이 제거됩니다. 활성화된 *자동 실행* 규칙을 편집하면 다음 예약된 실행 시(최대 15분) 변경 사항이 적용됩니다. 더 이상 일치하지 않는 리소스는 해당 규칙의 레이블이 제거되고, 새로 일치하는 리소스에는 레이블이 추가됩니다. *1회 실행* 규칙을 편집해도 규칙을 다시 실행하기 전까지는 기존 레이블이 변경되지 않습니다. 다른 규칙이 적용했거나 수동으로 적용한 레이블은 영향을 받지 않습니다.</block>
+  <block id="22f1e125b9755cc7ccef76f87230ca92" category="paragraph">*인벤토리*에서 레이블을 직접 추가, 업데이트 또는 제거할 수 있습니다. 이 기능은 리소스에 이미 레이블이 있거나, 레이블이 존재하기 전에 온보딩되었거나, 아직 레이블이 없는 경우에도 작동합니다. 수동으로 적용된 레이블만 추가, 업데이트 또는 제거할 수 있습니다. 레이블링 규칙으로 적용된 레이블은 표시되지만 잠겨 있으며, 해당 규칙을 편집하거나 삭제해야만 제거할 수 있습니다. 레이블 관리자 또는 레이블 사용자 역할이 없더라도 리소스를 열 수 있는 경우, *레이블* 열에서 해당 리소스의 레이블을 확인하고 레이블 키 또는 값으로 검색할 수 있지만, 추가, 업데이트 또는 제거할 수는 없습니다.</block>
+  <block id="4652874dc260996e5205809ca4bb7f18" category="list-text">*인벤토리*를 선택하고 *시스템*, *SVM*, *볼륨* 또는 *LUN 또는 E-Series 볼륨* 탭을 엽니다.</block>
+  <block id="3f04c8afe231867dbe0d4bcf32de70be" category="list-text">리소스의 *레이블* 열에서 *추가* 또는 *관리*를 선택합니다.</block>
+  <block id="f952b59d601725febc30f0901a0c680b" category="list-text">*레이블*에서 *레이블 추가*를 선택하여 *키 이름*과 하나 이상의 *값* 옵션을 선택하거나 기존의 수동 레이블을 업데이트 또는 제거할 수 있습니다.</block>
+  <block id="8277234ff77e4d01f53e6fd591d2b212" category="list-text">(선택 사항) 애플리케이션 또는 환경 등 비즈니스 컨텍스트를 기록하기 위해 볼륨에 하나 이상의 레이블을 적용합니다. 이 단계에서 적용하는 레이블은 볼륨에 추가됩니다. 자세한 내용은 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block>을(를) 참조하십시오.</block>
 </blocks>
